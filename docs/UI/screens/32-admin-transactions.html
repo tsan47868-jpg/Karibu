@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karibu Admin — Transactions</title>
+<link rel="stylesheet" href="karibu.css">
+</head>
+<body>
+<div class="phone" data-tab-scope>
+  <div class="blob blob-a"></div>
+  <div class="blob blob-c"></div>
+
+  <main class="scroll">
+    <div class="row" style="margin-bottom:14px">
+      <a class="icon-btn" href="30-admin-verification.html" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <div class="center" style="flex:1">
+        <div class="h2">Transactions</div>
+        <div class="tiny">Thu 26 Nov · M-Pesa</div>
+      </div>
+      <button class="icon-btn" type="button" aria-label="Export ledger" onclick="K.toast('Ledger CSV exported')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>
+      </button>
+    </div>
+
+    <div class="hero" style="padding:18px;margin-bottom:14px">
+      <div style="position:relative">
+        <div class="tiny" style="color:rgba(255,255,255,.8);font-weight:700;letter-spacing:.08em;text-transform:uppercase">Collected today</div>
+        <div class="display" style="font-size:30px;color:#fff;margin-top:4px">KES 412,650</div>
+        <div class="row" style="margin-top:10px;gap:8px;justify-content:flex-start">
+          <span class="tag tag-white">18 deposits</span>
+          <span class="tag tag-white">2 refunds</span>
+          <span class="tag tag-white">1 unmatched</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:14px">
+      <div class="metric"><span class="value">KES 96k</span><span class="label">Commission</span></div>
+      <div class="metric"><span class="value">KES 316k</span><span class="label">Provider share</span></div>
+      <div class="metric"><span class="value">1</span><span class="label">To reconcile</span></div>
+    </div>
+
+    <div class="tabs" data-tabs style="margin-bottom:12px" role="tablist" aria-label="Transaction type">
+      <button class="active" type="button" data-tab="all" role="tab" aria-selected="true">All</button>
+      <button type="button" data-tab="deposits" role="tab" aria-selected="false">Deposits</button>
+      <button type="button" data-tab="refunds" role="tab" aria-selected="false">Refunds</button>
+      <button type="button" data-tab="payouts" role="tab" aria-selected="false">Payouts</button>
+    </div>
+
+    <div class="list">
+      <div class="card glass" data-tab-panel="all">
+        <div class="row" style="margin-bottom:8px">
+          <div>
+            <div class="h4">Savanna Suites · deposit</div>
+            <div class="tiny">KAR-4F2A91 · 09:14</div>
+          </div>
+          <span class="tag tag-verified">Matched</span>
+        </div>
+        <div class="data-row"><span class="k">M-Pesa receipt</span><span class="v">QK47X2P9LM</span></div>
+        <div class="data-row"><span class="k">Amount</span><span class="v">KES 1,566</span></div>
+        <div class="data-row"><span class="k">Split</span><span class="v">KES 157 commission · KES 1,409 provider</span></div>
+      </div>
+
+      <div class="card glass" data-tab-panel="all">
+        <div class="row" style="margin-bottom:8px">
+          <div>
+            <div class="h4">Lakeview Clinic · consultation</div>
+            <div class="tiny">KAR-C8T3M2 · 08:52</div>
+          </div>
+          <span class="tag tag-verified">Matched</span>
+        </div>
+        <div class="data-row"><span class="k">M-Pesa receipt</span><span class="v">QK41M8T2RD</span></div>
+        <div class="data-row"><span class="k">Amount</span><span class="v">KES 1,000</span></div>
+        <div class="data-row"><span class="k">Split</span><span class="v">KES 100 commission · KES 900 provider</span></div>
+      </div>
+
+      <div class="card glass" data-tab-panel="all">
+        <div class="row" style="margin-bottom:8px">
+          <div>
+            <div class="h4">Baobab Lodge · deposit</div>
+            <div class="tiny">KAR-7K2L09 · 08:31</div>
+          </div>
+          <span class="tag tag-verified">Matched</span>
+        </div>
+        <div class="data-row"><span class="k">M-Pesa receipt</span><span class="v">QK39B7N4XC</span></div>
+        <div class="data-row"><span class="k">Amount</span><span class="v">KES 2,184</span></div>
+        <div class="data-row"><span class="k">Split</span><span class="v">KES 218 commission · KES 1,966 provider</span></div>
+      </div>
+
+      <div class="card glass" data-tab-panel="all" style="border-left:3px solid #B42318">
+        <div class="row" style="margin-bottom:8px">
+          <div>
+            <div class="h4">Unmatched M-Pesa payment</div>
+            <div class="tiny">Paybill 247247 · 07:58</div>
+          </div>
+          <span class="tag tag-emergency">Needs action</span>
+        </div>
+        <div class="data-row"><span class="k">M-Pesa receipt</span><span class="v">QK35Z1F8WQ</span></div>
+        <div class="data-row"><span class="k">Amount</span><span class="v">KES 1,200</span></div>
+        <div class="data-row"><span class="k">Reason</span><span class="v">Booking reference not found</span></div>
+        <div class="row" style="margin-top:10px;gap:8px">
+          <button class="btn btn-ghost btn-sm grow" type="button" onclick="K.toast('Matched to KAR-9P1D22')">Match booking</button>
+          <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Refund queued to sender')">Refund</button>
+        </div>
+      </div>
+
+      <div class="card glass" data-tab-panel="all">
+        <div class="row" style="margin-bottom:8px">
+          <div>
+            <div class="h4">Refund · Unity Hospital</div>
+            <div class="tiny">KAR-2Q8N44 · 07:20</div>
+          </div>
+          <span class="tag tag-neutral">Refunded</span>
+        </div>
+        <div class="data-row"><span class="k">M-Pesa receipt</span><span class="v">QK28R6C1VB</span></div>
+        <div class="data-row"><span class="k">Amount</span><span class="v">- KES 1,200</span></div>
+        <div class="data-row"><span class="k">Reason</span><span class="v">Provider cancelled</span></div>
+      </div>
+    </div>
+
+    <!-- deposits -->
+    <div data-tab-panel="deposits" class="hide">
+      <div class="card glass">
+        <div class="h3" style="margin-bottom:8px">Deposits today</div>
+        <div class="data-row"><span class="k">Savanna Suites</span><span class="v">KES 1,566</span></div>
+        <div class="data-row"><span class="k">Lakeview Clinic</span><span class="v">KES 1,000</span></div>
+        <div class="data-row"><span class="k">Baobab Lodge</span><span class="v">KES 2,184</span></div>
+        <div class="data-row"><span class="k">Sunrise Medical</span><span class="v">KES 1,500</span></div>
+        <div class="data-row"><span class="k">Riverside Hospital</span><span class="v">KES 2,400</span></div>
+      </div>
+    </div>
+
+    <!-- refunds -->
+    <div data-tab-panel="refunds" class="hide">
+      <div class="stack">
+        <div class="card glass">
+          <div class="row" style="margin-bottom:8px">
+            <div class="h4">Unity Hospital</div>
+            <span class="tag tag-neutral">Processed</span>
+          </div>
+          <div class="data-row"><span class="k">Amount</span><span class="v">- KES 1,200</span></div>
+          <div class="data-row"><span class="k">Destination</span><span class="v">M-Pesa · +254 712 345 678</span></div>
+          <div class="data-row"><span class="k">SLA</span><span class="v">Within 3–5 working days</span></div>
+        </div>
+        <div class="card glass">
+          <div class="row" style="margin-bottom:8px">
+            <div class="h4">Sunrise Medical Annex</div>
+            <span class="tag tag-pending">Pending</span>
+          </div>
+          <div class="data-row"><span class="k">Amount</span><span class="v">- KES 2,000</span></div>
+          <div class="data-row"><span class="k">Destination</span><span class="v">M-Pesa · +254 733 884 210</span></div>
+          <div class="data-row"><span class="k">Blocked by</span><span class="v">Provider suspension</span></div>
+          <button class="btn btn-primary btn-sm btn-block" type="button" style="margin-top:10px" onclick="K.toast('Refund approved and queued')">Approve refund</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- payouts -->
+    <div data-tab-panel="payouts" class="hide">
+      <div class="stack">
+        <div class="card glass">
+          <div class="row" style="margin-bottom:8px">
+            <div class="h4">Friday payout run</div>
+            <span class="tag tag-verified">Scheduled</span>
+          </div>
+          <div class="data-row"><span class="k">Providers</span><span class="v">42</span></div>
+          <div class="data-row"><span class="k">Total</span><span class="v">KES 1.84M</span></div>
+          <div class="data-row"><span class="k">Commission retained</span><span class="v">KES 186k</span></div>
+          <div class="data-row"><span class="k">Run at</span><span class="v">Fri 27 Nov · 10:00</span></div>
+        </div>
+        <div class="card glass">
+          <div class="row" style="margin-bottom:8px">
+            <div class="h4">Last payout run</div>
+            <span class="tag tag-neutral">Completed</span>
+          </div>
+          <div class="data-row"><span class="k">Date</span><span class="v">Fri 21 Nov</span></div>
+          <div class="data-row"><span class="k">Total</span><span class="v">KES 1.72M</span></div>
+          <div class="data-row"><span class="k">Failures</span><span class="v">1 · retried successfully</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-flat" style="margin-top:14px">
+      <div class="row-start" style="gap:10px">
+        <span class="thumb-neutral" style="width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <div class="grow">
+          <div class="h4">A browser success message is never trusted</div>
+          <div class="tiny">Every transaction is reconciled against the M-Pesa callback and receipt number on the server. Unmatched money is held, not silently assigned.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Admin">
+    <a class="nav-item" href="30-admin-verification.html" aria-label="Verification">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    </a>
+    <a class="nav-item" href="31-admin-providers.html" aria-label="Providers">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-4 7 4v13"/><path d="M9 21v-5h6v5"/></svg>
+    </a>
+    <a class="nav-item active" href="32-admin-transactions.html" aria-label="Transactions">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 10h18M7 15h4"/></svg>
+    </a>
+    <a class="nav-item" href="33-admin-analytics.html" aria-label="Analytics">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    </a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="karibu.js"></script>
+</body>
+</html>

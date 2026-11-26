@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karibu Admin — Analytics</title>
+<link rel="stylesheet" href="karibu.css">
+</head>
+<body>
+<div class="phone" data-tab-scope>
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+
+  <main class="scroll">
+    <div class="row" style="margin-bottom:14px">
+      <a class="icon-btn" href="30-admin-verification.html" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <div class="center" style="flex:1">
+        <div class="h2">Analytics</div>
+        <div class="tiny">Kakuma pilot · last 7 days</div>
+      </div>
+      <button class="icon-btn" type="button" aria-label="Date range" onclick="K.toast('Date range picker would open here')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
+      </button>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px">
+      <div class="metric"><span class="value">1,284</span><span class="label">Sessions</span><span class="trend">+18%</span></div>
+      <div class="metric"><span class="value">312</span><span class="label">Bookings</span><span class="trend">+11%</span></div>
+      <div class="metric"><span class="value">24.3%</span><span class="label">Session → booking</span><span class="trend">+2.1 pts</span></div>
+      <div class="metric"><span class="value">KES 1.9M</span><span class="label">GMV</span><span class="trend">+14%</span></div>
+    </div>
+
+    <!-- bookings chart -->
+    <div class="card glass" style="margin-bottom:14px">
+      <div class="row" style="margin-bottom:12px">
+        <div class="h3">Bookings per day</div>
+        <span class="tag tag-neutral">Mon – Sun</span>
+      </div>
+      <div class="row" style="align-items:flex-end;gap:8px;height:110px">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:100%;height:38px;border-radius:6px;background:linear-gradient(180deg,#7BEDB9,#2FCB8C)"></span><span class="tiny">Mon</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:100%;height:52px;border-radius:6px;background:linear-gradient(180deg,#7BEDB9,#2FCB8C)"></span><span class="tiny">Tue</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:100%;height:46px;border-radius:6px;background:linear-gradient(180deg,#7BEDB9,#2FCB8C)"></span><span class="tiny">Wed</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:100%;height:62px;border-radius:6px;background:linear-gradient(180deg,#7BEDB9,#2FCB8C)"></span><span class="tiny">Thu</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:100%;height:78px;border-radius:6px;background:linear-gradient(180deg,#0F4A38,#17805E)"></span><span class="tiny">Fri</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:100%;height:92px;border-radius:6px;background:linear-gradient(180deg,#0F4A38,#17805E)"></span><span class="tiny">Sat</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:100%;height:64px;border-radius:6px;background:linear-gradient(180deg,#7BEDB9,#2FCB8C)"></span><span class="tiny">Sun</span></div>
+      </div>
+      <p class="tiny" style="margin-top:10px">Weekends carry the highest hotel demand. Clinic bookings peak on weekday afternoons.</p>
+    </div>
+
+    <!-- mix -->
+    <div class="card glass" style="margin-bottom:14px">
+      <div class="h3" style="margin-bottom:10px">Booking mix</div>
+      <div class="stack-sm">
+        <div class="row"><span class="tiny strong">Hotels</span><span class="tiny">168 · 54%</span></div>
+        <div class="progress"><span style="width:54%;background:linear-gradient(90deg,#F5A524,#F8C15A)"></span></div>
+        <div class="row"><span class="tiny strong">Clinics</span><span class="tiny">96 · 31%</span></div>
+        <div class="progress"><span style="width:31%"></span></div>
+        <div class="row"><span class="tiny strong">Hospitals</span><span class="tiny">48 · 15%</span></div>
+        <div class="progress"><span style="width:15%;background:linear-gradient(90deg,#0A6EBD,#4AA8EA)"></span></div>
+      </div>
+      <div class="data-row" style="margin-top:10px"><span class="k">Cancellation rate</span><span class="v">3.4%</span></div>
+      <div class="data-row"><span class="k">No-show rate · clinics</span><span class="v">6.1%</span></div>
+      <div class="data-row"><span class="k">Average booking value</span><span class="v">KES 6,090</span></div>
+    </div>
+
+    <!-- funnel -->
+    <div class="card glass" style="margin-bottom:14px">
+      <div class="h3" style="margin-bottom:10px">Booking funnel</div>
+      <div class="data-row"><span class="k">Search or home view</span><span class="v">1,284</span></div>
+      <div class="data-row"><span class="k">Provider detail opened</span><span class="v">642</span></div>
+      <div class="data-row"><span class="k">Checkout started</span><span class="v">388</span></div>
+      <div class="data-row"><span class="k">Payment initiated</span><span class="v">341</span></div>
+      <div class="data-row"><span class="k">Payment verified</span><span class="v">312</span></div>
+      <div class="progress" style="margin-top:10px"><span style="width:24.3%"></span></div>
+      <div class="row" style="margin-top:6px"><span class="tiny">End-to-end conversion</span><span class="tiny strong">24.3%</span></div>
+    </div>
+
+    <!-- top providers -->
+    <div class="section-head" style="margin-bottom:10px">
+      <h2 class="h2">Top providers</h2>
+      <a href="31-admin-providers.html">Manage</a>
+    </div>
+    <div class="list">
+      <div class="list-item">
+        <span class="avatar">1</span>
+        <div class="grow">
+          <div class="h4">Savanna Suites</div>
+          <div class="tiny">Hotel · 64 bookings · KES 372k</div>
+        </div>
+        <span class="tag tag-verified">4.7</span>
+      </div>
+      <div class="list-item">
+        <span class="avatar" style="background:linear-gradient(135deg,#0A6EBD,#4AA8EA)">2</span>
+        <div class="grow">
+          <div class="h4">Riverside Hospital</div>
+          <div class="tiny">Hospital · 41 bookings · KES 264k</div>
+        </div>
+        <span class="tag tag-verified">4.6</span>
+      </div>
+      <div class="list-item">
+        <span class="avatar amber">3</span>
+        <div class="grow">
+          <div class="h4">Lakeview Clinic</div>
+          <div class="tiny">Clinic · 38 bookings · KES 52k</div>
+        </div>
+        <span class="tag tag-verified">4.8</span>
+      </div>
+    </div>
+
+    <!-- retention -->
+    <div class="card glass" style="margin-top:14px">
+      <div class="h3" style="margin-bottom:10px">Repeat customers</div>
+      <div class="data-row"><span class="k">Booked once</span><span class="v">221</span></div>
+      <div class="data-row"><span class="k">Booked twice or more</span><span class="v">91</span></div>
+      <div class="data-row"><span class="k">30-day return rate</span><span class="v">29%</span></div>
+      <p class="tiny" style="margin-top:8px">Return rate is measured on verified phone numbers, not device identifiers. No individual health data is used in analytics.</p>
+    </div>
+
+    <div class="card-flat" style="margin-top:14px">
+      <div class="row-start" style="gap:10px">
+        <span class="thumb-neutral" style="width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        </span>
+        <div class="grow">
+          <div class="h4">Pilot data, not production truth</div>
+          <div class="tiny">These figures are illustrative for the mockup. In production, define each metric, its source table and its refresh window before publishing.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Admin">
+    <a class="nav-item" href="30-admin-verification.html" aria-label="Verification">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    </a>
+    <a class="nav-item" href="31-admin-providers.html" aria-label="Providers">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-4 7 4v13"/><path d="M9 21v-5h6v5"/></svg>
+    </a>
+    <a class="nav-item" href="32-admin-transactions.html" aria-label="Transactions">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 10h18M7 15h4"/></svg>
+    </a>
+    <a class="nav-item active" href="33-admin-analytics.html" aria-label="Analytics">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    </a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="karibu.js"></script>
+</body>
+</html>

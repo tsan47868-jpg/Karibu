@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karibu Provider — Overview</title>
+<link rel="stylesheet" href="karibu.css">
+</head>
+<body>
+<div class="phone" data-tab-scope>
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+
+  <main class="scroll">
+    <div class="row" style="margin-bottom:14px">
+      <a class="icon-btn" href="02-home.html" aria-label="Switch to customer app">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <div class="center" style="flex:1">
+        <div class="h2">Provider dashboard</div>
+        <div class="tiny">PRV-100002 · Kakuma branch</div>
+      </div>
+      <a class="icon-btn" href="12-notifications.html" aria-label="Notifications">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
+      </a>
+    </div>
+
+    <!-- business -->
+    <div class="card glass" style="margin-bottom:14px">
+      <div class="row-start" style="gap:12px">
+        <span class="thumb thumb-hotel" style="width:52px;height:52px;border-radius:17px;display:flex;align-items:center;justify-content:center;flex:none">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>
+        </span>
+        <div class="grow">
+          <div class="row" style="gap:6px">
+            <div class="h2" style="font-size:17px">Savanna Suites</div>
+            <span class="tag tag-verified">Verified</span>
+          </div>
+          <div class="tiny" style="margin-top:2px">Hotel · Kakuma Town · 3 room types</div>
+          <div class="status" style="margin-top:4px"><span class="dot"></span>Open · accepting bookings</div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px;gap:8px">
+        <a class="btn btn-primary btn-sm grow" href="21-provider-rooms.html">Manage rooms</a>
+        <a class="btn btn-quiet btn-sm grow" href="22-provider-reservations.html">Reservations</a>
+      </div>
+    </div>
+
+    <div class="tabs" data-tabs style="margin-bottom:14px" role="tablist" aria-label="Dashboard sections">
+      <button class="active" type="button" data-tab="today" role="tab" aria-selected="true">Today</button>
+      <button type="button" data-tab="week" role="tab" aria-selected="false">This week</button>
+      <button type="button" data-tab="payouts" role="tab" aria-selected="false">Payouts</button>
+    </div>
+
+    <div data-tab-panel="today">
+      <div class="grid-2" style="margin-bottom:14px">
+        <div class="metric">
+          <span class="value">6</span>
+          <span class="label">Check-ins today</span>
+          <span class="trend">+2 vs yesterday</span>
+        </div>
+        <div class="metric">
+          <span class="value">82%</span>
+          <span class="label">Occupancy</span>
+          <span class="trend">+7% this week</span>
+        </div>
+        <div class="metric">
+          <span class="value">KES 48k</span>
+          <span class="label">Revenue today</span>
+          <span class="trend">+12%</span>
+        </div>
+        <div class="metric">
+          <span class="value">3</span>
+          <span class="label">Pending holds</span>
+          <span class="trend down">1 expiring soon</span>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-bottom:10px">
+        <h2 class="h2">Arrivals</h2>
+        <a href="22-provider-reservations.html">View all</a>
+      </div>
+
+      <div class="list">
+        <div class="list-item">
+          <span class="avatar">JM</span>
+          <div class="grow">
+            <div class="row" style="gap:6px">
+              <div class="h4">Joy Mwangi</div>
+              <span class="tag tag-verified">Confirmed</span>
+            </div>
+            <div class="tiny" style="margin-top:2px">Standard Double · 2 guests · KAR-4F2A91</div>
+            <div class="tiny" style="margin-top:2px">Arrives 14:00 · balance KES 3,654</div>
+          </div>
+          <button class="icon-btn sm" type="button" aria-label="Check in Joy Mwangi" onclick="K.toast('Joy Mwangi checked in')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </button>
+        </div>
+
+        <div class="list-item">
+          <span class="avatar amber">DO</span>
+          <div class="grow">
+            <div class="row" style="gap:6px">
+              <div class="h4">David Ochieng</div>
+              <span class="tag tag-pending">Deposit held</span>
+            </div>
+            <div class="tiny" style="margin-top:2px">Deluxe Twin · 1 guest · KAR-8B1C20</div>
+            <div class="tiny" style="margin-top:2px">Arrives 16:30 · hold expires in 8 min</div>
+          </div>
+          <button class="icon-btn sm" type="button" aria-label="Call David Ochieng" onclick="K.toast('Calling guest')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          </button>
+        </div>
+
+        <div class="list-item">
+          <span class="avatar" style="background:linear-gradient(135deg,#0A6EBD,#4AA8EA)">SK</span>
+          <div class="grow">
+            <div class="row" style="gap:6px">
+              <div class="h4">Sarah Kimani</div>
+              <span class="tag tag-verified">Confirmed</span>
+            </div>
+            <div class="tiny" style="margin-top:2px">Family Suite · 4 guests · KAR-2D9E77</div>
+            <div class="tiny" style="margin-top:2px">Arrives 18:00 · paid in full</div>
+          </div>
+          <button class="icon-btn sm" type="button" aria-label="Check in Sarah Kimani" onclick="K.toast('Sarah Kimani checked in')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="card glass" style="margin-top:14px">
+        <div class="row" style="margin-bottom:10px">
+          <div class="h3">Occupancy this week</div>
+          <span class="tag tag-neutral">Mon – Sun</span>
+        </div>
+        <div class="row" style="align-items:flex-end;gap:8px;height:90px">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:100%;height:42px;border-radius:6px;background:linear-gradient(180deg,#7BEDB9,#2FCB8C)"></span><span class="tiny">Mon</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:100%;height:56px;border-radius:6px;background:linear-gradient(180deg,#7BEDB9,#2FCB8C)"></span><span class="tiny">Tue</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:100%;height:48px;border-radius:6px;background:linear-gradient(180deg,#7BEDB9,#2FCB8C)"></span><span class="tiny">Wed</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:100%;height:66px;border-radius:6px;background:linear-gradient(180deg,#7BEDB9,#2FCB8C)"></span><span class="tiny">Thu</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:100%;height:74px;border-radius:6px;background:linear-gradient(180deg,#0F4A38,#17805E)"></span><span class="tiny">Fri</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:100%;height:80px;border-radius:6px;background:linear-gradient(180deg,#0F4A38,#17805E)"></span><span class="tiny">Sat</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:100%;height:58px;border-radius:6px;background:linear-gradient(180deg,#7BEDB9,#2FCB8C)"></span><span class="tiny">Sun</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div data-tab-panel="week" class="hide">
+      <div class="grid-2" style="margin-bottom:14px">
+        <div class="metric"><span class="value">38</span><span class="label">Reservations</span><span class="trend">+9 vs last week</span></div>
+        <div class="metric"><span class="value">KES 312k</span><span class="label">Gross revenue</span><span class="trend">+18%</span></div>
+        <div class="metric"><span class="value">4.7</span><span class="label">Guest rating</span><span class="trend">+0.2</span></div>
+        <div class="metric"><span class="value">2.1%</span><span class="label">Cancellations</span><span class="trend">-0.4%</span></div>
+      </div>
+      <div class="card glass">
+        <div class="h3" style="margin-bottom:8px">Top room types</div>
+        <div class="data-row"><span class="k">Standard Double</span><span class="v">18 bookings</span></div>
+        <div class="data-row"><span class="k">Deluxe Twin</span><span class="v">12 bookings</span></div>
+        <div class="data-row"><span class="k">Family Suite</span><span class="v">8 bookings</span></div>
+      </div>
+    </div>
+
+    <div data-tab-panel="payouts" class="hide">
+      <div class="card glass" style="margin-bottom:14px">
+        <div class="row" style="margin-bottom:8px">
+          <div class="h3">Next payout</div>
+          <span class="tag tag-verified">On track</span>
+        </div>
+        <div class="price" style="font-size:28px">KES 84,200</div>
+        <div class="tiny" style="margin-top:2px">Expected Friday · M-Pesa paybill 247247</div>
+        <div class="progress" style="margin-top:12px"><span style="width:72%"></span></div>
+        <div class="row" style="margin-top:6px"><span class="tiny">Settled</span><span class="tiny strong">72%</span></div>
+      </div>
+      <div class="card glass">
+        <div class="h3" style="margin-bottom:8px">Recent payouts</div>
+        <div class="data-row"><span class="k">Fri 21 Nov</span><span class="v">KES 76,400</span></div>
+        <div class="data-row"><span class="k">Fri 14 Nov</span><span class="v">KES 69,800</span></div>
+        <div class="data-row"><span class="k">Fri 7 Nov</span><span class="v">KES 81,200</span></div>
+        <a class="link" href="32-admin-transactions.html" style="display:inline-block;margin-top:10px;font-size:12px">View transaction ledger</a>
+      </div>
+    </div>
+
+    <div class="card-flat" style="margin-top:14px">
+      <div class="row-start" style="gap:10px">
+        <span class="thumb-amber" style="width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <div class="grow">
+          <div class="h4">Verification renews in 24 days</div>
+          <div class="tiny">Upload the renewed county business permit before 20 Dec to stay listed.</div>
+        </div>
+        <a class="btn btn-sm btn-ghost" href="24-provider-verification.html">Review</a>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:14px;gap:8px">
+      <a class="btn btn-quiet btn-sm grow" href="23-provider-clinic.html">Clinic dashboard</a>
+      <a class="btn btn-quiet btn-sm grow" href="30-admin-verification.html">Admin view</a>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Provider">
+    <a class="nav-item active" href="20-provider-overview.html" aria-label="Overview">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>
+    </a>
+    <a class="nav-item" href="21-provider-rooms.html" aria-label="Rooms">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>
+    </a>
+    <a class="nav-item" href="22-provider-reservations.html" aria-label="Reservations">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
+    </a>
+    <a class="nav-item" href="24-provider-verification.html" aria-label="Verification">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    </a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="karibu.js"></script>
+</body>
+</html>

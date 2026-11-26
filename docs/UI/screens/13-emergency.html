@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karibu — Emergency</title>
+<link rel="stylesheet" href="karibu.css">
+</head>
+<body>
+<div class="phone">
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+
+  <main class="scroll" style="padding-bottom:40px">
+    <div class="row" style="margin-bottom:14px">
+      <a class="icon-btn" href="02-home.html" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <div class="center" style="flex:1">
+        <div class="h2">Emergency</div>
+        <div class="tiny">No sign-in needed</div>
+      </div>
+      <span class="tag tag-emergency">Urgent</span>
+    </div>
+
+    <!-- emergency hero -->
+    <div class="hero red" style="padding:22px;margin-bottom:14px">
+      <div aria-hidden="true" style="position:absolute;right:-20px;top:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 70%)"></div>
+      <div style="position:relative">
+        <div class="row-start" style="gap:8px;margin-bottom:8px">
+          <span class="tag tag-white">Emergency assistance</span>
+        </div>
+        <div class="display" style="font-size:27px;color:#fff">Need help now?</div>
+        <p style="font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.9);margin-top:6px">Call Kenya’s emergency services first. Then use the nearby facilities below for location and contact details.</p>
+        <div class="row" style="gap:8px;margin-top:14px">
+          <a class="btn btn-sm" href="tel:999" style="background:#fff;color:#B42318;box-shadow:0 10px 20px rgba(0,0,0,.18)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+            Call 999
+          </a>
+          <a class="btn btn-sm" href="tel:112" style="background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45)">
+            Call 112
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-flat" style="margin-bottom:14px;border-left:3px solid #B42318">
+      <div class="row-start" style="gap:10px">
+        <span class="thumb-red" style="width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.6 17.4A1.5 1.5 0 0 0 3.9 20h16.2a1.5 1.5 0 0 0 1.3-2.6L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        </span>
+        <div class="grow">
+          <div class="h4">This directory cannot guarantee response or capacity</div>
+          <div class="tiny">Facilities may be full, closed or unable to accept a case. Always call 999 or 112 first in a life-threatening emergency.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-bottom:10px">
+      <h2 class="h2">Nearby emergency facilities</h2>
+      <button class="link" type="button" style="border:0;background:transparent;padding:0;font-size:12px" onclick="K.toast('Location refreshed')">Refresh</button>
+    </div>
+
+    <div class="list">
+      <div class="list-item" style="align-items:flex-start">
+        <span class="thumb thumb-hospital" style="margin-top:2px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v15"/><path d="M3 21h18"/><path d="M12 9v6M9 12h6"/></svg>
+        </span>
+        <div class="grow">
+          <div class="row" style="gap:6px">
+            <div class="h4">Riverside Hospital</div>
+            <span class="tag tag-emergency">Emergency</span>
+          </div>
+          <div class="tiny" style="margin-top:2px">2.4 km · Kakuma Road · Open 24 hours</div>
+          <div class="status" style="margin-top:5px"><span class="dot pulse"></span>Accepts emergencies · Verified</div>
+          <div class="row" style="margin-top:10px;gap:8px">
+            <a class="btn btn-danger btn-sm grow" href="tel:+254712000111">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+              Call
+            </a>
+            <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Opening directions to Riverside Hospital')">Directions</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="list-item" style="align-items:flex-start">
+        <span class="thumb thumb-hospital" style="margin-top:2px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v15"/><path d="M3 21h18"/><path d="M12 9v6M9 12h6"/></svg>
+        </span>
+        <div class="grow">
+          <div class="row" style="gap:6px">
+            <div class="h4">Unity Hospital</div>
+            <span class="tag tag-emergency">Emergency</span>
+          </div>
+          <div class="tiny" style="margin-top:2px">4.0 km · Market Street · Open 24 hours</div>
+          <div class="status" style="margin-top:5px"><span class="dot pulse"></span>Accepts emergencies · Verified</div>
+          <div class="row" style="margin-top:10px;gap:8px">
+            <a class="btn btn-danger btn-sm grow" href="tel:+254712000222">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+              Call
+            </a>
+            <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Opening directions to Unity Hospital')">Directions</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="list-item" style="align-items:flex-start">
+        <span class="thumb thumb-hospital" style="margin-top:2px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v15"/><path d="M3 21h18"/><path d="M12 9v6M9 12h6"/></svg>
+        </span>
+        <div class="grow">
+          <div class="row" style="gap:6px">
+            <div class="h4">Kakuma Mission Hospital</div>
+            <span class="tag tag-neutral">24h</span>
+          </div>
+          <div class="tiny" style="margin-top:2px">5.2 km · Mission Road · Open 24 hours</div>
+          <div class="status" style="margin-top:5px"><span class="dot grey"></span>Emergency capability not confirmed</div>
+          <div class="row" style="margin-top:10px;gap:8px">
+            <a class="btn btn-quiet btn-sm grow" href="tel:+254712000333">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+              Call
+            </a>
+            <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Opening directions to Kakuma Mission Hospital')">Directions</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card glass" style="margin-top:14px">
+      <div class="h3" style="margin-bottom:8px">When you call, say</div>
+      <div class="stack-sm">
+        <div class="row-start" style="gap:8px"><span class="kbd">1</span><span class="tiny">Your location and the nearest landmark</span></div>
+        <div class="row-start" style="gap:8px"><span class="kbd">2</span><span class="tiny">What happened and how many people need help</span></div>
+        <div class="row-start" style="gap:8px"><span class="kbd">3</span><span class="tiny">Whether the person is conscious and breathing</span></div>
+        <div class="row-start" style="gap:8px"><span class="kbd">4</span><span class="tiny">A callback number and any known allergies</span></div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:14px;gap:8px">
+      <button class="btn btn-ghost btn-sm grow" type="button" onclick="K.toast('Location shared with your emergency contact')">Share my location</button>
+      <a class="btn btn-quiet btn-sm grow" href="02-home.html">Back to Karibu</a>
+    </div>
+
+    <p class="tiny center" style="margin-top:14px">Emergency information is shown without registration, payment or a booking. Karibu is a directory, not an emergency service.</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="karibu.js"></script>
+</body>
+</html>

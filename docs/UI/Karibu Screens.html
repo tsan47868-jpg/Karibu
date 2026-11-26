@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karibu — Screen gallery</title>
+<style>
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("screens/fonts/inter-latin.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url("screens/fonts/space-grotesk-latin.woff2") format("woff2");
+  }
+  :root {
+    --ink: #0b3b2e;
+    --ink-2: #0f4a38;
+    --muted: #3f5e53;
+    --muted-2: #5f7a70;
+    --green: #2fcb8c;
+    --green-bright: #5be3a8;
+    --glass: rgba(255, 255, 255, 0.55);
+    --border: rgba(255, 255, 255, 0.85);
+    --shadow: 0 16px 40px rgba(15, 74, 56, 0.12);
+    --radius: 26px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(900px 500px at 8% -5%, rgba(91, 227, 168, 0.55), transparent 65%),
+      radial-gradient(800px 520px at 100% 10%, rgba(23, 128, 94, 0.28), transparent 60%),
+      radial-gradient(700px 600px at 50% 110%, rgba(143, 232, 192, 0.5), transparent 65%),
+      #f2f6f1;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 40px 28px 80px; }
+
+  /* header */
+  header.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 22px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 46px; height: 46px; border-radius: 16px; flex: none;
+    display: flex; align-items: center; justify-content: center; color: #fff;
+    background: linear-gradient(135deg, #0f4a38, #2fcb8c);
+    box-shadow: 0 12px 26px rgba(15, 74, 56, 0.28);
+  }
+  .brand h1 {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-size: 30px; line-height: 1.05; letter-spacing: -0.6px; margin: 0;
+  }
+  .brand p { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+  .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--glass); color: var(--ink); font-size: 13px; font-weight: 700;
+    text-decoration: none; box-shadow: 0 10px 24px rgba(15, 74, 56, 0.08);
+    backdrop-filter: blur(16px) saturate(150%);
+  }
+  .btn.primary { background: var(--ink-2); color: #fff; border-color: var(--ink-2); box-shadow: 0 14px 28px rgba(15, 74, 56, 0.3); }
+
+  /* intro */
+  .intro {
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; margin-bottom: 26px;
+  }
+  .intro-card {
+    border-radius: 26px; padding: 22px;
+    background: var(--glass); border: 1px solid var(--border);
+    box-shadow: var(--shadow); backdrop-filter: blur(18px) saturate(150%);
+  }
+  .intro-card h2 {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-size: 20px; letter-spacing: -0.3px; margin: 0 0 8px;
+  }
+  .intro-card p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+  .intro-card p + p { margin-top: 8px; }
+  .stat-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stat {
+    border-radius: 20px; padding: 14px; background: rgba(255, 255, 255, 0.45);
+    border: 1px solid var(--border);
+  }
+  .stat b { display: block; font-family: "Space Grotesk", "Inter", sans-serif; font-size: 26px; letter-spacing: -0.5px; }
+  .stat span { font-size: 11px; font-weight: 600; color: var(--muted); }
+
+  /* filters */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+  .filters button {
+    height: 38px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--glass); color: var(--muted);
+    font-family: inherit; font-size: 12.5px; font-weight: 700;
+    box-shadow: 0 8px 18px rgba(15, 74, 56, 0.06);
+  }
+  .filters button.active { background: var(--ink-2); border-color: var(--ink-2); color: #fff; box-shadow: 0 10px 22px rgba(15, 74, 56, 0.25); }
+
+  /* group */
+  .group { margin-bottom: 44px; }
+  .group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+  .group-head h2 {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-size: 22px; letter-spacing: -0.4px; margin: 0;
+  }
+  .group-head p { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, 273px); gap: 22px; justify-content: start; }
+
+  /* phone card */
+  .screen {
+    display: flex; flex-direction: column; gap: 10px;
+    text-decoration: none;
+  }
+  .thumb {
+    position: relative; width: 273px; height: 591px; flex: none;
+    border-radius: 26px; overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: #dff3e8;
+    box-shadow: 0 18px 40px rgba(15, 74, 56, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .screen:hover .thumb { transform: translateY(-4px); box-shadow: 0 26px 54px rgba(15, 74, 56, 0.22); }
+  .thumb iframe {
+    width: 390px; height: 844px; border: 0;
+    transform: scale(0.7); transform-origin: top left;
+    pointer-events: none; background: #e4f7ec;
+  }
+  .thumb .open-hint {
+    position: absolute; right: 10px; bottom: 10px; z-index: 2;
+    padding: 6px 11px; border-radius: 999px;
+    background: rgba(11, 59, 46, 0.86); color: #fff;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em;
+    backdrop-filter: blur(8px);
+  }
+  .meta { display: flex; flex-direction: column; gap: 3px; padding: 0 4px; }
+  .meta b { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+  .meta span { font-size: 11.5px; line-height: 1.4; color: var(--muted); }
+  .badge-row { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 3px; }
+  .badge {
+    padding: 3px 8px; border-radius: 999px; font-size: 9.5px; font-weight: 700;
+    background: rgba(15, 74, 56, 0.08); color: var(--muted);
+  }
+  .badge.new { background: #dff6ea; color: #0b5a41; }
+  .badge.fixed { background: #fff6d8; color: #7a5200; }
+
+  /* footer */
+  .note {
+    margin-top: 8px; border-radius: 24px; padding: 20px;
+    background: rgba(255, 255, 255, 0.5); border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .note h3 { font-family: "Space Grotesk", "Inter", sans-serif; font-size: 16px; margin: 0 0 8px; }
+  .note p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+  .note code { font-size: 11.5px; background: rgba(15, 74, 56, 0.08); padding: 2px 6px; border-radius: 6px; }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 26px 18px 60px; }
+    .intro { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: repeat(auto-fill, 273px); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+      </span>
+      <div>
+        <h1>Karibu screens</h1>
+        <p>Static UI gallery · 390 × 844 · green-glass design system</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="btn" href="Karibu App Mockup.html">Original mockup</a>
+      <a class="btn primary" href="README.md">Read the gap report</a>
+    </div>
+  </header>
+
+  <section class="intro">
+    <div class="intro-card">
+      <h2>What this is</h2>
+      <p>Every screen the product docs describe, drawn in the same visual language as the original two-screen mockup: forest ink, mint light, glass cards and Space Grotesk display type.</p>
+      <p>The screens are standalone HTML files. They share <code>screens/karibu.css</code> and <code>screens/karibu.js</code>, so interactions such as chips, tabs, OTP, steppers, favourites and the simulated M-Pesa callback work without a backend.</p>
+      <p>Nothing here is connected to a server, M-Pesa or a database. Treat it as a design and flow reference, not a working app.</p>
+    </div>
+    <div class="intro-card">
+      <div class="stat-row">
+        <div class="stat"><b>25</b><span>HTML files</span></div>
+        <div class="stat"><b>3</b><span>Roles covered</span></div>
+        <div class="stat"><b>1</b><span>Shared design system</span></div>
+        <div class="stat"><b>0</b><span>Backend calls</span></div>
+      </div>
+      <p style="margin-top:12px">Open any screen full size with the <strong>Open</strong> hint or by clicking its thumbnail. The original mockup remains untouched at <code>docs/UI/Karibu App Mockup.html</code>.</p>
+    </div>
+  </section>
+
+  <div class="filters" id="filters" aria-label="Filter screens">
+    <button class="active" type="button" data-filter="all">All screens</button>
+    <button type="button" data-filter="customer">Customer app</button>
+    <button type="button" data-filter="provider">Provider</button>
+    <button type="button" data-filter="admin">Admin</button>
+    <button type="button" data-filter="reference">Reference</button>
+  </div>
+
+  <!-- customer -->
+  <section class="group" data-group="customer">
+    <div class="group-head">
+      <h2>Customer app</h2>
+      <p>Auth → discover → book → pay → manage</p>
+    </div>
+    <div class="grid">
+      <a class="screen" href="screens/01-auth.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/01-auth.html" loading="lazy" title="Auth screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>01 · Auth</b><span>Phone → OTP, Google option, trust note</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+      <a class="screen" href="screens/02-home.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/02-home.html" loading="lazy" title="Home screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>02 · Home</b><span>Category chips, nearby cards, role switcher</span><span class="badge-row"><span class="badge fixed">Emergency fixed</span><span class="badge">Nav wired</span></span></span>
+      </a>
+      <a class="screen" href="screens/03-search.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/03-search.html" loading="lazy" title="Search and map screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>03 · Search and map</b><span>Live filter, distance chips, pins, filter sheet</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+      <a class="screen" href="screens/04-hotel-detail.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/04-hotel-detail.html" loading="lazy" title="Hotel detail screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>04 · Hotel detail</b><span>Rooms, amenities, map, review breakdown</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+      <a class="screen" href="screens/05-hotel-booking.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/05-hotel-booking.html" loading="lazy" title="Hotel booking screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>05 · Hotel booking</b><span>Dates, guests, live totals, 30% deposit</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+      <a class="screen" href="screens/06-payment.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/06-payment.html" loading="lazy" title="Payment screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>06 · M-Pesa payment</b><span>STK pending → verified callback → receipt</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+      <a class="screen" href="screens/07-clinic-detail.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/07-clinic-detail.html" loading="lazy" title="Clinic detail screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>07 · Clinic detail</b><span>Department, doctor, service, day and time</span><span class="badge-row"><span class="badge fixed">Doctor step added</span></span></span>
+      </a>
+      <a class="screen" href="screens/08-appointment.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/08-appointment.html" loading="lazy" title="Appointment confirmation screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>08 · Appointment</b><span>Who it is for, payment choice, confirmation</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+      <a class="screen" href="screens/09-booking-history.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/09-booking-history.html" loading="lazy" title="Booking history screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>09 · My bookings</b><span>Upcoming, completed, cancelled, detail sheets</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+      <a class="screen" href="screens/10-saved.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/10-saved.html" loading="lazy" title="Saved screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>10 · Saved</b><span>Shortlist with hotel, clinic and hospital filters</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+      <a class="screen" href="screens/11-profile.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/11-profile.html" loading="lazy" title="Profile screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>11 · Profile</b><span>Identity, stats, privacy, role switch, sign out</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+      <a class="screen" href="screens/12-notifications.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/12-notifications.html" loading="lazy" title="Notifications screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>12 · Notifications</b><span>Booking, payment and system updates</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+      <a class="screen" href="screens/13-emergency.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/13-emergency.html" loading="lazy" title="Emergency screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>13 · Emergency</b><span>999 / 112 first, nearby facilities, no sign-in</span><span class="badge-row"><span class="badge fixed">No longer a filter</span></span></span>
+      </a>
+      <a class="screen" href="screens/14-review.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/14-review.html" loading="lazy" title="Review screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>14 · Review</b><span>Stars, category ratings, text counter, photos</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- provider -->
+  <section class="group" data-group="provider">
+    <div class="group-head">
+      <h2>Provider dashboard</h2>
+      <p>Hotel and clinic operations, verification and payouts</p>
+    </div>
+    <div class="grid">
+      <a class="screen" href="screens/20-provider-overview.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/20-provider-overview.html" loading="lazy" title="Provider overview screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>20 · Overview</b><span>Arrivals, occupancy, revenue, payouts</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+      <a class="screen" href="screens/21-provider-rooms.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/21-provider-rooms.html" loading="lazy" title="Provider rooms screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>21 · Rooms and rates</b><span>Rates, availability, publishing switches</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+      <a class="screen" href="screens/22-provider-reservations.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/22-provider-reservations.html" loading="lazy" title="Provider reservations screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>22 · Reservations</b><span>Arrivals, in-house, departures, check-in</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+      <a class="screen" href="screens/23-provider-clinic.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/23-provider-clinic.html" loading="lazy" title="Provider clinic screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>23 · Clinic dashboard</b><span>Appointments, doctors, services, slot capacity</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+      <a class="screen" href="screens/24-provider-verification.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/24-provider-verification.html" loading="lazy" title="Provider verification screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>24 · Verification</b><span>Document checklist, renewals, audit timeline</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- admin -->
+  <section class="group" data-group="admin">
+    <div class="group-head">
+      <h2>Admin dashboard</h2>
+      <p>Verification, accounts, money and analytics</p>
+    </div>
+    <div class="grid">
+      <a class="screen" href="screens/30-admin-verification.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/30-admin-verification.html" loading="lazy" title="Admin verification screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>30 · Verification queue</b><span>Pending, renewals, appeals, review sheet</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+      <a class="screen" href="screens/31-admin-providers.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/31-admin-providers.html" loading="lazy" title="Admin providers screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>31 · Providers</b><span>Search, risk-first list, suspension actions</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+      <a class="screen" href="screens/32-admin-transactions.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/32-admin-transactions.html" loading="lazy" title="Admin transactions screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>32 · Transactions</b><span>M-Pesa receipts, splits, unmatched money</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+      <a class="screen" href="screens/33-admin-analytics.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="screens/33-admin-analytics.html" loading="lazy" title="Admin analytics screen" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>33 · Analytics</b><span>Bookings, mix, funnel, retention, top providers</span><span class="badge-row"><span class="badge new">New</span></span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- reference -->
+  <section class="group" data-group="reference">
+    <div class="group-head">
+      <h2>Reference</h2>
+      <p>The untouched original mockup and source material</p>
+    </div>
+    <div class="grid">
+      <a class="screen" href="Karibu App Mockup.html" target="_blank" rel="noopener">
+        <span class="thumb"><iframe src="Karibu App Mockup.html" loading="lazy" title="Original mockup" tabindex="-1"></iframe><span class="open-hint">Open</span></span>
+        <span class="meta"><b>Original mockup</b><span>Home + Clinic detail · preserved as-is</span><span class="badge-row"><span class="badge">Do not edit</span></span></span>
+      </a>
+    </div>
+  </section>
+
+  <div class="note">
+    <h3>Scope and limits</h3>
+    <p>These screens illustrate flows and states. Payments, SMS, licences and M-Pesa callbacks are simulated with toasts and timers. Nothing is persisted, and no real personal or health data is collected. Use the written gap report in <code>docs/UI/README.md</code> to see what the docs asked for and what this gallery adds.</p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var filters = document.getElementById('filters');
+    var groups = Array.prototype.slice.call(document.querySelectorAll('[data-group]'));
+    filters.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      var key = btn.getAttribute('data-filter');
+      Array.prototype.forEach.call(filters.querySelectorAll('button'), function (b) {
+        b.classList.toggle('active', b === btn);
+      });
+      groups.forEach(function (group) {
+        group.style.display = key === 'all' || group.getAttribute('data-group') === key ? '' : 'none';
+      });
+    });
+  })();
+</script>
+</body>
+</html>

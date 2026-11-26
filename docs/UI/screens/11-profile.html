@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karibu — Profile</title>
+<link rel="stylesheet" href="karibu.css">
+</head>
+<body>
+<div class="phone">
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+
+  <main class="scroll">
+    <div class="row" style="margin-bottom:14px">
+      <a class="icon-btn" href="02-home.html" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <div class="center" style="flex:1">
+        <div class="h2">Profile</div>
+        <div class="tiny">Account and settings</div>
+      </div>
+      <button class="icon-btn" type="button" aria-label="Settings" onclick="K.toast('Settings sheet would open here')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+
+    <!-- identity -->
+    <div class="card glass" style="margin-bottom:14px">
+      <div class="row-start" style="gap:12px">
+        <span class="avatar lg">JE</span>
+        <div class="grow">
+          <div class="row" style="gap:6px">
+            <div class="h2">John Ekiru</div>
+            <span class="tag tag-neutral">Customer</span>
+          </div>
+          <div class="tiny" style="margin-top:2px">+254 712 345 678 · john@example.com</div>
+          <div class="status" style="margin-top:5px"><span class="dot"></span>Active · phone verified</div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px;gap:8px">
+        <button class="btn btn-ghost btn-sm grow" type="button" onclick="K.toast('Edit profile sheet would open here')">Edit profile</button>
+        <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Verification code sent')">Verify email</button>
+      </div>
+    </div>
+
+    <!-- stats -->
+    <div class="grid-3" style="margin-bottom:14px">
+      <a class="metric" href="09-booking-history.html" style="text-decoration:none;color:inherit">
+        <span class="value">2</span>
+        <span class="label">Upcoming</span>
+      </a>
+      <a class="metric" href="10-saved.html" style="text-decoration:none;color:inherit">
+        <span class="value">4</span>
+        <span class="label">Saved</span>
+      </a>
+      <a class="metric" href="14-review.html" style="text-decoration:none;color:inherit">
+        <span class="value">6</span>
+        <span class="label">Reviews</span>
+      </a>
+    </div>
+
+    <!-- menu -->
+    <div class="list" style="margin-bottom:14px">
+      <a class="list-item" href="09-booking-history.html">
+        <span class="thumb thumb-clinic">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
+        </span>
+        <div class="grow"><div class="h4">My bookings</div><div class="tiny">Upcoming, completed and cancelled</div></div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#5F7A70"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="list-item" href="10-saved.html">
+        <span class="thumb thumb-clinic">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        </span>
+        <div class="grow"><div class="h4">Saved places</div><div class="tiny">Hotels, clinics and hospitals</div></div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#5F7A70"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="list-item" href="12-notifications.html">
+        <span class="thumb thumb-amber">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
+        </span>
+        <div class="grow"><div class="h4">Notifications</div><div class="tiny">Reminders, confirmations and offers</div></div>
+        <span class="tag tag-pending">2 new</span>
+      </a>
+      <button class="list-item" type="button" style="text-align:left" onclick="K.toast('Payment methods sheet would open here')">
+        <span class="thumb thumb-amber">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>
+        </span>
+        <div class="grow"><div class="h4">Payment methods</div><div class="tiny">M-Pesa · +254 712 345 678</div></div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#5F7A70"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <button class="list-item" type="button" style="text-align:left" onclick="K.toast('Privacy centre would open here')">
+        <span class="thumb thumb-neutral">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <div class="grow"><div class="h4">Privacy and data</div><div class="tiny">Consent, retention, export and deletion</div></div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#5F7A70"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <button class="list-item" type="button" style="text-align:left" onclick="K.toast('Help centre would open here')">
+        <span class="thumb thumb-neutral">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/></svg>
+        </span>
+        <div class="grow"><div class="h4">Help and support</div><div class="tiny">FAQ, complaints and emergency guidance</div></div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#5F7A70"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <!-- role switcher -->
+    <div class="card glass" style="margin-bottom:14px">
+      <div class="row" style="margin-bottom:8px">
+        <div class="h3">Own a business?</div>
+        <span class="tag tag-amber">Provider</span>
+      </div>
+      <p class="tiny" style="margin-bottom:10px">Register a hotel, clinic or hospital, add branches, upload documents and manage bookings from one dashboard.</p>
+      <div class="row" style="gap:8px">
+        <a class="btn btn-primary btn-sm grow" href="20-provider-overview.html">Open provider dashboard</a>
+        <a class="btn btn-quiet btn-sm" href="30-admin-verification.html">Admin</a>
+      </div>
+    </div>
+
+    <!-- privacy note -->
+    <div class="card-flat" style="margin-bottom:14px">
+      <div class="row-start" style="gap:10px">
+        <span class="thumb-neutral" style="width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <div class="grow">
+          <div class="h4">Your health data stays minimal</div>
+          <div class="tiny">Karibu does not collect symptoms, medical history or diagnosis in the MVP. Appointments store only the provider, service, date and time.</div>
+        </div>
+      </div>
+    </div>
+
+    <a class="btn btn-quiet btn-block" href="01-auth.html" style="margin-bottom:8px">Sign out</a>
+    <p class="tiny center">Karibu v0.1 · Kakuma pilot · Made in Kenya</p>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main">
+    <a class="nav-item" href="02-home.html" aria-label="Home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>
+    </a>
+    <a class="nav-item" href="03-search.html" aria-label="Search">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    </a>
+    <a class="nav-fab" href="07-clinic-detail.html" aria-label="Quick book">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>
+    </a>
+    <a class="nav-item" href="10-saved.html" aria-label="Saved">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+    </a>
+    <a class="nav-item active" href="11-profile.html" aria-label="Profile">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+    </a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="karibu.js"></script>
+</body>
+</html>

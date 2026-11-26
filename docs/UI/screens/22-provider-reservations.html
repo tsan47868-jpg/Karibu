@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karibu Provider — Reservations</title>
+<link rel="stylesheet" href="karibu.css">
+</head>
+<body>
+<div class="phone" data-tab-scope>
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+
+  <main class="scroll">
+    <div class="row" style="margin-bottom:14px">
+      <a class="icon-btn" href="20-provider-overview.html" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <div class="center" style="flex:1">
+        <div class="h2">Reservations</div>
+        <div class="tiny">Savanna Suites · Thu 26 Nov</div>
+      </div>
+      <button class="icon-btn" type="button" aria-label="Export" onclick="K.toast('Reservations CSV exported')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>
+      </button>
+    </div>
+
+    <label class="input-icon" style="display:block;margin-bottom:12px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input class="input" data-search type="search" placeholder="Search guest, reference or room" aria-label="Search reservations" style="height:48px;border-radius:24px">
+    </label>
+
+    <div class="grid-3" style="margin-bottom:14px">
+      <div class="metric">
+        <span class="value">6</span>
+        <span class="label">Arrivals</span>
+      </div>
+      <div class="metric">
+        <span class="value">14</span>
+        <span class="label">In house</span>
+      </div>
+      <div class="metric">
+        <span class="value">5</span>
+        <span class="label">Departures</span>
+      </div>
+    </div>
+
+    <div class="tabs" data-tabs style="margin-bottom:14px" role="tablist" aria-label="Reservation stage">
+      <button class="active" type="button" data-tab="arrivals" role="tab" aria-selected="true">Arrivals</button>
+      <button type="button" data-tab="inhouse" role="tab" aria-selected="false">In house</button>
+      <button type="button" data-tab="departures" role="tab" aria-selected="false">Departures</button>
+    </div>
+
+    <!-- arrivals -->
+    <div data-tab-panel="arrivals">
+      <div class="stack">
+        <div class="card glass" data-search-item>
+          <div class="row" style="margin-bottom:10px">
+            <div class="row-start" style="gap:10px">
+              <span class="avatar">JM</span>
+              <div>
+                <div class="h4">Joy Mwangi</div>
+                <div class="tiny">KAR-4F2A91 · +254 712 345 678</div>
+              </div>
+            </div>
+            <span class="tag tag-verified">Confirmed</span>
+          </div>
+          <div class="data-row"><span class="k">Room</span><span class="v">Standard Double</span></div>
+          <div class="data-row"><span class="k">Guests</span><span class="v">2 adults</span></div>
+          <div class="data-row"><span class="k">Arrival</span><span class="v">14:00 · today</span></div>
+          <div class="data-row"><span class="k">Deposit paid</span><span class="v">KES 1,566 · M-Pesa</span></div>
+          <div class="data-row"><span class="k">Balance</span><span class="v">KES 3,654 at check-in</span></div>
+          <div class="row" style="margin-top:12px;gap:8px">
+            <button class="btn btn-primary btn-sm grow" type="button" onclick="K.toast('Joy Mwangi checked in')">Check in</button>
+            <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Calling guest')">Call guest</button>
+          </div>
+        </div>
+
+        <div class="card glass" data-search-item>
+          <div class="row" style="margin-bottom:10px">
+            <div class="row-start" style="gap:10px">
+              <span class="avatar amber">DO</span>
+              <div>
+                <div class="h4">David Ochieng</div>
+                <div class="tiny">KAR-8B1C20 · +254 733 001 442</div>
+              </div>
+            </div>
+            <span class="tag tag-pending">Hold · 8 min</span>
+          </div>
+          <div class="data-row"><span class="k">Room</span><span class="v">Deluxe Twin</span></div>
+          <div class="data-row"><span class="k">Guests</span><span class="v">1 adult</span></div>
+          <div class="data-row"><span class="k">Arrival</span><span class="v">16:30 · today</span></div>
+          <div class="data-row"><span class="k">Deposit</span><span class="v">Pending M-Pesa</span></div>
+          <div class="row" style="margin-top:12px;gap:8px">
+            <button class="btn btn-ghost btn-sm grow" type="button" onclick="K.toast('Hold extended by 10 minutes')">Extend hold</button>
+            <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Reservation released and room reopened')">Release</button>
+          </div>
+        </div>
+
+        <div class="card glass" data-search-item>
+          <div class="row" style="margin-bottom:10px">
+            <div class="row-start" style="gap:10px">
+              <span class="avatar" style="background:linear-gradient(135deg,#0A6EBD,#4AA8EA)">SK</span>
+              <div>
+                <div class="h4">Sarah Kimani</div>
+                <div class="tiny">KAR-2D9E77 · +254 700 884 112</div>
+              </div>
+            </div>
+            <span class="tag tag-verified">Paid in full</span>
+          </div>
+          <div class="data-row"><span class="k">Room</span><span class="v">Family Suite</span></div>
+          <div class="data-row"><span class="k">Guests</span><span class="v">2 adults · 2 children</span></div>
+          <div class="data-row"><span class="k">Arrival</span><span class="v">18:00 · today</span></div>
+          <div class="data-row"><span class="k">Total paid</span><span class="v">KES 11,368</span></div>
+          <div class="row" style="margin-top:12px;gap:8px">
+            <button class="btn btn-primary btn-sm grow" type="button" onclick="K.toast('Sarah Kimani checked in')">Check in</button>
+            <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Opening guest message thread')">Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- in house -->
+    <div data-tab-panel="inhouse" class="hide">
+      <div class="stack">
+        <div class="card glass" data-search-item>
+          <div class="row" style="margin-bottom:10px">
+            <div class="row-start" style="gap:10px">
+              <span class="avatar">MK</span>
+              <div>
+                <div class="h4">Mary Kiden</div>
+                <div class="tiny">KAR-7A3F10 · Standard Double</div>
+              </div>
+            </div>
+            <span class="tag tag-verified">In house</span>
+          </div>
+          <div class="data-row"><span class="k">Staying</span><span class="v">25 – 27 Nov · 2 nights</span></div>
+          <div class="data-row"><span class="k">Balance</span><span class="v">Paid</span></div>
+          <div class="row" style="margin-top:12px;gap:8px">
+            <button class="btn btn-ghost btn-sm grow" type="button" onclick="K.toast('Room service request logged')">Log request</button>
+            <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Checked out Mary Kiden')">Check out</button>
+          </div>
+        </div>
+        <div class="card glass" data-search-item>
+          <div class="row" style="margin-bottom:10px">
+            <div class="row-start" style="gap:10px">
+              <span class="avatar amber">AB</span>
+              <div>
+                <div class="h4">Ahmed Bwana</div>
+                <div class="tiny">KAR-5C8D42 · Deluxe Twin</div>
+              </div>
+            </div>
+            <span class="tag tag-verified">In house</span>
+          </div>
+          <div class="data-row"><span class="k">Staying</span><span class="v">24 – 26 Nov · 2 nights</span></div>
+          <div class="data-row"><span class="k">Balance</span><span class="v">KES 2,100 due at checkout</span></div>
+          <div class="row" style="margin-top:12px;gap:8px">
+            <button class="btn btn-ghost btn-sm grow" type="button" onclick="K.toast('Room service request logged')">Log request</button>
+            <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Checked out Ahmed Bwana')">Check out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- departures -->
+    <div data-tab-panel="departures" class="hide">
+      <div class="stack">
+        <div class="card glass" data-search-item>
+          <div class="row" style="margin-bottom:10px">
+            <div class="row-start" style="gap:10px">
+              <span class="avatar amber">AB</span>
+              <div>
+                <div class="h4">Ahmed Bwana</div>
+                <div class="tiny">KAR-5C8D42 · Deluxe Twin</div>
+              </div>
+            </div>
+            <span class="tag tag-pending">Balance due</span>
+          </div>
+          <div class="data-row"><span class="k">Checkout</span><span class="v">Before 11:00</span></div>
+          <div class="data-row"><span class="k">Balance</span><span class="v">KES 2,100</span></div>
+          <div class="row" style="margin-top:12px;gap:8px">
+            <button class="btn btn-primary btn-sm grow" type="button" onclick="K.toast('Payment recorded — receipt sent')">Record payment</button>
+            <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Checked out Ahmed Bwana')">Check out</button>
+          </div>
+        </div>
+        <div class="card glass" data-search-item>
+          <div class="row" style="margin-bottom:10px">
+            <div class="row-start" style="gap:10px">
+              <span class="avatar">WN</span>
+              <div>
+                <div class="h4">Wanjiku Njeri</div>
+                <div class="tiny">KAR-1E6B88 · Standard Double</div>
+              </div>
+            </div>
+            <span class="tag tag-verified">Paid</span>
+          </div>
+          <div class="data-row"><span class="k">Checkout</span><span class="v">Before 11:00</span></div>
+          <div class="data-row"><span class="k">Balance</span><span class="v">KES 0</span></div>
+          <div class="row" style="margin-top:12px;gap:8px">
+            <button class="btn btn-primary btn-sm grow" type="button" onclick="K.toast('Checked out Wanjiku Njeri')">Check out</button>
+            <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Feedback request queued')">Request review</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-flat" style="margin-top:14px">
+      <div class="row-start" style="gap:10px">
+        <span class="thumb-neutral" style="width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <div class="grow">
+          <div class="h4">Guest details are limited by design</div>
+          <div class="tiny">You see the name, phone and stay details needed to host the guest. Karibu does not expose payment credentials or unrelated personal data.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Provider">
+    <a class="nav-item" href="20-provider-overview.html" aria-label="Overview">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>
+    </a>
+    <a class="nav-item" href="21-provider-rooms.html" aria-label="Rooms">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>
+    </a>
+    <a class="nav-item active" href="22-provider-reservations.html" aria-label="Reservations">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
+    </a>
+    <a class="nav-item" href="24-provider-verification.html" aria-label="Verification">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    </a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="karibu.js"></script>
+</body>
+</html>

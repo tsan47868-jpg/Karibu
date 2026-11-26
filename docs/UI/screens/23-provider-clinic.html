@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karibu Provider — Clinic</title>
+<link rel="stylesheet" href="karibu.css">
+</head>
+<body>
+<div class="phone" data-tab-scope>
+  <div class="blob blob-a"></div>
+  <div class="blob blob-c"></div>
+
+  <main class="scroll">
+    <div class="row" style="margin-bottom:14px">
+      <a class="icon-btn" href="20-provider-overview.html" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <div class="center" style="flex:1">
+        <div class="h2">Clinic dashboard</div>
+        <div class="tiny">Lakeview Clinic · Kakuma</div>
+      </div>
+      <a class="icon-btn" href="24-provider-verification.html" aria-label="Verification">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      </a>
+    </div>
+
+    <div class="card glass" style="margin-bottom:14px">
+      <div class="row-start" style="gap:12px">
+        <span class="thumb thumb-clinic" style="width:52px;height:52px;border-radius:17px;display:flex;align-items:center;justify-content:center;flex:none">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.5v7M8.5 12h7"/></svg>
+        </span>
+        <div class="grow">
+          <div class="row" style="gap:6px">
+            <div class="h2" style="font-size:17px">Lakeview Clinic</div>
+            <span class="tag tag-verified">Verified</span>
+          </div>
+          <div class="tiny" style="margin-top:2px">General clinic · KMPDC licence active</div>
+          <div class="status" style="margin-top:4px"><span class="dot"></span>Open · closes 20:00</div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px;gap:8px">
+        <a class="btn btn-primary btn-sm grow" href="08-appointment.html">Book a patient</a>
+        <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Opening walk-in registration')">Walk-in</button>
+      </div>
+    </div>
+
+    <div class="tabs" data-tabs style="margin-bottom:14px" role="tablist" aria-label="Clinic sections">
+      <button class="active" type="button" data-tab="today" role="tab" aria-selected="true">Today</button>
+      <button type="button" data-tab="doctors" role="tab" aria-selected="false">Doctors</button>
+      <button type="button" data-tab="services" role="tab" aria-selected="false">Services</button>
+    </div>
+
+    <!-- today -->
+    <div data-tab-panel="today">
+      <div class="grid-2" style="margin-bottom:14px">
+        <div class="metric"><span class="value">12</span><span class="label">Appointments today</span><span class="trend">4 remaining</span></div>
+        <div class="metric"><span class="value">3</span><span class="label">Checked in</span><span class="trend down">1 waiting 15 min</span></div>
+        <div class="metric"><span class="value">KES 12k</span><span class="label">Collected today</span><span class="trend">+8%</span></div>
+        <div class="metric"><span class="value">2</span><span class="label">No-shows</span><span class="trend down">Follow up</span></div>
+      </div>
+
+      <div class="section-head" style="margin-bottom:10px">
+        <h2 class="h2">Next up</h2>
+        <span class="tiny">Thu 26 Nov</span>
+      </div>
+
+      <div class="list">
+        <div class="card glass" style="padding:12px">
+          <div class="row" style="margin-bottom:8px">
+            <div class="row-start" style="gap:10px">
+              <span class="kbd">16:30</span>
+              <div>
+                <div class="h4">John Ekiru</div>
+                <div class="tiny">Check-up · Dr. Amina Hassan</div>
+              </div>
+            </div>
+            <span class="tag tag-verified">Paid</span>
+          </div>
+          <div class="row" style="gap:8px">
+            <button class="btn btn-primary btn-sm grow" type="button" onclick="K.toast('John Ekiru checked in')">Check in</button>
+            <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Appointment marked no-show')">No-show</button>
+          </div>
+        </div>
+
+        <div class="card glass" style="padding:12px">
+          <div class="row" style="margin-bottom:8px">
+            <div class="row-start" style="gap:10px">
+              <span class="kbd">17:00</span>
+              <div>
+                <div class="h4">Fatuma Ali</div>
+                <div class="tiny">Lab test · Dr. Peter Otieno</div>
+              </div>
+            </div>
+            <span class="tag tag-pending">Pay at clinic</span>
+          </div>
+          <div class="row" style="gap:8px">
+            <button class="btn btn-ghost btn-sm grow" type="button" onclick="K.toast('Fatuma Ali checked in')">Check in</button>
+            <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Calling patient')">Call</button>
+          </div>
+        </div>
+
+        <div class="card glass" style="padding:12px">
+          <div class="row" style="margin-bottom:8px">
+            <div class="row-start" style="gap:10px">
+              <span class="kbd">17:30</span>
+              <div>
+                <div class="h4">Peter Lokwang</div>
+                <div class="tiny">Dental · Dr. Grace Wanjiru</div>
+              </div>
+            </div>
+            <span class="tag tag-verified">Paid</span>
+          </div>
+          <div class="row" style="gap:8px">
+            <button class="btn btn-ghost btn-sm grow" type="button" onclick="K.toast('Peter Lokwang checked in')">Check in</button>
+            <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Calling patient')">Call</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card glass" style="margin-top:14px">
+        <div class="row" style="margin-bottom:10px">
+          <div class="h3">Slot capacity</div>
+          <span class="tag tag-neutral">16:00 – 18:30</span>
+        </div>
+        <div class="data-row"><span class="k">General · Dr. Amina</span><span class="v">1 slot left</span></div>
+        <div class="data-row"><span class="k">General · Dr. Peter</span><span class="v">2 slots left</span></div>
+        <div class="data-row"><span class="k">Maternal · Dr. Grace</span><span class="v">Full</span></div>
+        <div class="data-row"><span class="k">Laboratory</span><span class="v">Walk-in only</span></div>
+      </div>
+    </div>
+
+    <!-- doctors -->
+    <div data-tab-panel="doctors" class="hide">
+      <div class="section-head" style="margin-bottom:10px">
+        <h2 class="h2">Doctors</h2>
+        <button class="link" type="button" style="border:0;background:transparent;padding:0;font-size:12px" onclick="K.toast('Invite doctor flow would open here')">Invite</button>
+      </div>
+      <div class="list">
+        <div class="list-item">
+          <span class="avatar">AH</span>
+          <div class="grow">
+            <div class="row" style="gap:6px">
+              <div class="h4">Dr. Amina Hassan</div>
+              <span class="tag tag-verified">Licence active</span>
+            </div>
+            <div class="tiny" style="margin-top:2px">General practitioner · 12 years</div>
+            <div class="status" style="margin-top:4px"><span class="dot"></span>On duty · until 20:00</div>
+          </div>
+          <button class="icon-btn sm" type="button" aria-label="Edit Dr. Amina Hassan" onclick="K.toast('Doctor profile opened')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg>
+          </button>
+        </div>
+        <div class="list-item">
+          <span class="avatar" style="background:linear-gradient(135deg,#0A6EBD,#4AA8EA)">PO</span>
+          <div class="grow">
+            <div class="row" style="gap:6px">
+              <div class="h4">Dr. Peter Otieno</div>
+              <span class="tag tag-verified">Licence active</span>
+            </div>
+            <div class="tiny" style="margin-top:2px">General practitioner · 8 years</div>
+            <div class="status" style="margin-top:4px"><span class="dot"></span>On duty · until 18:00</div>
+          </div>
+          <button class="icon-btn sm" type="button" aria-label="Edit Dr. Peter Otieno" onclick="K.toast('Doctor profile opened')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg>
+          </button>
+        </div>
+        <div class="list-item">
+          <span class="avatar amber">GW</span>
+          <div class="grow">
+            <div class="row" style="gap:6px">
+              <div class="h4">Dr. Grace Wanjiru</div>
+              <span class="tag tag-pending">Renewal due</span>
+            </div>
+            <div class="tiny" style="margin-top:2px">Maternal care · 15 years</div>
+            <div class="status" style="margin-top:4px"><span class="dot amber"></span>Off duty · licence renews 12 Dec</div>
+          </div>
+          <button class="icon-btn sm" type="button" aria-label="Edit Dr. Grace Wanjiru" onclick="K.toast('Doctor profile opened')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="card-flat" style="margin-top:14px">
+        <div class="row-start" style="gap:10px">
+          <span class="thumb-amber" style="width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.6 17.4A1.5 1.5 0 0 0 3.9 20h16.2a1.5 1.5 0 0 0 1.3-2.6L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+          </span>
+          <div class="grow">
+            <div class="h4">A doctor cannot be booked while their licence is expired</div>
+            <div class="tiny">Renewals are checked by the admin team. Existing appointments stay visible for continuity, but new slots are paused.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- services -->
+    <div data-tab-panel="services" class="hide">
+      <div class="section-head" style="margin-bottom:10px">
+        <h2 class="h2">Services and prices</h2>
+        <span class="tiny">Shown to customers</span>
+      </div>
+      <div class="stack">
+        <div class="card glass">
+          <div class="row" style="margin-bottom:8px">
+            <div>
+              <div class="h4">General check-up</div>
+              <div class="tiny">30 min · General department</div>
+            </div>
+            <span class="tag tag-verified">Active</span>
+          </div>
+          <div class="row" style="gap:8px">
+            <label class="field grow">
+              <span>Price</span>
+              <input class="input" type="text" value="KES 1,000" aria-label="Check-up price">
+            </label>
+            <button class="btn btn-quiet btn-sm" type="button" onclick="K.toast('Check-up price updated')">Update</button>
+          </div>
+        </div>
+        <div class="card glass">
+          <div class="row" style="margin-bottom:8px">
+            <div>
+              <div class="h4">Laboratory test</div>
+              <div class="tiny">20 min · Laboratory</div>
+            </div>
+            <span class="tag tag-verified">Active</span>
+          </div>
+          <div class="row" style="gap:8px">
+            <label class="field grow">
+              <span>Price</span>
+              <input class="input" type="text" value="KES 1,500" aria-label="Lab test price">
+            </label>
+            <button class="btn btn-quiet btn-sm" type="button" onclick="K.toast('Lab test price updated')">Update</button>
+          </div>
+        </div>
+        <div class="card glass">
+          <div class="row" style="margin-bottom:8px">
+            <div>
+              <div class="h4">Dental</div>
+              <div class="tiny">45 min · Dental</div>
+            </div>
+            <span class="tag tag-verified">Active</span>
+          </div>
+          <div class="row" style="gap:8px">
+            <label class="field grow">
+              <span>Price</span>
+              <input class="input" type="text" value="KES 2,000" aria-label="Dental price">
+            </label>
+            <button class="btn btn-quiet btn-sm" type="button" onclick="K.toast('Dental price updated')">Update</button>
+          </div>
+        </div>
+        <div class="card glass" style="opacity:.75">
+          <div class="row" style="margin-bottom:8px">
+            <div>
+              <div class="h4">Maternity package</div>
+              <div class="tiny">Facility policy required before listing</div>
+            </div>
+            <span class="tag tag-neutral">Hidden</span>
+          </div>
+          <div class="row" style="gap:8px">
+            <label class="field grow">
+              <span>Price</span>
+              <input class="input" type="text" value="KES 2,500" aria-label="Maternity price">
+            </label>
+            <button class="btn btn-quiet btn-sm" type="button" onclick="K.toast('Maternity package hidden until policy is uploaded')">Publish</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Provider">
+    <a class="nav-item" href="20-provider-overview.html" aria-label="Overview">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>
+    </a>
+    <a class="nav-item active" href="23-provider-clinic.html" aria-label="Clinic">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.5v7M8.5 12h7"/></svg>
+    </a>
+    <a class="nav-item" href="22-provider-reservations.html" aria-label="Bookings">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
+    </a>
+    <a class="nav-item" href="24-provider-verification.html" aria-label="Verification">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    </a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="karibu.js"></script>
+</body>
+</html>

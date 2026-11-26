@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karibu — Nearby search</title>
+<link rel="stylesheet" href="karibu.css">
+</head>
+<body>
+<div class="phone">
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+
+  <main class="scroll" data-search-scope>
+    <div class="row" style="margin-bottom:14px">
+      <a class="icon-btn" href="02-home.html" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <div class="center" style="flex:1">
+        <div class="h2">Nearby</div>
+        <div class="tiny">Kakuma · 2 km radius</div>
+      </div>
+      <button class="icon-btn" type="button" data-open-sheet="filter-sheet" aria-label="Filters">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/><circle cx="8" cy="6" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+
+    <label class="input-icon" style="display:block;margin-bottom:12px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input class="input" data-search type="search" placeholder="Search name, service or area" aria-label="Search providers" style="height:48px;border-radius:24px">
+    </label>
+
+    <!-- map + list together -->
+    <div class="map" style="margin-bottom:12px" aria-label="Map of nearby providers">
+      <a class="pin hotel" href="04-hotel-detail.html" style="left:48px;top:54px" aria-label="Savanna Suites">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>
+      </a>
+      <a class="pin clinic" href="07-clinic-detail.html" style="left:150px;top:96px" aria-label="Lakeview Clinic">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.5v7M8.5 12h7"/></svg>
+      </a>
+      <a class="pin hospital" href="07-clinic-detail.html" style="left:246px;top:60px" aria-label="Riverside Hospital">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v15"/><path d="M3 21h18"/><path d="M12 9v6M9 12h6"/></svg>
+      </a>
+      <a class="pin emergency" href="13-emergency.html" style="left:292px;top:142px" aria-label="Emergency facilities">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+      </a>
+      <div class="map-legend">
+        <span>Hotel</span><span>Clinic</span><span>Hospital</span><span style="color:#B42318">Emergency</span>
+      </div>
+      <button class="icon-btn sm" type="button" aria-label="My location" style="position:absolute;right:12px;top:12px;z-index:3;background:rgba(255,255,255,.8)" onclick="K.toast('Centred on your location')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+      </button>
+    </div>
+
+    <div class="chip-row" data-chip-group style="margin-bottom:8px" aria-label="Distance">
+      <button class="chip active" type="button" data-chip aria-pressed="true" data-toast="Showing places within 2 km">Within 2 km</button>
+      <button class="chip" type="button" data-chip aria-pressed="false" data-toast="Showing places within 5 km">Within 5 km</button>
+      <button class="chip" type="button" data-chip aria-pressed="false" data-toast="Showing places within 10 km">Within 10 km</button>
+      <button class="chip" type="button" data-chip aria-pressed="false" data-toast="Filtered to open now">Open now</button>
+      <button class="chip" type="button" data-chip aria-pressed="false" data-toast="Filtered to available appointments today">Available today</button>
+    </div>
+
+    <div class="section-head" style="margin:12px 0 10px">
+      <h2 class="h2" data-search-count>6 results</h2>
+      <span class="tiny">Sorted by distance</span>
+    </div>
+
+    <div class="list">
+      <a class="list-item" href="04-hotel-detail.html" data-search-item>
+        <span class="thumb thumb-hotel">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>
+        </span>
+        <div class="grow">
+          <div class="row" style="gap:6px">
+            <div class="h4">Savanna Suites</div>
+            <span class="tag tag-hotel">Hotel</span>
+          </div>
+          <div class="tiny" style="margin-top:2px">0.8 km · Rooms from KES 4,500</div>
+          <div class="status" style="margin-top:5px"><span class="dot"></span>Open until 22:00</div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#5F7A70"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+
+      <a class="list-item" href="07-clinic-detail.html" data-search-item>
+        <span class="thumb thumb-clinic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.5v7M8.5 12h7"/></svg>
+        </span>
+        <div class="grow">
+          <div class="row" style="gap:6px">
+            <div class="h4">Lakeview Clinic</div>
+            <span class="tag tag-clinic">Clinic</span>
+            <span class="tag tag-verified">Verified</span>
+          </div>
+          <div class="tiny" style="margin-top:2px">1.2 km · Next slot 16:30 · KES 1,000</div>
+          <div class="status" style="margin-top:5px"><span class="dot"></span>Open until 20:00</div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#5F7A70"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+
+      <a class="list-item" href="07-clinic-detail.html" data-search-item>
+        <span class="thumb thumb-hospital">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v15"/><path d="M3 21h18"/><path d="M12 9v6M9 12h6"/></svg>
+        </span>
+        <div class="grow">
+          <div class="row" style="gap:6px">
+            <div class="h4">Riverside Hospital</div>
+            <span class="tag tag-hospital">Hospital</span>
+            <span class="tag tag-verified">Verified</span>
+          </div>
+          <div class="tiny" style="margin-top:2px">2.4 km · Emergency · 24 hours</div>
+          <div class="status" style="margin-top:5px"><span class="dot pulse"></span>Open 24 hours</div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#5F7A70"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+
+      <a class="list-item" href="04-hotel-detail.html" data-search-item>
+        <span class="thumb thumb-hotel">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>
+        </span>
+        <div class="grow">
+          <div class="row" style="gap:6px">
+            <div class="h4">Baobab Lodge</div>
+            <span class="tag tag-hotel">Hotel</span>
+          </div>
+          <div class="tiny" style="margin-top:2px">2.9 km · Rooms from KES 3,200</div>
+          <div class="status" style="margin-top:5px"><span class="dot"></span>Open 24 hours</div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#5F7A70"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+
+      <a class="list-item" href="07-clinic-detail.html" data-search-item>
+        <span class="thumb thumb-clinic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.5v7M8.5 12h7"/></svg>
+        </span>
+        <div class="grow">
+          <div class="row" style="gap:6px">
+            <div class="h4">Sunrise Medical</div>
+            <span class="tag tag-clinic">Clinic</span>
+            <span class="tag tag-verified">Verified</span>
+          </div>
+          <div class="tiny" style="margin-top:2px">3.1 km · Next slot 17:00 · KES 800</div>
+          <div class="status" style="margin-top:5px"><span class="dot"></span>Open until 18:00</div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#5F7A70"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+
+      <a class="list-item" href="07-clinic-detail.html" data-search-item>
+        <span class="thumb thumb-hospital">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v15"/><path d="M3 21h18"/><path d="M12 9v6M9 12h6"/></svg>
+        </span>
+        <div class="grow">
+          <div class="row" style="gap:6px">
+            <div class="h4">Unity Hospital</div>
+            <span class="tag tag-hospital">Hospital</span>
+            <span class="tag tag-verified">Verified</span>
+          </div>
+          <div class="tiny" style="margin-top:2px">4.0 km · Departments · 24 hours</div>
+          <div class="status" style="margin-top:5px"><span class="dot"></span>Open 24 hours</div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#5F7A70"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="card-flat" style="margin-top:14px">
+      <div class="row-start" style="gap:10px">
+        <span class="dot pulse"></span>
+        <div class="grow">
+          <div class="h4">Emergency?</div>
+          <div class="tiny">Call 999 or 112. Show nearby emergency-capable facilities without signing in.</div>
+        </div>
+        <a class="btn btn-sm btn-danger" href="13-emergency.html">Open</a>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main">
+    <a class="nav-item" href="02-home.html" aria-label="Home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>
+    </a>
+    <a class="nav-item active" href="03-search.html" aria-label="Search">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    </a>
+    <a class="nav-fab" href="07-clinic-detail.html" aria-label="Quick book">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>
+    </a>
+    <a class="nav-item" href="10-saved.html" aria-label="Saved">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+    </a>
+    <a class="nav-item" href="11-profile.html" aria-label="Profile">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+    </a>
+  </nav>
+
+  <!-- filters -->
+  <div class="sheet hide" id="filter-sheet" role="dialog" aria-modal="true" aria-label="Filters">
+    <div class="sheet-handle"></div>
+    <div class="row" style="margin-bottom:14px">
+      <div class="h2">Filters</div>
+      <button class="icon-btn sm" type="button" data-close-sheet="filter-sheet" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="stack">
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px">Distance</div>
+        <div class="segmented">
+          <button class="active" type="button">2 km</button>
+          <button type="button">5 km</button>
+          <button type="button">10 km</button>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px">Category</div>
+        <div class="chip-row" data-chip-group style="margin-right:0;padding-right:0;flex-wrap:wrap">
+          <button class="chip active" type="button" data-chip aria-pressed="true">All</button>
+          <button class="chip" type="button" data-chip aria-pressed="false">Hotels</button>
+          <button class="chip" type="button" data-chip aria-pressed="false">Clinics</button>
+          <button class="chip" type="button" data-chip aria-pressed="false">Hospitals</button>
+          <button class="chip danger" type="button" data-chip aria-pressed="false">Emergency</button>
+        </div>
+      </div>
+      <div class="card-flat">
+        <div class="row" style="padding:6px 0">
+          <div><div class="h4">Open now</div><div class="tiny">Hide closed providers</div></div>
+          <button class="switch on" type="button" role="switch" aria-checked="true" aria-label="Open now"></button>
+        </div>
+        <div class="divider"></div>
+        <div class="row" style="padding:6px 0">
+          <div><div class="h4">Available today</div><div class="tiny">Only show bookable slots</div></div>
+          <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Available today"></button>
+        </div>
+        <div class="divider"></div>
+        <div class="row" style="padding:6px 0">
+          <div><div class="h4">Emergency capable</div><div class="tiny">Facilities that accept emergencies</div></div>
+          <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Emergency capable"></button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" type="button" data-close-sheet="filter-sheet" onclick="K.toast('Filters applied')">Show 6 results</button>
+      <button class="btn btn-quiet btn-block" type="button" onclick="K.toast('Filters cleared')">Clear all</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="karibu.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karibu — Book Savanna Suites</title>
+<link rel="stylesheet" href="karibu.css">
+</head>
+<body>
+<div class="phone">
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+
+  <main class="scroll" style="padding-bottom:120px">
+    <div class="row" style="margin-bottom:14px">
+      <a class="icon-btn" href="04-hotel-detail.html" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <div class="center" style="flex:1">
+        <div class="h2">Book your stay</div>
+        <div class="tiny">Step 1 of 2 · Room and dates</div>
+      </div>
+      <span class="kbd">1/2</span>
+    </div>
+
+    <div class="progress" style="margin-bottom:16px"><span style="width:50%"></span></div>
+
+    <!-- room summary -->
+    <div class="card glass" style="display:flex;gap:12px;align-items:center;margin-bottom:14px">
+      <span class="thumb thumb-hotel" style="width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;flex:none">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>
+      </span>
+      <div class="grow">
+        <div class="row" style="gap:6px">
+          <div class="h3">Standard Double</div>
+          <span class="tag tag-hotel">Hotel</span>
+        </div>
+        <div class="tiny" style="margin-top:2px">Savanna Suites · Kakuma Town</div>
+        <div class="tiny" style="margin-top:4px">1 double bed · Breakfast included · Free cancellation</div>
+      </div>
+    </div>
+
+    <!-- dates -->
+    <div class="section-head" style="margin-bottom:8px">
+      <h2 class="h2">Dates</h2>
+      <span class="tiny">1 night minimum</span>
+    </div>
+    <div class="grid-2" style="margin-bottom:8px">
+      <button class="card-flat" type="button" style="text-align:left;border:1px solid rgba(255,255,255,.85)" onclick="K.toast('Date picker would open here')">
+        <div class="tiny">Check-in</div>
+        <div class="h3" style="margin-top:2px">Thu 26 Nov</div>
+        <div class="tiny" style="margin-top:2px">From 14:00</div>
+      </button>
+      <button class="card-flat" type="button" style="text-align:left;border:1px solid rgba(255,255,255,.85)" onclick="K.toast('Date picker would open here')">
+        <div class="tiny">Check-out</div>
+        <div class="h3" id="checkout" style="margin-top:2px">Fri 27 Nov</div>
+        <div class="tiny" style="margin-top:2px">Until 11:00</div>
+      </button>
+    </div>
+
+    <div class="segmented" id="nights" style="margin-bottom:14px" role="group" aria-label="Number of nights">
+      <button class="active" type="button" data-nights="1">1 night</button>
+      <button type="button" data-nights="2">2 nights</button>
+      <button type="button" data-nights="3">3 nights</button>
+    </div>
+
+    <!-- guests + rooms -->
+    <div class="card glass" style="margin-bottom:14px">
+      <div class="row" style="padding:4px 0">
+        <div>
+          <div class="h4">Guests</div>
+          <div class="tiny">Adults and children</div>
+        </div>
+        <div class="row-start" data-stepper data-min="1" data-max="6" style="gap:10px">
+          <button class="icon-btn sm" type="button" data-step="-" aria-label="Fewer guests">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+          </button>
+          <span class="h3" data-count>2</span>
+          <button class="icon-btn sm" type="button" data-step="+" aria-label="More guests">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="row" style="padding:4px 0">
+        <div>
+          <div class="h4">Rooms</div>
+          <div class="tiny">Standard Double</div>
+        </div>
+        <div class="row-start" data-stepper data-min="1" data-max="3" style="gap:10px">
+          <button class="icon-btn sm" type="button" data-step="-" aria-label="Fewer rooms">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+          </button>
+          <span class="h3" data-count>1</span>
+          <button class="icon-btn sm" type="button" data-step="+" aria-label="More rooms">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- availability -->
+    <div class="card-flat" style="margin-bottom:14px;border-left:3px solid #2FCB8C">
+      <div class="row-start" style="gap:10px">
+        <span class="dot pulse"></span>
+        <div class="grow">
+          <div class="h4">Available for your dates</div>
+          <div class="tiny">3 Standard Double rooms left. We hold your room for 10 minutes while you pay.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- price -->
+    <div class="card glass" style="margin-bottom:14px">
+      <div class="row" style="margin-bottom:10px">
+        <div class="h3">Price details</div>
+        <span class="tag tag-neutral"><span id="night-count">1</span> night</span>
+      </div>
+      <div class="data-row">
+        <span class="k">KES 4,500 × <span id="night-count-2">1</span> night</span>
+        <span class="v" id="room-total">KES 4,500</span>
+      </div>
+      <div class="data-row">
+        <span class="k">Taxes and fees (16%)</span>
+        <span class="v" id="tax-total">KES 720</span>
+      </div>
+      <div class="data-row">
+        <span class="k strong" style="color:#0B3B2E;font-size:13px">Total</span>
+        <span class="v price" id="grand-total" style="font-size:17px">KES 5,220</span>
+      </div>
+      <div class="data-row">
+        <span class="k">Pay now (30% deposit)</span>
+        <span class="v" id="deposit-total">KES 1,566</span>
+      </div>
+      <p class="tiny" style="margin-top:8px">The balance is paid at the hotel. You will receive an SMS confirmation after M-Pesa verifies the deposit.</p>
+    </div>
+
+    <!-- policy -->
+    <div class="stack-sm" style="margin-bottom:14px">
+      <div class="row-start" style="gap:8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#0B7A52"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        <span class="tiny">Free cancellation until 24 hours before check-in</span>
+      </div>
+      <div class="row-start" style="gap:8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#0B7A52"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        <span class="tiny">No prepayment for the balance; pay at the hotel</span>
+      </div>
+      <div class="row-start" style="gap:8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#0B7A52"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        <span class="tiny">Instant SMS confirmation and reminder</span>
+      </div>
+    </div>
+  </main>
+
+  <div style="position:absolute;z-index:20;left:16px;right:16px;bottom:18px;display:flex;gap:10px">
+    <div class="card-flat" style="flex:none;padding:8px 12px;border-radius:20px;display:flex;flex-direction:column;justify-content:center">
+      <span class="tiny">Pay now</span>
+      <span class="price" id="pay-now" style="font-size:15px">KES 1,566</span>
+    </div>
+    <a class="btn btn-primary grow" href="06-payment.html" style="height:56px;border-radius:28px;justify-content:space-between;padding:0 22px">
+      Continue to payment
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="karibu.js"></script>
+<script>
+  (function () {
+    var nights = 1;
+    var rate = 4500;
+    var checkoutDates = { 1: 'Fri 27 Nov', 2: 'Sat 28 Nov', 3: 'Sun 29 Nov' };
+
+    function money(n) {
+      return 'KES ' + Math.round(n).toLocaleString('en-KE');
+    }
+
+    function render() {
+      var room = rate * nights;
+      var tax = room * 0.16;
+      var total = room + tax;
+      var deposit = total * 0.3;
+      document.getElementById('checkout').textContent = checkoutDates[nights];
+      document.getElementById('night-count').textContent = nights;
+      document.getElementById('night-count-2').textContent = nights;
+      document.getElementById('room-total').textContent = money(room);
+      document.getElementById('tax-total').textContent = money(tax);
+      document.getElementById('grand-total').textContent = money(total);
+      document.getElementById('deposit-total').textContent = money(deposit);
+      document.getElementById('pay-now').textContent = money(deposit);
+    }
+
+    document.getElementById('nights').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-nights]');
+      if (!btn) return;
+      nights = parseInt(btn.getAttribute('data-nights'), 10);
+      Array.prototype.forEach.call(this.querySelectorAll('button'), function (b) {
+        b.classList.toggle('active', b === btn);
+      });
+      render();
+    });
+
+    render();
+  })();
+</script>
+</body>
+</html>

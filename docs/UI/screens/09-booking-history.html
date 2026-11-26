@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karibu — My bookings</title>
+<link rel="stylesheet" href="karibu.css">
+</head>
+<body>
+<div class="phone" data-tab-scope>
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+
+  <main class="scroll">
+    <div class="row" style="margin-bottom:14px">
+      <a class="icon-btn" href="11-profile.html" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <div class="center" style="flex:1">
+        <div class="h2">My bookings</div>
+        <div class="tiny">Hotels, clinics and hospitals</div>
+      </div>
+      <a class="icon-btn" href="12-notifications.html" aria-label="Notifications">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
+      </a>
+    </div>
+
+    <div class="tabs" data-tabs style="margin-bottom:14px" role="tablist" aria-label="Booking status">
+      <button class="active" type="button" data-tab="upcoming" role="tab" aria-selected="true">Upcoming</button>
+      <button type="button" data-tab="completed" role="tab" aria-selected="false">Completed</button>
+      <button type="button" data-tab="cancelled" role="tab" aria-selected="false">Cancelled</button>
+    </div>
+
+    <!-- upcoming -->
+    <div data-tab-panel="upcoming">
+      <div class="stack">
+        <div class="card glass">
+          <div class="row" style="margin-bottom:10px">
+            <div class="row-start" style="gap:8px">
+              <span class="thumb thumb-hotel" style="width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>
+              </span>
+              <div>
+                <div class="h4">Savanna Suites</div>
+                <div class="tiny">Hotel · Standard Double</div>
+              </div>
+            </div>
+            <span class="tag tag-verified">Confirmed</span>
+          </div>
+          <div class="data-row">
+            <span class="k">Check-in</span>
+            <span class="v">Thu 26 Nov · 14:00</span>
+          </div>
+          <div class="data-row">
+            <span class="k">Check-out</span>
+            <span class="v">Fri 27 Nov · 11:00</span>
+          </div>
+          <div class="data-row">
+            <span class="k">Reference</span>
+            <span class="v">KAR-4F2A91</span>
+          </div>
+          <div class="row" style="margin-top:12px;gap:8px">
+            <button class="btn btn-ghost btn-sm grow" type="button" data-open-sheet="booking-hotel">View details</button>
+            <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Opening directions to Kakuma Town')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              Directions
+            </button>
+          </div>
+        </div>
+
+        <div class="card glass">
+          <div class="row" style="margin-bottom:10px">
+            <div class="row-start" style="gap:8px">
+              <span class="thumb thumb-clinic" style="width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.5v7M8.5 12h7"/></svg>
+              </span>
+              <div>
+                <div class="h4">Lakeview Clinic</div>
+                <div class="tiny">Clinic · Check-up</div>
+              </div>
+            </div>
+            <span class="tag tag-verified">Confirmed</span>
+          </div>
+          <div class="data-row">
+            <span class="k">Doctor</span>
+            <span class="v">Dr. Amina Hassan</span>
+          </div>
+          <div class="data-row">
+            <span class="k">When</span>
+            <span class="v">Thu 26 Nov · 16:30</span>
+          </div>
+          <div class="data-row">
+            <span class="k">Reference</span>
+            <span class="v">KAR-C8T3M2</span>
+          </div>
+          <div class="row" style="margin-top:12px;gap:8px">
+            <button class="btn btn-ghost btn-sm grow" type="button" data-open-sheet="booking-clinic">View details</button>
+            <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Calendar invite downloaded')">Add to calendar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- completed -->
+    <div data-tab-panel="completed" class="hide">
+      <div class="stack">
+        <div class="card glass">
+          <div class="row" style="margin-bottom:10px">
+            <div class="row-start" style="gap:8px">
+              <span class="thumb thumb-hotel" style="width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>
+              </span>
+              <div>
+                <div class="h4">Baobab Lodge</div>
+                <div class="tiny">Hotel · Deluxe Twin</div>
+              </div>
+            </div>
+            <span class="tag tag-neutral">Completed</span>
+          </div>
+          <div class="data-row">
+            <span class="k">Stayed</span>
+            <span class="v">12 – 14 Oct 2026</span>
+          </div>
+          <div class="data-row">
+            <span class="k">Total paid</span>
+            <span class="v">KES 7,192</span>
+          </div>
+          <a class="btn btn-amber btn-sm btn-block" href="14-review.html" style="margin-top:12px">Leave a review</a>
+        </div>
+
+        <div class="card glass">
+          <div class="row" style="margin-bottom:10px">
+            <div class="row-start" style="gap:8px">
+              <span class="thumb thumb-clinic" style="width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.5v7M8.5 12h7"/></svg>
+              </span>
+              <div>
+                <div class="h4">Sunrise Medical</div>
+                <div class="tiny">Clinic · Lab test</div>
+              </div>
+            </div>
+            <span class="tag tag-neutral">Completed</span>
+          </div>
+          <div class="data-row">
+            <span class="k">Visited</span>
+            <span class="v">3 Oct 2026</span>
+          </div>
+          <div class="data-row">
+            <span class="k">Paid</span>
+            <span class="v">KES 1,500</span>
+          </div>
+          <div class="row" style="margin-top:12px;gap:8px">
+            <a class="btn btn-ghost btn-sm grow" href="14-review.html">Leave a review</a>
+            <a class="btn btn-quiet btn-sm grow" href="07-clinic-detail.html">Book again</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- cancelled -->
+    <div data-tab-panel="cancelled" class="hide">
+      <div class="stack">
+        <div class="card glass">
+          <div class="row" style="margin-bottom:10px">
+            <div class="row-start" style="gap:8px">
+              <span class="thumb thumb-hospital" style="width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v15"/><path d="M3 21h18"/><path d="M12 9v6M9 12h6"/></svg>
+              </span>
+              <div>
+                <div class="h4">Unity Hospital</div>
+                <div class="tiny">Hospital · Consultation</div>
+              </div>
+            </div>
+            <span class="tag tag-emergency">Cancelled</span>
+          </div>
+          <div class="data-row">
+            <span class="k">Was scheduled</span>
+            <span class="v">28 Sep 2026</span>
+          </div>
+          <div class="data-row">
+            <span class="k">Refund</span>
+            <span class="v">KES 1,200 · processed</span>
+          </div>
+          <a class="btn btn-ghost btn-sm btn-block" href="07-clinic-detail.html" style="margin-top:12px">Book again</a>
+        </div>
+
+        <div class="card-flat">
+          <div class="row-start" style="gap:10px">
+            <span class="thumb-neutral" style="width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+            </span>
+            <div class="grow">
+              <div class="h4">Cancellation and refunds</div>
+              <div class="tiny">Hotel deposits are refunded to M-Pesa within 3–5 working days when cancelled in time. Clinic refunds follow the facility policy shown before payment.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main">
+    <a class="nav-item" href="02-home.html" aria-label="Home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>
+    </a>
+    <a class="nav-item" href="03-search.html" aria-label="Search">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    </a>
+    <a class="nav-fab" href="07-clinic-detail.html" aria-label="Quick book">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>
+    </a>
+    <a class="nav-item" href="10-saved.html" aria-label="Saved">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+    </a>
+    <a class="nav-item active" href="11-profile.html" aria-label="Profile">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+    </a>
+  </nav>
+
+  <!-- hotel booking sheet -->
+  <div class="sheet hide" id="booking-hotel" role="dialog" aria-modal="true" aria-label="Hotel booking details">
+    <div class="sheet-handle"></div>
+    <div class="row" style="margin-bottom:12px">
+      <div>
+        <div class="h2">Savanna Suites</div>
+        <div class="tiny">Booking KAR-4F2A91</div>
+      </div>
+      <button class="icon-btn sm" type="button" data-close-sheet="booking-hotel" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="data-row"><span class="k">Room</span><span class="v">Standard Double</span></div>
+    <div class="data-row"><span class="k">Dates</span><span class="v">Thu 26 → Fri 27 Nov</span></div>
+    <div class="data-row"><span class="k">Guests</span><span class="v">2 adults</span></div>
+    <div class="data-row"><span class="k">Total</span><span class="v">KES 5,220</span></div>
+    <div class="data-row"><span class="k">Deposit paid</span><span class="v">KES 1,566 · M-Pesa</span></div>
+    <div class="data-row"><span class="k">Balance at hotel</span><span class="v">KES 3,654</span></div>
+    <div class="row" style="margin-top:14px;gap:8px">
+      <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Cancellation request started')">Cancel booking</button>
+      <a class="btn btn-primary btn-sm grow" href="04-hotel-detail.html">Hotel page</a>
+    </div>
+  </div>
+
+  <!-- clinic booking sheet -->
+  <div class="sheet hide" id="booking-clinic" role="dialog" aria-modal="true" aria-label="Clinic booking details">
+    <div class="sheet-handle"></div>
+    <div class="row" style="margin-bottom:12px">
+      <div>
+        <div class="h2">Lakeview Clinic</div>
+        <div class="tiny">Booking KAR-C8T3M2</div>
+      </div>
+      <button class="icon-btn sm" type="button" data-close-sheet="booking-clinic" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="data-row"><span class="k">Doctor</span><span class="v">Dr. Amina Hassan</span></div>
+    <div class="data-row"><span class="k">Service</span><span class="v">Check-up · 30 min</span></div>
+    <div class="data-row"><span class="k">When</span><span class="v">Thu 26 Nov · 16:30</span></div>
+    <div class="data-row"><span class="k">Fee</span><span class="v">KES 1,000 · M-Pesa</span></div>
+    <div class="data-row"><span class="k">Status</span><span class="v">Confirmed by clinic</span></div>
+    <div class="row" style="margin-top:14px;gap:8px">
+      <button class="btn btn-quiet btn-sm grow" type="button" onclick="K.toast('Cancellation request started')">Cancel appointment</button>
+      <a class="btn btn-primary btn-sm grow" href="07-clinic-detail.html">Clinic page</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="karibu.js"></script>
+</body>
+</html>

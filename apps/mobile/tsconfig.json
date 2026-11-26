@@ -1,0 +1,12 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "paths": {
+      "@karibu/shared": ["../../packages/shared/src/index.ts"],
+      "@karibu/shared/*": ["../../packages/shared/src/*"]
+    }
+  }
+}

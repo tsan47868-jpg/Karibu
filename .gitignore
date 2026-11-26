@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+**/node_modules/
+
+# next
+.next/
+**/.next/
+out/
+
+# expo
+.expo/
+**/.expo/
+dist/
+
+# misc
+*.log
+.env
+.env.local
+.DS_Store
+Thumbs.db
+_export_test/
