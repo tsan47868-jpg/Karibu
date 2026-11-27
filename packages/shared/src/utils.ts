@@ -1,5 +1,16 @@
+import type { Place } from "./types";
+
 export function formatKes(amount: number): string {
   return `KES ${amount.toLocaleString("en-KE")}`;
+}
+
+export function formatCount(value: number): string {
+  if (value >= 1000) return `${(value / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+  return String(value);
+}
+
+export function followerCount(place: Place, followingIds: string[] = []): number {
+  return place.followers + (followingIds.includes(place.id) ? 1 : 0);
 }
 
 export function makeRef(): string {

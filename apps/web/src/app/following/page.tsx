@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { places, services, getPlace, formatKes, loadFollowing, saveFollowing } from "@/lib/data";
+import { places, services, getPlace, formatKes, formatCount, followerCount, loadFollowing, saveFollowing } from "@/lib/data";
 import Icon from "@/components/Icon";
 import BottomNav from "@/components/BottomNav";
 import ProductImage from "@/components/ProductImage";
@@ -29,7 +29,7 @@ export default function Following() {
                   <div className={`thumb thumb-${p.category}`}><Icon name="bell" size={22} /></div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontWeight: 700, fontSize: 14 }}>{p.name}</div>
-                    <p className="small" style={{ marginTop: 2 }}>{p.address} · {p.distanceKm} km</p>
+                    <p className="small" style={{ marginTop: 2 }}>{p.address} · {p.distanceKm} km · {formatCount(followerCount(p, ids))} followers</p>
                   </div>
                 </Link>
                 <button onClick={() => remove(p.id)} aria-label={`Unfollow ${p.name}`} style={{ background: "none", border: 0, cursor: "pointer", color: "var(--muted)" }}><Icon name="close" size={18} /></button>

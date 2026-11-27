@@ -1,13 +1,14 @@
 import { useState } from "react";
-import { StyleSheet, Text, View, ScrollView, TouchableOpacity, TextInput } from "react-native";
-import { formatKes, categoryLabel, categoryColor } from "@karibu/shared";
-import { places, emoji } from "@karibu/shared";
+import { StyleSheet, Text, View, ScrollView, TouchableOpacity } from "react-native";
+import { places, formatKes, formatCount, followerCount, categoryLabel, categoryColor } from "@karibu/shared";
+import { loadFollowing } from "../storage";
 import BottomNav from "../components/BottomNav";
 import Icon from "../components/Icon";
 import { INK, INK2, MUTED, GLASS, GLASS_BORDER } from "../theme";
 
 export default function HomeScreen({ navigate }: any) {
   const [cat, setCat] = useState("All");
+  const followingIds = loadFollowing();
   const filtered = cat === "All" ? places : places.filter((p: any) => p.category === cat.toLowerCase().replace(/s$/, ""));
   return (
     <View style={styles.root}>
@@ -54,7 +55,7 @@ export default function HomeScreen({ navigate }: any) {
                     <Text style={[styles.tagText, { color: categoryColor(p.category) === "#F5A524" ? "#8a5200" : categoryColor(p.category) === "#2FCB8C" ? "#0b5a41" : "#14508c" }]}>{categoryLabel(p.category)}</Text>
                   </View>
                 </View>
-                <Text style={styles.small}>{p.address} · {p.distanceKm} km</Text>
+                <Text style={styles.small}>{p.address} · {p.distanceKm} km · {formatCount(followerCount(p, followingIds))} followers</Text>
                 <View style={styles.row}>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
                     <Text style={{ color: "#f5a524", fontSize: 14 }}>★</Text>

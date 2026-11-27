@@ -12,6 +12,7 @@ export type Place = {
   reviewCount: number;
   openNow: boolean;
   verified: boolean;
+  followers: number;
   imageUrl?: string;
 };
 

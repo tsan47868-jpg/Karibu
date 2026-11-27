@@ -2,13 +2,14 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { places } from "@/lib/data";
+import { places, formatCount, followerCount, loadFollowing } from "@/lib/data";
 import BottomNav from "@/components/BottomNav";
 import Icon from "@/components/Icon";
 
 export default function Home() {
   const router = useRouter();
   const [cat, setCat] = useState("All");
+  const [followingIds] = useState<string[]>(() => (typeof window !== "undefined" ? loadFollowing() : []));
   const filtered = cat === "All" ? places : places.filter((p) => p.category === cat.toLowerCase().replace(/s$/, ""));
   return (
     <div className="phone-frame">
@@ -54,7 +55,7 @@ export default function Home() {
                   <span style={{ fontWeight: 700, fontSize: 14, color: "var(--ink)" }}>{p.name}</span>
                   <span className={`tag tag-${p.category}`}>{p.category.charAt(0).toUpperCase() + p.category.slice(1)}</span>
                 </div>
-                <p className="small" style={{ marginTop: 2 }}>{p.address} · {p.distanceKm} km</p>
+                <p className="small" style={{ marginTop: 2 }}>{p.address} · {p.distanceKm} km · {formatCount(followerCount(p, followingIds))} followers</p>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 6 }}>
                   <span style={{ fontSize: 12, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}><Icon name="star" size={14} style={{ color: "#f5a524" }} />{p.rating} <span style={{ color: "var(--muted)", fontWeight: 500 }}>({p.reviewCount})</span></span>
                   <span style={{ fontSize: 11.5, fontWeight: 600, color: p.openNow ? "#0b7a52" : "var(--muted)" }}>{p.openNow ? "● Open now" : "Closed"}</span>

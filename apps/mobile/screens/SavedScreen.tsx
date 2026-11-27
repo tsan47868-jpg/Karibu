@@ -1,14 +1,14 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity } from "react-native";
-import { places, categoryLabel, categoryColor } from "@karibu/shared";
-import { loadSaved, saveSaved } from "../storage";
+import { places, categoryColor, formatCount, followerCount } from "@karibu/shared";
+import { loadSaved, saveSaved, loadFollowing } from "../storage";
 import BottomNav from "../components/BottomNav";
 import Icon from "../components/Icon";
-import { INK, INK2, MUTED, GLASS, GLASS_BORDER } from "../theme";
+import { INK, MUTED, GLASS, GLASS_BORDER } from "../theme";
 
 export default function SavedScreen({ navigate }: any) {
-  const [ids, setIds] = useState<string[]>([]);
-  useEffect(() => { setIds(loadSaved()); }, []);
+  const [ids, setIds] = useState<string[]>(() => loadSaved());
+  const followingIds = loadFollowing();
   const saved = places.filter((p: any) => ids.includes(p.id));
   const remove = (id: string) => {
     const next = ids.filter((x) => x !== id);
@@ -26,7 +26,7 @@ export default function SavedScreen({ navigate }: any) {
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.cardTitle}>{p.name}</Text>
-                <Text style={styles.small}>{p.address} · {p.distanceKm} km</Text>
+                <Text style={styles.small}>{p.address} · {p.distanceKm} km · {formatCount(followerCount(p, followingIds))} followers</Text>
               </View>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => remove(p.id)}><Icon name="close" size={18} color={MUTED} /></TouchableOpacity>

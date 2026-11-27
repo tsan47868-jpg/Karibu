@@ -1,12 +1,13 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { places, loadSaved, saveSaved } from "@/lib/data";
+import { places, loadSaved, saveSaved, loadFollowing, formatCount, followerCount } from "@/lib/data";
 import Icon from "@/components/Icon";
 import BottomNav from "@/components/BottomNav";
 
 export default function Saved() {
   const [ids, setIds] = useState<string[]>(() => (typeof window !== "undefined" ? loadSaved() : []));
+  const [followingIds] = useState<string[]>(() => (typeof window !== "undefined" ? loadFollowing() : []));
   const saved = places.filter((p) => ids.includes(p.id));
   const remove = (id: string) => {
     const next = ids.filter((x) => x !== id);
@@ -26,7 +27,7 @@ export default function Saved() {
                   <div className={`thumb thumb-${p.category}`}><Icon name={p.category === "hotel" ? "building" : p.category === "clinic" ? "clinic" : "shield"} size={22} /></div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontWeight: 700, fontSize: 14 }}>{p.name}</div>
-                    <p className="small" style={{ marginTop: 2 }}>{p.address} · {p.distanceKm} km</p>
+                    <p className="small" style={{ marginTop: 2 }}>{p.address} · {p.distanceKm} km · {formatCount(followerCount(p, followingIds))} followers</p>
                   </div>
                 </Link>
                 <button onClick={() => remove(p.id)} style={{ background: "none", border: 0, cursor: "pointer", color: "var(--muted)" }}><Icon name="close" size={18} /></button>

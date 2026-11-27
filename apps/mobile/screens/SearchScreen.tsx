@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity, TextInput } from "react-native";
-import { places, categoryLabel, categoryColor } from "@karibu/shared";
+import { places, categoryLabel, categoryColor, formatCount, followerCount } from "@karibu/shared";
+import { loadFollowing } from "../storage";
 import BottomNav from "../components/BottomNav";
 import MapboxMap from "../components/MapboxMap";
 import Icon from "../components/Icon";
@@ -9,6 +10,7 @@ import { INK, INK2, MUTED, GLASS, GLASS_BORDER } from "../theme";
 export default function SearchScreen({ navigate }: any) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("All");
+  const followingIds = loadFollowing();
   const filtered = places.filter((p: any) => {
     const matchQ = !q || p.name.toLowerCase().includes(q.toLowerCase()) || p.address.toLowerCase().includes(q.toLowerCase());
     const matchC = cat === "All" || p.category === cat.toLowerCase().replace(/s$/, "");
@@ -43,7 +45,7 @@ export default function SearchScreen({ navigate }: any) {
                     <Text style={[styles.tagText, { color: categoryColor(p.category) === "#F5A524" ? "#8a5200" : categoryColor(p.category) === "#2FCB8C" ? "#0b5a41" : "#14508c" }]}>{categoryLabel(p.category)}</Text>
                   </View>
                 </View>
-                <Text style={styles.small}>{p.address} · {p.distanceKm} km</Text>
+                <Text style={styles.small}>{p.address} · {p.distanceKm} km · {formatCount(followerCount(p, followingIds))} followers</Text>
               </View>
             </TouchableOpacity>
           ))}

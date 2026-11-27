@@ -1,10 +1,9 @@
 "use client";
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { useParams } from "next/navigation";
-import { useState } from "react";
 import Link from "next/link";
 import { getPlace, getRooms, getDoctors, getServices, getMenuSections, loadSaved, saveSaved, loadFollowing, saveFollowing } from "@/lib/data";
-import { formatKes } from "@karibu/shared";
+import { formatKes, formatCount, followerCount } from "@karibu/shared";
 import BottomNav from "@/components/BottomNav";
 import Icon from "@/components/Icon";
 import MapboxMap from "@/components/MapboxMap";
@@ -43,11 +42,11 @@ function PlaceDetailContent() {
           <h1 className="h1">{place.name}</h1>
           <span className={`tag tag-${place.category}`}>{place.category}</span>
         </div>
-        <p className="small" style={{ marginTop: 4, display: "flex", alignItems: "center", gap: 6 }}>{place.address} · {place.distanceKm} km · <Icon name="star" size={14} style={{ color: "#f5a524" }} /> {place.rating} ({place.reviewCount})</p>
+        <p className="small" style={{ marginTop: 4, display: "flex", alignItems: "center", gap: 6 }}>{place.address} · {place.distanceKm} km · <Icon name="star" size={14} style={{ color: "#f5a524" }} /> {place.rating} ({place.reviewCount}) · {formatCount(followerCount(place, followingIds))} followers</p>
         <p className="small" style={{ marginTop: 2 }}>{place.openNow ? "● Open now" : "Closed"} {place.verified ? "· Verified" : ""}</p>
         <div style={{ display: "flex", gap: 10, marginTop: 10 }}>
           <button onClick={toggleSave} className="btn btn-ghost" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, color: saved ? "#0b7a52" : undefined }}><Icon name="heart" size={18} />{saved ? "Saved" : "Save place"}</button>
-          <button onClick={() => toggleFollowing(id)} className="btn btn-ghost" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, color: following ? "#0b7a52" : undefined }}><Icon name="bell" size={18} />{following ? "Following" : "Follow"}</button>
+          <button onClick={() => toggleFollowing(id)} className="btn btn-ghost" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, color: following ? "#0b7a52" : undefined }}><Icon name="bell" size={18} />{following ? "Following" : "Follow"} · {formatCount(followerCount(place, followingIds))}</button>
         </div>
         <div style={{ marginTop: 16 }}><MapboxMap singleId={place.id} height={180} /></div>
 

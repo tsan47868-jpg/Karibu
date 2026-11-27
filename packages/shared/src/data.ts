@@ -3,12 +3,12 @@ import type { Place, Category, MenuItem } from "./types";
 const photo = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=600&q=75`;
 
 export const places: Place[] = [
-  { id: "1", name: "Kakuma Gardens Hotel", category: "hotel", address: "Kakuma Town", distanceKm: 1.2, rating: 4.6, reviewCount: 128, openNow: true, verified: true },
-  { id: "2", name: "Hope Clinic", category: "clinic", address: "Kakuma Mission", distanceKm: 2.4, rating: 4.8, reviewCount: 94, openNow: true, verified: true },
-  { id: "3", name: "Kakuma District Hospital", category: "hospital", address: "Kakuma", distanceKm: 3.1, rating: 4.3, reviewCount: 210, openNow: true, verified: true },
-  { id: "4", name: "Sunrise Inn", category: "hotel", address: "Kakuma 3", distanceKm: 0.8, rating: 4.2, reviewCount: 56, openNow: false, verified: true },
-  { id: "5", name: "Amani Clinic", category: "clinic", address: "Kakuma 1", distanceKm: 1.8, rating: 4.5, reviewCount: 67, openNow: true, verified: true },
-  { id: "6", name: "Rafiki Hospital", category: "hospital", address: "Kakuma 2", distanceKm: 4.2, rating: 4.1, reviewCount: 150, openNow: true, verified: true },
+  { id: "1", name: "Kakuma Gardens Hotel", category: "hotel", address: "Kakuma Town", distanceKm: 1.2, rating: 4.6, reviewCount: 128, openNow: true, verified: true, followers: 248 },
+  { id: "2", name: "Hope Clinic", category: "clinic", address: "Kakuma Mission", distanceKm: 2.4, rating: 4.8, reviewCount: 94, openNow: true, verified: true, followers: 186 },
+  { id: "3", name: "Kakuma District Hospital", category: "hospital", address: "Kakuma", distanceKm: 3.1, rating: 4.3, reviewCount: 210, openNow: true, verified: true, followers: 412 },
+  { id: "4", name: "Sunrise Inn", category: "hotel", address: "Kakuma 3", distanceKm: 0.8, rating: 4.2, reviewCount: 56, openNow: false, verified: true, followers: 94 },
+  { id: "5", name: "Amani Clinic", category: "clinic", address: "Kakuma 1", distanceKm: 1.8, rating: 4.5, reviewCount: 67, openNow: true, verified: true, followers: 127 },
+  { id: "6", name: "Rafiki Hospital", category: "hospital", address: "Kakuma 2", distanceKm: 4.2, rating: 4.1, reviewCount: 150, openNow: true, verified: true, followers: 305 },
 ];
 
 export const emoji: Record<string, string> = { hotel: "🏨", clinic: "🏥", hospital: "🏥" };

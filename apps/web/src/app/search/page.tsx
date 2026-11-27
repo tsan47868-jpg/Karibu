@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { places } from "@/lib/data";
+import { places, formatCount, followerCount, loadFollowing } from "@/lib/data";
 import BottomNav from "@/components/BottomNav";
 import Icon from "@/components/Icon";
 import MapboxMap from "@/components/MapboxMap";
@@ -9,6 +9,7 @@ import MapboxMap from "@/components/MapboxMap";
 export default function Search() {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("All");
+  const [followingIds] = useState<string[]>(() => (typeof window !== "undefined" ? loadFollowing() : []));
   const filtered = places.filter((p) => {
     const matchQ = !q || p.name.toLowerCase().includes(q.toLowerCase()) || p.address.toLowerCase().includes(q.toLowerCase());
     const matchC = cat === "All" || p.category === cat.toLowerCase().replace(/s$/, "");
@@ -39,7 +40,7 @@ export default function Search() {
                   <span style={{ fontWeight: 700, fontSize: 14 }}>{p.name}</span>
                   <span className={`tag tag-${p.category}`}>{p.category}</span>
                 </div>
-                <p className="small" style={{ marginTop: 2 }}>{p.address} · {p.distanceKm} km</p>
+                <p className="small" style={{ marginTop: 2 }}>{p.address} · {p.distanceKm} km · {formatCount(followerCount(p, followingIds))} followers</p>
               </div>
             </Link>
           ))}

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity } from "react-native";
-import { places, services, getPlace, categoryColor, formatKes } from "@karibu/shared";
+import { places, services, getPlace, categoryColor, formatKes, formatCount, followerCount } from "@karibu/shared";
 import { loadFollowing, saveFollowing } from "../storage";
 import BottomNav from "../components/BottomNav";
 import Icon from "../components/Icon";
@@ -32,7 +32,7 @@ export default function FollowingScreen({ navigate }: any) {
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.cardTitle}>{p.name}</Text>
-                    <Text style={styles.small}>{p.address} · {p.distanceKm} km</Text>
+                    <Text style={styles.small}>{p.address} · {p.distanceKm} km · {formatCount(followerCount(p, ids))} followers</Text>
                   </View>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => remove(p.id)}><Icon name="close" size={18} color={MUTED} /></TouchableOpacity>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity } from "react-native";
-import { getPlace, getRooms, getDoctors, getServices, getMenuSections, formatKes, categoryLabel } from "@karibu/shared";
+import { getPlace, getRooms, getDoctors, getServices, getMenuSections, formatKes, formatCount, followerCount, categoryLabel } from "@karibu/shared";
 import { loadSaved, saveSaved, loadFollowing, saveFollowing } from "../storage";
 import BottomNav from "../components/BottomNav";
 import Icon from "../components/Icon";
@@ -39,7 +39,7 @@ export default function PlaceDetailScreen({ params, navigate, goBack }: any) {
             <Text style={styles.tagText}>{categoryLabel(place.category)}</Text>
           </View>
         </View>
-        <Text style={styles.small}>{place.address} · {place.distanceKm} km · ⭐ {place.rating} ({place.reviewCount})</Text>
+        <Text style={styles.small}>{place.address} · {place.distanceKm} km · ⭐ {place.rating} ({place.reviewCount}) · {formatCount(followerCount(place, followingIds))} followers</Text>
         <Text style={styles.small}>{place.openNow ? "● Open now" : "Closed"} {place.verified ? "· Verified" : ""}</Text>
         <View style={styles.btnRow}>
           <TouchableOpacity style={[styles.btnGhost, { flex: 1, marginTop: 0 }]} onPress={toggleSave}>
@@ -51,7 +51,7 @@ export default function PlaceDetailScreen({ params, navigate, goBack }: any) {
           <TouchableOpacity style={[styles.btnGhost, { flex: 1, marginTop: 0 }]} onPress={() => toggleFollowing(place.id)}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
               <Icon name="bell" size={18} color={following ? "#0b7a52" : INK} />
-              <Text style={[styles.btnGhostText, following && { color: "#0b7a52" }]}>{following ? "Following" : "Follow"}</Text>
+              <Text style={[styles.btnGhostText, following && { color: "#0b7a52" }]}>{following ? "Following" : "Follow"} · {formatCount(followerCount(place, followingIds))}</Text>
             </View>
           </TouchableOpacity>
         </View>
