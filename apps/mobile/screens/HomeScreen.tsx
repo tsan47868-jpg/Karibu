@@ -57,10 +57,10 @@ export default function HomeScreen({ navigate }: any) {
                 <Text style={styles.small}>{p.address} · {p.distanceKm} km</Text>
                 <View style={styles.row}>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-                    <Icon name="star" size={14} color="#f5a524" />
+                    <Text style={{ color: "#f5a524", fontSize: 14 }}>★</Text>
                     <Text style={styles.small}>{p.rating} ({p.reviewCount})</Text>
                   </View>
-                  <Text style={[styles.small, { color: p.openNow ? "#0b7a52" : MUTED, fontWeight: "600" }]}>{p.openNow ? "● Open now" : "Closed"}</Text>
+                  <Text style={[styles.small, { color: p.openNow ? "#0b7a52" : MUTED, fontWeight: "600" }]}>{p.openNow ? "Open now" : "Closed"}</Text>
                 </View>
               </View>
             </TouchableOpacity>
@@ -92,11 +92,11 @@ const styles = StyleSheet.create({
   sectionHead: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", marginBottom: 10, marginTop: 4 },
   h2: { fontSize: 19, fontWeight: "700", color: INK, letterSpacing: -0.2 },
   link: { fontSize: 12.5, fontWeight: "600", color: "#0b5a41" },
-  row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" },
   listItem: { flexDirection: "row", alignItems: "center", gap: 12, padding: 12, borderRadius: 20, backgroundColor: GLASS, borderWidth: 1, borderColor: GLASS_BORDER },
   thumbInner: { width: 46, height: 46, borderRadius: 15, alignItems: "center", justifyContent: "center" },
-  placeName: { fontWeight: "700", fontSize: 14, color: INK, flex: 1 },
-  tag: { paddingHorizontal: 9, paddingVertical: 4, borderRadius: 999 },
+  placeName: { fontWeight: "700", fontSize: 14, color: INK, flex: 1, flexShrink: 1, minWidth: 0 },
+  tag: { paddingHorizontal: 9, paddingVertical: 4, borderRadius: 999, flexShrink: 0 },
   tagText: { fontSize: 10.5, fontWeight: "700" },
   footer: { fontSize: 12, color: MUTED, textAlign: "center", marginTop: 20 },
 });

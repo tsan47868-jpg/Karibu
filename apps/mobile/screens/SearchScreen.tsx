@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
   chipTextActive: { color: "#fff" },
   map: { position: "relative", height: 220, borderRadius: 26, backgroundColor: "#eaf8f0", borderWidth: 1, borderColor: GLASS_BORDER, marginBottom: 16, overflow: "hidden" },
   pin: { position: "absolute", width: 30, height: 30, borderRadius: 15, backgroundColor: INK2, alignItems: "center", justifyContent: "center" },
-  row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" },
   listItem: { flexDirection: "row", alignItems: "center", gap: 12, padding: 12, borderRadius: 20, backgroundColor: GLASS, borderWidth: 1, borderColor: GLASS_BORDER },
   thumbInner: { width: 46, height: 46, borderRadius: 15, alignItems: "center", justifyContent: "center" },
   placeName: { fontWeight: "700", fontSize: 14, color: INK, flex: 1 },

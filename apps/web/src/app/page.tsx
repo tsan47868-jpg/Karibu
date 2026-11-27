@@ -50,7 +50,7 @@ export default function Home() {
             <Link key={p.id} href={`/place/${p.id}`} className="list-item">
               <div className={`thumb thumb-${p.category}`}><Icon name={p.category === "hotel" ? "building" : p.category === "clinic" ? "clinic" : "shield"} size={22} /></div>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
                   <span style={{ fontWeight: 700, fontSize: 14, color: "var(--ink)" }}>{p.name}</span>
                   <span className={`tag tag-${p.category}`}>{p.category.charAt(0).toUpperCase() + p.category.slice(1)}</span>
                 </div>

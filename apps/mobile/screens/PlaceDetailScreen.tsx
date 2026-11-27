@@ -25,7 +25,7 @@ export default function PlaceDetailScreen({ params, navigate, goBack }: any) {
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         <TouchableOpacity onPress={goBack}><Text style={styles.back}>← Back</Text></TouchableOpacity>
         <View style={styles.hero}><Icon name={place.category === "hotel" ? "building" : place.category === "clinic" ? "clinic" : "shield"} size={64} color="#fff" /></View>
-        <View style={styles.rowBetween}>
+        <View style={[styles.rowBetween, { flexWrap: "wrap" }]}>
           <Text style={styles.h1}>{place.name}</Text>
           <View style={[styles.tag, { backgroundColor: place.category === "hotel" ? "#fff3dc" : place.category === "clinic" ? "#dff6ea" : "#e3f0ff" }]}>
             <Text style={styles.tagText}>{categoryLabel(place.category)}</Text>
