@@ -13,8 +13,9 @@ import ProfileScreen from "./screens/ProfileScreen";
 import EmergencyScreen from "./screens/EmergencyScreen";
 import NotificationsScreen from "./screens/NotificationsScreen";
 import ReviewScreen from "./screens/ReviewScreen";
+import SettingsScreen from "./screens/SettingsScreen";
 
-export type Route = "home" | "search" | "place" | "bookHotel" | "payment" | "bookClinic" | "bookings" | "saved" | "profile" | "emergency" | "notifications" | "review";
+export type Route = "home" | "search" | "place" | "bookHotel" | "payment" | "bookClinic" | "bookings" | "saved" | "profile" | "emergency" | "notifications" | "review" | "settings";
 
 export default function App() {
   const [route, setRoute] = useState<Route>("home");
@@ -54,6 +55,7 @@ export default function App() {
     case "emergency": screen = <EmergencyScreen {...common} />; break;
     case "notifications": screen = <NotificationsScreen {...common} />; break;
     case "review": screen = <ReviewScreen {...common} />; break;
+    case "settings": screen = <SettingsScreen {...common} />; break;
     default: screen = <HomeScreen {...common} />;
   }
 
