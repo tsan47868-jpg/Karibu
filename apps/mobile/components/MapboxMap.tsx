@@ -5,7 +5,7 @@ import { places } from "@karibu/shared";
 import { GLASS_BORDER } from "../theme";
 
 const TOKEN = process.env.EXPO_PUBLIC_MAPBOX_TOKEN ?? "";
-const STYLE = "mapbox://styles/tsan47868-jpg/cmwyjp0iv00wn01s66ihf6y1p";
+const STYLE = process.env.EXPO_PUBLIC_MAPBOX_STYLE ?? "mapbox://styles/tsan47868-jpg/cmwyjp0iv00wn01s66ihf6y1p";
 
 const COORDS: Record<string, [number, number]> = {
   "1": [34.85, 3.72],
