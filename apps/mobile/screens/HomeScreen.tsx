@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { StyleSheet, Text, View, ScrollView, TouchableOpacity } from "react-native";
+import { Platform, StatusBar, StyleSheet, Text, View, ScrollView, TouchableOpacity } from "react-native";
 import { places, formatKes, formatCount, followerCount, categoryLabel, categoryColor } from "@karibu/shared";
 import { loadFollowing } from "../storage";
 import BottomNav from "../components/BottomNav";
@@ -75,10 +75,10 @@ export default function HomeScreen({ navigate }: any) {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: "#f5f4ef" },
-  scroll: { padding: 20, paddingTop: 56, paddingBottom: 120 },
+  root: { flex: 1, backgroundColor: "#f5f4ef", paddingTop: Platform.OS === "android" ? StatusBar.currentHeight ?? 24 : 0 },
+  scroll: { padding: 20, paddingTop: 20, paddingBottom: 120 },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 16 },
-  small: { fontSize: 12.5, color: MUTED, lineHeight: 1.45 },
+  small: { fontSize: 12.5, color: MUTED, lineHeight: 18 },
   title: { fontSize: 28, fontWeight: "700", color: INK, letterSpacing: -0.5 },
   iconBtn: { width: 44, height: 44, borderRadius: 16, backgroundColor: GLASS, borderWidth: 1, borderColor: GLASS_BORDER, alignItems: "center", justifyContent: "center" },
   search: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 14, height: 48, borderRadius: 16, backgroundColor: GLASS, borderWidth: 1, borderColor: GLASS_BORDER, marginBottom: 16 },
