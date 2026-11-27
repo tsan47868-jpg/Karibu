@@ -4,10 +4,10 @@ import Icon from "../components/Icon";
 import { markStarted } from "../storage";
 import { INK, INK2, MUTED, GLASS, GLASS_BORDER } from "../theme";
 
-const features = [
-  { icon: "search", title: "Find care & stays nearby", body: "Verified hotels, clinics and hospitals around Kakuma." },
-  { icon: "calendar", title: "Book in seconds", body: "Reserve a room or an appointment and pay with M-Pesa." },
-  { icon: "bell", title: "Follow what matters", body: "Follow providers and service offers to get updates." },
+const benefits = [
+  { icon: "verified", label: "Verified" },
+  { icon: "location", label: "Nearby" },
+  { icon: "phone", label: "M-Pesa" },
 ];
 
 export default function GetStartedScreen({ navigate }: any) {
@@ -36,7 +36,10 @@ export default function GetStartedScreen({ navigate }: any) {
           <View style={styles.brandRow}>
             <View style={styles.brandMark}><Icon name="building" size={18} color="#fff" /></View>
             <Text style={styles.brandName}>Karibu</Text>
-            <View style={styles.brandChip}><Text style={styles.brandChipText}>Kakuma</Text></View>
+            <View style={styles.brandChip}>
+              <Icon name="location" size={13} color={MUTED} />
+              <Text style={styles.brandChipText}>Kakuma</Text>
+            </View>
           </View>
         </FadeIn>
 
@@ -44,46 +47,64 @@ export default function GetStartedScreen({ navigate }: any) {
           <View style={styles.hero}>
             <View style={styles.heroBadge}>
               <Icon name="verified" size={15} color="#fff" />
-              <Text style={styles.heroBadgeText}>Verified local providers</Text>
+              <Text style={styles.heroBadgeText}>LOCAL CARE, MADE SIMPLE</Text>
             </View>
-            <FloatingIcon reduceMotion={reduceMotion} />
-            <Text style={styles.heroCaption}>Care and stays, close to you.</Text>
+            <HeroIllustration />
+            <Text style={styles.heroTitle}>Care & stays,{"\n"}closer to home.</Text>
+            <Text style={styles.heroCaption}>Find trusted places around Kakuma.</Text>
           </View>
         </FadeIn>
 
         <FadeIn delay={150} reduceMotion={reduceMotion}>
-          <Text style={styles.title}>Welcome to Karibu</Text>
-        </FadeIn>
-        <FadeIn delay={210} reduceMotion={reduceMotion}>
-          <Text style={styles.subtitle}>Discover nearby places, book what you need, and keep your favourites in one place.</Text>
+          <View style={styles.intro}>
+            <Text style={styles.title}>Your next step starts here.</Text>
+            <Text style={styles.subtitle}>Discover nearby hotels and health services, then book with confidence.</Text>
+          </View>
         </FadeIn>
 
-        <View style={{ gap: 10 }}>
-          {features.map((f, i) => (
-            <FadeIn key={f.title} delay={280 + i * 80} reduceMotion={reduceMotion}>
-              <View style={styles.feature}>
-                <View style={styles.featureIcon}><Icon name={f.icon} size={20} color={INK2} /></View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.featureTitle}>{f.title}</Text>
-                  <Text style={styles.small}>{f.body}</Text>
-                </View>
+        <FadeIn delay={250} reduceMotion={reduceMotion}>
+          <View style={styles.benefits}>
+            {benefits.map((benefit) => (
+              <View key={benefit.label} style={styles.benefit}>
+                <Icon name={benefit.icon} size={15} color={INK2} />
+                <Text style={styles.benefitText}>{benefit.label}</Text>
               </View>
-            </FadeIn>
-          ))}
-        </View>
+            ))}
+          </View>
+        </FadeIn>
 
-        <FadeIn delay={520} reduceMotion={reduceMotion} style={styles.ctaWrap}>
+        <FadeIn delay={330} reduceMotion={reduceMotion} style={styles.ctaWrap}>
           <PressScale onPress={start} reduceMotion={reduceMotion} style={styles.primary}>
-            <Text style={styles.primaryText}>Get Started</Text>
+            <Text style={styles.primaryText}>Get started</Text>
             <Icon name="chevron" size={19} color="#fff" />
           </PressScale>
         </FadeIn>
-        <FadeIn delay={580} reduceMotion={reduceMotion}>
+        <FadeIn delay={390} reduceMotion={reduceMotion}>
           <PressScale onPress={start} reduceMotion={reduceMotion} style={styles.skip}>
-            <Text style={styles.skipText}>Skip intro</Text>
+            <Text style={styles.skipText}>Explore Karibu</Text>
           </PressScale>
         </FadeIn>
       </ScrollView>
+    </View>
+  );
+}
+
+function HeroIllustration() {
+  return (
+    <View style={styles.illustration}>
+      <View style={styles.orbit} />
+      <View style={[styles.placeCard, styles.hotelCard]}>
+        <View style={styles.placeIcon}><Icon name="hotel" size={22} color="#fff" /></View>
+        <Text style={styles.placeLabel}>STAYS</Text>
+      </View>
+      <View style={[styles.placeCard, styles.careCard]}>
+        <View style={styles.placeIcon}><Icon name="clinic" size={22} color="#fff" /></View>
+        <Text style={styles.placeLabel}>HEALTH</Text>
+      </View>
+      <View style={styles.verifiedCard}>
+        <Icon name="check" size={14} color={INK2} />
+        <Text style={styles.verifiedText}>Trusted nearby</Text>
+      </View>
     </View>
   );
 }
@@ -112,28 +133,6 @@ function FadeIn({ delay = 0, reduceMotion, style, children }: { delay?: number; 
   );
 }
 
-function FloatingIcon({ reduceMotion }: { reduceMotion: boolean }) {
-  const y = useAnimatedValue(0);
-
-  useEffect(() => {
-    if (reduceMotion) { y.setValue(0); return undefined; }
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(y, { toValue: -7, duration: 1700, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
-        Animated.timing(y, { toValue: 0, duration: 1700, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
-      ])
-    );
-    loop.start();
-    return () => loop.stop();
-  }, [reduceMotion, y]);
-
-  return (
-    <Animated.View style={{ transform: [{ translateY: y }] }}>
-      <Icon name="building" size={78} color="#fff" />
-    </Animated.View>
-  );
-}
-
 function PressScale({ onPress, reduceMotion, style, children }: { onPress: () => void; reduceMotion: boolean; style?: any; children: React.ReactNode }) {
   const scale = useAnimatedValue(1);
 
@@ -153,33 +152,42 @@ function PressScale({ onPress, reduceMotion, style, children }: { onPress: () =>
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: "#f5f4ef" },
-  scroll: { padding: 20, paddingTop: 56, paddingBottom: 36 },
+  scroll: { flexGrow: 1, paddingHorizontal: 20, paddingTop: 54, paddingBottom: 24 },
   brandRow: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 18 },
   brandMark: { width: 36, height: 36, borderRadius: 12, backgroundColor: INK2, alignItems: "center", justifyContent: "center" },
   brandName: { fontSize: 20, fontWeight: "700", color: INK, flex: 1 },
-  brandChip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, backgroundColor: GLASS, borderWidth: 1, borderColor: GLASS_BORDER },
-  brandChipText: { fontSize: 12, fontWeight: "700", color: MUTED },
+  brandChip: { flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 11, paddingVertical: 7, borderRadius: 999, backgroundColor: GLASS, borderWidth: 1, borderColor: GLASS_BORDER },
+  brandChipText: { fontSize: 11, fontWeight: "700", color: MUTED },
   hero: {
-    height: 220,
-    borderRadius: 28,
+    minHeight: 390,
+    borderRadius: 30,
     backgroundColor: "#0b4a37",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 14,
-    marginBottom: 22,
+    padding: 22,
+    overflow: "hidden",
+    marginBottom: 20,
   },
-  heroBadge: { flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, backgroundColor: "rgba(255,255,255,0.18)" },
-  heroBadgeText: { fontSize: 12, fontWeight: "700", color: "#fff" },
-  heroCaption: { fontSize: 14, color: "rgba(255,255,255,0.92)", fontWeight: "600" },
-  title: { fontSize: 27, fontWeight: "700", color: INK, marginBottom: 6 },
-  subtitle: { fontSize: 14, lineHeight: 20, color: MUTED, marginBottom: 20 },
-  feature: { flexDirection: "row", alignItems: "center", gap: 12, padding: 13, borderRadius: 20, backgroundColor: GLASS, borderWidth: 1, borderColor: GLASS_BORDER },
-  featureIcon: { width: 40, height: 40, borderRadius: 14, backgroundColor: "#dff6ea", alignItems: "center", justifyContent: "center" },
-  featureTitle: { fontSize: 14, fontWeight: "700", color: INK },
-  small: { fontSize: 12, lineHeight: 17, color: MUTED, marginTop: 2 },
-  ctaWrap: { marginTop: 22 },
+  heroBadge: { alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 7, paddingHorizontal: 11, paddingVertical: 7, borderRadius: 999, backgroundColor: "rgba(255,255,255,0.14)" },
+  heroBadgeText: { fontSize: 10, fontWeight: "700", color: "#fff", letterSpacing: 0.8 },
+  illustration: { height: 168, marginTop: 10, marginBottom: 8, justifyContent: "center", alignItems: "center" },
+  orbit: { position: "absolute", width: 152, height: 152, borderRadius: 76, backgroundColor: "rgba(91,227,168,0.16)", right: 12, top: 6 },
+  placeCard: { position: "absolute", width: 112, height: 116, borderRadius: 22, padding: 13, justifyContent: "space-between", backgroundColor: "rgba(255,255,255,0.16)", borderWidth: 1, borderColor: "rgba(255,255,255,0.22)" },
+  hotelCard: { left: 18, top: 19, transform: [{ rotate: "-7deg" }] },
+  careCard: { right: 23, top: 29, transform: [{ rotate: "7deg" }] },
+  placeIcon: { width: 42, height: 42, borderRadius: 15, backgroundColor: "rgba(255,255,255,0.2)", alignItems: "center", justifyContent: "center" },
+  placeLabel: { fontSize: 10, letterSpacing: 1.1, fontWeight: "700", color: "rgba(255,255,255,0.9)" },
+  verifiedCard: { position: "absolute", bottom: 5, alignSelf: "center", flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, paddingVertical: 9, borderRadius: 14, backgroundColor: "#fff", shadowColor: "#000", shadowOpacity: 0.12, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 5 },
+  verifiedText: { fontSize: 11, color: INK, fontWeight: "700" },
+  heroTitle: { fontSize: 31, lineHeight: 35, fontWeight: "700", letterSpacing: -0.8, color: "#fff", marginTop: 3 },
+  heroCaption: { fontSize: 13, color: "rgba(255,255,255,0.76)", fontWeight: "500", marginTop: 7 },
+  intro: { marginBottom: 15 },
+  title: { fontSize: 20, fontWeight: "700", color: INK, marginBottom: 5, letterSpacing: -0.3 },
+  subtitle: { fontSize: 13, lineHeight: 19, color: MUTED },
+  benefits: { flexDirection: "row", gap: 8, marginBottom: 4 },
+  benefit: { flex: 1, minHeight: 38, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 5, borderRadius: 14, backgroundColor: GLASS, borderWidth: 1, borderColor: GLASS_BORDER },
+  benefitText: { fontSize: 10, fontWeight: "700", color: INK2 },
+  ctaWrap: { marginTop: 18 },
   primary: { height: 52, borderRadius: 999, backgroundColor: INK2, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
   primaryText: { color: "#fff", fontSize: 15, fontWeight: "700" },
-  skip: { alignSelf: "center", paddingVertical: 14 },
-  skipText: { fontSize: 13, fontWeight: "600", color: MUTED },
+  skip: { alignSelf: "center", paddingVertical: 12 },
+  skipText: { fontSize: 12, fontWeight: "700", color: MUTED },
 });
