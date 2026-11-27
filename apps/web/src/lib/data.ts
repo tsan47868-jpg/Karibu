@@ -6,6 +6,7 @@ import type { Booking } from "@karibu/shared";
 const BOOKINGS_KEY = "karibu_bookings";
 const SAVED_KEY = "karibu_saved";
 const FOLLOWING_KEY = "karibu_following";
+const STARTED_KEY = "karibu_started";
 
 export function loadBookings(): Booking[] {
   if (typeof window === "undefined") return [];
@@ -30,4 +31,12 @@ export function loadFollowing(): string[] {
 export function saveFollowing(ids: string[]) {
   if (typeof window === "undefined") return;
   localStorage.setItem(FOLLOWING_KEY, JSON.stringify(ids));
+}
+export function loadStarted(): boolean {
+  if (typeof window === "undefined") return false;
+  try { return sessionStorage.getItem(STARTED_KEY) === "1"; } catch { return false; }
+}
+export function saveStarted() {
+  if (typeof window === "undefined") return;
+  try { sessionStorage.setItem(STARTED_KEY, "1"); } catch { return; }
 }

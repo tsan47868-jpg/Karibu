@@ -2,15 +2,19 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { places, formatCount, followerCount, loadFollowing } from "@/lib/data";
+import { places, formatCount, followerCount, loadFollowing, loadStarted, saveStarted } from "@/lib/data";
+import GetStarted from "@/components/GetStarted";
 import BottomNav from "@/components/BottomNav";
 import Icon from "@/components/Icon";
 
 export default function Home() {
   const router = useRouter();
   const [cat, setCat] = useState("All");
+  const [started, setStarted] = useState<boolean>(() => loadStarted());
   const [followingIds] = useState<string[]>(() => (typeof window !== "undefined" ? loadFollowing() : []));
   const filtered = cat === "All" ? places : places.filter((p) => p.category === cat.toLowerCase().replace(/s$/, ""));
+  const start = () => { saveStarted(); setStarted(true); };
+  if (!started) return <GetStarted onStart={start} />;
   return (
     <div className="phone-frame">
       <div style={{ position: "relative", zIndex: 1, padding: "56px 20px 120px" }}>

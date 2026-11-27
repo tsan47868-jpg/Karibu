@@ -1,6 +1,7 @@
 import { StatusBar } from "expo-status-bar";
 import { useMemo, useState } from "react";
 import { Animated, Easing, StyleSheet, View } from "react-native";
+import GetStartedScreen from "./screens/GetStartedScreen";
 import HomeScreen from "./screens/HomeScreen";
 import SearchScreen from "./screens/SearchScreen";
 import PlaceDetailScreen from "./screens/PlaceDetailScreen";
@@ -15,11 +16,12 @@ import EmergencyScreen from "./screens/EmergencyScreen";
 import NotificationsScreen from "./screens/NotificationsScreen";
 import ReviewScreen from "./screens/ReviewScreen";
 import SettingsScreen from "./screens/SettingsScreen";
+import { hasStarted } from "./storage";
 
-export type Route = "home" | "search" | "place" | "bookHotel" | "payment" | "bookClinic" | "bookings" | "saved" | "following" | "profile" | "emergency" | "notifications" | "review" | "settings";
+export type Route = "getStarted" | "home" | "search" | "place" | "bookHotel" | "payment" | "bookClinic" | "bookings" | "saved" | "following" | "profile" | "emergency" | "notifications" | "review" | "settings";
 
 export default function App() {
-  const [route, setRoute] = useState<Route>("home");
+  const [route, setRoute] = useState<Route>(() => (hasStarted() ? "home" : "getStarted"));
   const [params, setParams] = useState<any>({});
   const opacity = useMemo(() => new Animated.Value(1), []);
   const translateX = useMemo(() => new Animated.Value(0), []);
@@ -44,6 +46,7 @@ export default function App() {
 
   let screen = null;
   switch (route) {
+    case "getStarted": screen = <GetStartedScreen {...common} />; break;
     case "home": screen = <HomeScreen {...common} />; break;
     case "search": screen = <SearchScreen {...common} />; break;
     case "place": screen = <PlaceDetailScreen {...common} />; break;
