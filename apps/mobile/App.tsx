@@ -1,5 +1,5 @@
 import { StatusBar } from "expo-status-bar";
-import { useEffect, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Animated, Easing, StyleSheet, View } from "react-native";
 import HomeScreen from "./screens/HomeScreen";
 import SearchScreen from "./screens/SearchScreen";
@@ -9,19 +9,20 @@ import PaymentScreen from "./screens/PaymentScreen";
 import ClinicBookingScreen from "./screens/ClinicBookingScreen";
 import BookingsScreen from "./screens/BookingsScreen";
 import SavedScreen from "./screens/SavedScreen";
+import FollowingScreen from "./screens/FollowingScreen";
 import ProfileScreen from "./screens/ProfileScreen";
 import EmergencyScreen from "./screens/EmergencyScreen";
 import NotificationsScreen from "./screens/NotificationsScreen";
 import ReviewScreen from "./screens/ReviewScreen";
 import SettingsScreen from "./screens/SettingsScreen";
 
-export type Route = "home" | "search" | "place" | "bookHotel" | "payment" | "bookClinic" | "bookings" | "saved" | "profile" | "emergency" | "notifications" | "review" | "settings";
+export type Route = "home" | "search" | "place" | "bookHotel" | "payment" | "bookClinic" | "bookings" | "saved" | "following" | "profile" | "emergency" | "notifications" | "review" | "settings";
 
 export default function App() {
   const [route, setRoute] = useState<Route>("home");
   const [params, setParams] = useState<any>({});
-  const opacity = useRef(new Animated.Value(1)).current;
-  const translateX = useRef(new Animated.Value(0)).current;
+  const opacity = useMemo(() => new Animated.Value(1), []);
+  const translateX = useMemo(() => new Animated.Value(0), []);
 
   const navigate = (r: Route, p?: any) => {
     Animated.parallel([
@@ -51,6 +52,7 @@ export default function App() {
     case "bookClinic": screen = <ClinicBookingScreen {...common} />; break;
     case "bookings": screen = <BookingsScreen {...common} />; break;
     case "saved": screen = <SavedScreen {...common} />; break;
+    case "following": screen = <FollowingScreen {...common} />; break;
     case "profile": screen = <ProfileScreen {...common} />; break;
     case "emergency": screen = <EmergencyScreen {...common} />; break;
     case "notifications": screen = <NotificationsScreen {...common} />; break;

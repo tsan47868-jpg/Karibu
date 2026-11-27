@@ -17,6 +17,7 @@ export default function ProfileScreen({ navigate }: any) {
         </View>
         <TouchableOpacity style={styles.btnGhost} onPress={() => navigate("bookings")}><Text style={styles.btnGhostText}>My bookings</Text></TouchableOpacity>
         <TouchableOpacity style={styles.btnGhost} onPress={() => navigate("saved")}><Text style={styles.btnGhostText}>Saved places</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.btnGhost} onPress={() => navigate("following")}><Text style={styles.btnGhostText}>Following</Text></TouchableOpacity>
         <TouchableOpacity style={styles.btnGhost} onPress={() => navigate("settings")}><Text style={styles.btnGhostText}>Settings</Text></TouchableOpacity>
       </ScrollView>
       <BottomNav navigate={navigate} active="profile" />

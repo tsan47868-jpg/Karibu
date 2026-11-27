@@ -16,7 +16,8 @@ export default function Profile() {
           <p className="small">Your health data is protected. Manage consent and exports here.</p>
         </div>
         <Link href="/bookings" className="btn btn-ghost" style={{ width: "100%", marginBottom: 8 }}>My bookings</Link>
-        <Link href="/saved" className="btn btn-ghost" style={{ width: "100%" }}>Saved places</Link>
+        <Link href="/saved" className="btn btn-ghost" style={{ width: "100%", marginBottom: 8 }}>Saved places</Link>
+        <Link href="/following" className="btn btn-ghost" style={{ width: "100%" }}>Following</Link>
       </div>
       <BottomNav />
     </div>

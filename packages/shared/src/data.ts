@@ -1,4 +1,4 @@
-import type { Place, Category } from "./types";
+import type { Place, Category, MenuItem } from "./types";
 
 export const places: Place[] = [
   { id: "1", name: "Kakuma Gardens Hotel", category: "hotel", address: "Kakuma Town", distanceKm: 1.2, rating: 4.6, reviewCount: 128, openNow: true, verified: true },
@@ -32,7 +32,45 @@ export const rooms: Room[] = [
   { id: "r3", name: "Budget Room", priceKes: 900, placeId: "4" },
 ];
 
+export const menuItems: MenuItem[] = [
+  // Kakuma Gardens Hotel
+  { id: "m1", placeId: "1", section: "Restaurant", name: "Breakfast platter", description: "Eggs, bread, tea & fruit", priceKes: 650 },
+  { id: "m2", placeId: "1", section: "Restaurant", name: "Grilled tilapia", description: "Served with ugali & greens", priceKes: 950 },
+  { id: "m3", placeId: "1", section: "Restaurant", name: "Ugali & sukuma", description: "Local staple plate", priceKes: 450 },
+  { id: "m4", placeId: "1", section: "Hotel services", name: "Airport pickup", description: "One-way transfer", priceKes: 1200 },
+  { id: "m5", placeId: "1", section: "Hotel services", name: "Laundry", description: "Per load", priceKes: 300 },
+  // Hope Clinic
+  { id: "m6", placeId: "2", section: "Care packages", name: "Full body check-up", description: "Consult, labs & report", priceKes: 2500 },
+  { id: "m7", placeId: "2", section: "Care packages", name: "Child wellness", description: "Vaccination & review", priceKes: 1200 },
+  { id: "m8", placeId: "2", section: "Pharmacy", name: "Essential medicines", description: "Prescription items", priceKes: 400 },
+  // Kakuma District Hospital
+  { id: "m9", placeId: "3", section: "Care packages", name: "Emergency consultation", description: "Priority triage & consult", priceKes: 1500 },
+  { id: "m10", placeId: "3", section: "Lab & diagnostics", name: "Malaria test", description: "Rapid test", priceKes: 350 },
+  { id: "m11", placeId: "3", section: "Lab & diagnostics", name: "X-ray", description: "Per view", priceKes: 900 },
+  // Sunrise Inn
+  { id: "m12", placeId: "4", section: "Restaurant", name: "Tea & mandazi", description: "Morning snack", priceKes: 200 },
+  { id: "m13", placeId: "4", section: "Restaurant", name: "Lunch set", description: "Main dish & drink", priceKes: 600 },
+  { id: "m14", placeId: "4", section: "Hotel services", name: "Wi-Fi", description: "Complimentary", priceKes: 0 },
+  // Amani Clinic
+  { id: "m15", placeId: "5", section: "Care packages", name: "Antenatal package", description: "Check-ups & supplements", priceKes: 3000 },
+  { id: "m16", placeId: "5", section: "Lab & diagnostics", name: "Pregnancy test", description: "Same-day result", priceKes: 500 },
+  // Rafiki Hospital
+  { id: "m17", placeId: "6", section: "Care packages", name: "Surgery consultation", description: "Specialist review", priceKes: 2000 },
+  { id: "m18", placeId: "6", section: "Lab & diagnostics", name: "Full blood count", description: "Lab test", priceKes: 750 },
+];
+
 export function getPlace(id: string) { return places.find((p) => p.id === id); }
 export function getDoctors(placeId: string) { return doctors.filter((d) => d.placeId === placeId); }
 export function getServices(placeId: string) { return services.filter((s) => s.placeId === placeId); }
 export function getRooms(placeId: string) { return rooms.filter((r) => r.placeId === placeId); }
+export function getMenu(placeId: string) { return menuItems.filter((m) => m.placeId === placeId); }
+export function getMenuSections(placeId: string): { section: string; items: MenuItem[] }[] {
+  const items = getMenu(placeId);
+  const sections: { section: string; items: MenuItem[] }[] = [];
+  for (const item of items) {
+    let group = sections.find((s) => s.section === item.section);
+    if (!group) { group = { section: item.section, items: [] }; sections.push(group); }
+    group.items.push(item);
+  }
+  return sections;
+}

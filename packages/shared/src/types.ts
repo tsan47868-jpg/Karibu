@@ -15,6 +15,15 @@ export type Place = {
   imageUrl?: string;
 };
 
+export type MenuItem = {
+  id: string;
+  placeId: string;
+  section: string;
+  name: string;
+  description: string;
+  priceKes: number;
+};
+
 export type BookingStatus = "pending" | "confirmed" | "cancelled" | "completed";
 
 export type Booking = {
