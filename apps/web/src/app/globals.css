@@ -154,3 +154,104 @@ body {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* Shared hover feedback */
+.btn, .chip, .list-item, .nav-item, .nav-fab {
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, color 180ms ease, border-color 180ms ease, filter 180ms ease;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+.btn:active { transform: translateY(0) scale(0.98); }
+.chip:hover { transform: translateY(-2px); }
+.list-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.nav-item:hover { transform: translateY(-2px); color: #fff; }
+.nav-fab:hover { transform: scale(1.06) translateY(-2px); }
+.nav-fab:active { transform: scale(0.97); }
+
+/* Get Started: entrance + interactive effects */
+@keyframes gs-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes gs-glow {
+  0%, 100% { transform: translate3d(-16px, -12px, 0) scale(1); opacity: 0.5; }
+  50% { transform: translate3d(16px, 10px, 0) scale(1.2); opacity: 0.9; }
+}
+@keyframes gs-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes gs-sheen {
+  from { transform: translateX(-130%); }
+  to { transform: translateX(240%); }
+}
+
+.gs-rise { opacity: 0; animation: gs-rise 520ms cubic-bezier(0.22, 0.9, 0.3, 1) forwards; }
+.gs-hero { position: relative; overflow: hidden; isolation: isolate; }
+.gs-hero::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.38), transparent 70%);
+  filter: blur(6px);
+  z-index: -1;
+  animation: gs-glow 6s ease-in-out infinite;
+}
+.gs-hero-icon { animation: gs-float 3.4s ease-in-out infinite; }
+.gs-feature {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 13px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: default;
+  transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease, border-color 200ms ease;
+}
+.gs-feature:hover {
+  transform: translateY(-3px);
+  background: var(--glass-strong);
+  border-color: var(--glass-border-strong);
+  box-shadow: var(--shadow);
+}
+.gs-feature-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: #dff6ea;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 220ms ease, background 220ms ease;
+}
+.gs-feature:hover .gs-feature-icon { transform: rotate(-8deg) scale(1.08); background: #c9f2dc; }
+.gs-primary { position: relative; overflow: hidden; transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease; }
+.gs-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+.gs-primary:hover { transform: translateY(-2px); background: #0d5440; box-shadow: 0 18px 34px rgba(15,74,56,0.42); }
+.gs-primary:hover::after { animation: gs-sheen 700ms ease; }
+.gs-primary:active { transform: translateY(0) scale(0.98); }
+.gs-skip { color: var(--muted); transition: color 180ms ease, transform 180ms ease; }
+.gs-skip:hover { color: var(--ink); transform: translateY(-1px); text-decoration: underline; text-underline-offset: 3px; }
+.gs-skip:active { transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-rise, .gs-hero::before, .gs-hero-icon, .gs-primary::after { animation: none !important; }
+  .gs-rise { opacity: 1; }
+  .btn, .chip, .list-item, .nav-item, .nav-fab, .gs-feature, .gs-feature-icon, .gs-primary, .gs-skip { transition: none !important; }
+  .btn:hover, .chip:hover, .list-item:hover, .nav-item:hover, .nav-fab:hover,
+  .gs-feature:hover, .gs-feature:hover .gs-feature-icon, .gs-primary:hover, .gs-skip:hover { transform: none; }
+}
