@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity, Linking } from "react-native";
-import { places, emoji } from "@karibu/shared";
+import { places } from "@karibu/shared";
 import BottomNav from "../components/BottomNav";
+import Icon from "../components/Icon";
 import { INK, INK2, MUTED, GLASS, GLASS_BORDER, DANGER } from "../theme";
 
 export default function EmergencyScreen({ navigate, goBack }: any) {
@@ -19,7 +20,7 @@ export default function EmergencyScreen({ navigate, goBack }: any) {
         {emerg.map((p: any) => (
           <TouchableOpacity key={p.id} style={styles.card} onPress={() => navigate("place", { id: p.id })}>
             <View style={[styles.thumbInner, { backgroundColor: p.category === "hospital" ? "#0a6ebd" : "#2fcb8c" }]}>
-              <Text style={{ fontSize: 18, color: "#fff" }}>{emoji[p.category]}</Text>
+              <Icon name={p.category === "hospital" ? "shield" : "clinic"} size={20} color="#fff" />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.cardTitle}>{p.name}</Text>

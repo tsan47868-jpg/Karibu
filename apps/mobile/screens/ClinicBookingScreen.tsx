@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity, TextInput } from "react-native";
-import { getPlace, getDoctors, getServices, formatKes } from "@karibu/shared";
+import { getPlace, getDoctors, getServices, formatKes, makeRef } from "@karibu/shared";
 import { loadBookings, saveBookings } from "../storage";
 import BottomNav from "../components/BottomNav";
 import { INK, INK2, MUTED, GLASS, GLASS_BORDER } from "../theme";
@@ -17,7 +17,7 @@ export default function ClinicBookingScreen({ params, navigate, goBack }: any) {
   const [pay, setPay] = useState("mpesa");
 
   const book = () => {
-    const ref = "KRB-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    const ref = makeRef();
     const booking: any = { id: ref, placeId: params?.place, placeName: place?.name ?? "", category: "clinic", status: "confirmed", startDate: `${date} ${time}`, amountKes: service?.priceKes ?? 0, reference: ref };
     const cur = loadBookings();
     saveBookings([booking, ...cur]);

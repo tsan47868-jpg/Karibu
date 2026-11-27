@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity, TextInput } from "react-native";
-import { getPlace, getRooms, formatKes } from "@karibu/shared";
+import { getPlace, getRooms, formatKes, makeRef } from "@karibu/shared";
 import { loadBookings, saveBookings } from "../storage";
 import BottomNav from "../components/BottomNav";
 import { INK, INK2, MUTED, GLASS, GLASS_BORDER } from "../theme";
@@ -16,7 +16,7 @@ export default function HotelBookingScreen({ params, navigate, goBack }: any) {
   const deposit = Math.round(total * 0.3);
 
   const book = () => {
-    const ref = "KRB-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    const ref = makeRef();
     const booking: any = { id: ref, placeId: params?.place, placeName: place?.name ?? "", category: "hotel", status: "pending", startDate: checkIn, endDate: checkOut, amountKes: total, reference: ref };
     const cur = loadBookings();
     saveBookings([booking, ...cur]);

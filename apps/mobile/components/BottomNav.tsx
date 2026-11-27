@@ -1,23 +1,24 @@
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import Icon from "./Icon";
 
 type Props = { navigate: (r: any, p?: any) => void; active: string };
 export default function BottomNav({ navigate, active }: Props) {
   const items = [
-    { key: "home", icon: "🏠", label: "Home" },
-    { key: "search", icon: "🔍", label: "Search" },
-    { key: "bookings", icon: "📅", label: "Bookings" },
-    { key: "saved", icon: "🔖", label: "Saved" },
-    { key: "profile", icon: "👤", label: "Profile" },
+    { key: "home", icon: "home", label: "Home" },
+    { key: "search", icon: "search", label: "Search" },
+    { key: "bookings", icon: "calendar", label: "Bookings" },
+    { key: "saved", icon: "bookmark", label: "Saved" },
+    { key: "profile", icon: "user", label: "Profile" },
   ];
   return (
     <View style={styles.nav}>
       {items.map((it) => (
         <TouchableOpacity key={it.key} style={styles.item} onPress={() => navigate(it.key)}>
-          <Text style={[styles.icon, active === it.key && styles.active]}>{it.icon}</Text>
+          <Icon name={it.icon} size={22} color={active === it.key ? "#5be3a8" : "rgba(255,255,255,0.8)"} />
         </TouchableOpacity>
       ))}
       <TouchableOpacity style={styles.fab} onPress={() => navigate("emergency")}>
-        <Text style={{ color: "#0b3b2e", fontSize: 22, fontWeight: "700" }}>🚨</Text>
+        <Icon name="emergency" size={24} color="#0b3b2e" />
       </TouchableOpacity>
     </View>
   );

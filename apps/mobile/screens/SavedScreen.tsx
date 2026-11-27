@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity } from "react-native";
-import { places, emoji, categoryLabel, categoryColor } from "@karibu/shared";
+import { places, categoryLabel, categoryColor } from "@karibu/shared";
 import { loadSaved, saveSaved } from "../storage";
 import BottomNav from "../components/BottomNav";
+import Icon from "../components/Icon";
 import { INK, INK2, MUTED, GLASS, GLASS_BORDER } from "../theme";
 
 export default function SavedScreen({ navigate }: any) {
@@ -21,14 +22,14 @@ export default function SavedScreen({ navigate }: any) {
           <View key={p.id} style={styles.card}>
             <TouchableOpacity style={styles.rowLeft} onPress={() => navigate("place", { id: p.id })}>
               <View style={[styles.thumbInner, { backgroundColor: categoryColor(p.category) }]}>
-                <Text style={{ fontSize: 18 }}>{emoji[p.category]}</Text>
+                <Icon name={p.category === "hotel" ? "building" : p.category === "clinic" ? "clinic" : "shield"} size={20} color="#fff" />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.cardTitle}>{p.name}</Text>
                 <Text style={styles.small}>{p.address} · {p.distanceKm} km</Text>
               </View>
             </TouchableOpacity>
-            <TouchableOpacity onPress={() => remove(p.id)}><Text style={{ fontSize: 18 }}>✕</Text></TouchableOpacity>
+            <TouchableOpacity onPress={() => remove(p.id)}><Icon name="close" size={18} color={MUTED} /></TouchableOpacity>
           </View>
         ))}
       </ScrollView>

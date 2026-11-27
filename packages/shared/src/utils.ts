@@ -2,6 +2,10 @@ export function formatKes(amount: number): string {
   return `KES ${amount.toLocaleString("en-KE")}`;
 }
 
+export function makeRef(): string {
+  return "KRB-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+}
+
 export function categoryColor(category: "hotel" | "clinic" | "hospital"): string {
   switch (category) {
     case "hotel":

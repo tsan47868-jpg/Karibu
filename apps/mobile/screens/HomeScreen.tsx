@@ -3,6 +3,7 @@ import { StyleSheet, Text, View, ScrollView, TouchableOpacity, TextInput } from 
 import { formatKes, categoryLabel, categoryColor } from "@karibu/shared";
 import { places, emoji } from "@karibu/shared";
 import BottomNav from "../components/BottomNav";
+import Icon from "../components/Icon";
 import { INK, INK2, MUTED, GLASS, GLASS_BORDER } from "../theme";
 
 export default function HomeScreen({ navigate }: any) {
@@ -17,11 +18,11 @@ export default function HomeScreen({ navigate }: any) {
             <Text style={styles.title}>Karibu</Text>
           </View>
           <TouchableOpacity style={styles.iconBtn} onPress={() => navigate("notifications")}>
-            <Text style={{ fontSize: 18 }}>🔔</Text>
+            <Icon name="bell" size={20} color={INK2} />
           </TouchableOpacity>
         </View>
         <TouchableOpacity style={styles.search} onPress={() => navigate("search")}>
-          <Text style={{ color: MUTED, fontSize: 16 }}>🔍</Text>
+          <Icon name="search" size={18} color={MUTED} />
           <Text style={{ flex: 1, fontSize: 14, color: MUTED }}>Search hotels, clinics, hospitals…</Text>
         </TouchableOpacity>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 4 }}>
@@ -44,7 +45,7 @@ export default function HomeScreen({ navigate }: any) {
           {filtered.map((p: any) => (
             <TouchableOpacity key={p.id} style={styles.listItem} onPress={() => navigate("place", { id: p.id })}>
               <View style={[styles.thumbInner, { backgroundColor: categoryColor(p.category) }]}>
-                <Text style={{ fontSize: 18 }}>{emoji[p.category]}</Text>
+                <Icon name={p.category === "hotel" ? "building" : p.category === "clinic" ? "clinic" : "shield"} size={20} color="#fff" />
               </View>
               <View style={{ flex: 1, minWidth: 0 }}>
                 <View style={styles.row}>
@@ -55,7 +56,10 @@ export default function HomeScreen({ navigate }: any) {
                 </View>
                 <Text style={styles.small}>{p.address} · {p.distanceKm} km</Text>
                 <View style={styles.row}>
-                  <Text style={styles.small}>⭐ {p.rating} ({p.reviewCount})</Text>
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+                    <Icon name="star" size={14} color="#f5a524" />
+                    <Text style={styles.small}>{p.rating} ({p.reviewCount})</Text>
+                  </View>
                   <Text style={[styles.small, { color: p.openNow ? "#0b7a52" : MUTED, fontWeight: "600" }]}>{p.openNow ? "● Open now" : "Closed"}</Text>
                 </View>
               </View>

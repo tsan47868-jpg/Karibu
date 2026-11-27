@@ -12,8 +12,9 @@ import SavedScreen from "./screens/SavedScreen";
 import ProfileScreen from "./screens/ProfileScreen";
 import EmergencyScreen from "./screens/EmergencyScreen";
 import NotificationsScreen from "./screens/NotificationsScreen";
+import ReviewScreen from "./screens/ReviewScreen";
 
-export type Route = "home" | "search" | "place" | "bookHotel" | "payment" | "bookClinic" | "bookings" | "saved" | "profile" | "emergency" | "notifications";
+export type Route = "home" | "search" | "place" | "bookHotel" | "payment" | "bookClinic" | "bookings" | "saved" | "profile" | "emergency" | "notifications" | "review";
 
 export default function App() {
   const [route, setRoute] = useState<Route>("home");
@@ -52,6 +53,7 @@ export default function App() {
     case "profile": screen = <ProfileScreen {...common} />; break;
     case "emergency": screen = <EmergencyScreen {...common} />; break;
     case "notifications": screen = <NotificationsScreen {...common} />; break;
+    case "review": screen = <ReviewScreen {...common} />; break;
     default: screen = <HomeScreen {...common} />;
   }
 

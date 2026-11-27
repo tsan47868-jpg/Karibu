@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity, TextInput } from "react-native";
-import { places, emoji, categoryLabel, categoryColor } from "@karibu/shared";
+import { places, categoryLabel, categoryColor } from "@karibu/shared";
 import BottomNav from "../components/BottomNav";
+import MapboxMap from "../components/MapboxMap";
+import Icon from "../components/Icon";
 import { INK, INK2, MUTED, GLASS, GLASS_BORDER } from "../theme";
 
 export default function SearchScreen({ navigate }: any) {
@@ -17,7 +19,7 @@ export default function SearchScreen({ navigate }: any) {
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         <Text style={styles.title}>Search</Text>
         <View style={styles.search}>
-          <Text>🔍</Text>
+          <Icon name="search" size={18} color={MUTED} />
           <TextInput value={q} onChangeText={setQ} placeholder="Search…" placeholderTextColor={MUTED} style={styles.input} />
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 4 }}>
@@ -27,18 +29,12 @@ export default function SearchScreen({ navigate }: any) {
             </TouchableOpacity>
           ))}
         </ScrollView>
-        <View style={styles.map}>
-          {filtered.map((p: any, i: number) => (
-            <View key={p.id} style={[styles.pin, { top: 30 + (i * 40) % 160, left: 20 + (i * 60) % 280 }]}>
-              <Text style={{ color: "#fff", fontSize: 12 }}>{emoji[p.category]}</Text>
-            </View>
-          ))}
-        </View>
+        <MapboxMap placeIds={filtered.map((p: any) => p.id)} />
         <View style={{ gap: 10 }}>
           {filtered.map((p: any) => (
             <TouchableOpacity key={p.id} style={styles.listItem} onPress={() => navigate("place", { id: p.id })}>
               <View style={[styles.thumbInner, { backgroundColor: categoryColor(p.category) }]}>
-                <Text style={{ fontSize: 18 }}>{emoji[p.category]}</Text>
+                <Icon name={p.category === "hotel" ? "building" : p.category === "clinic" ? "clinic" : "shield"} size={20} color="#fff" />
               </View>
               <View style={{ flex: 1, minWidth: 0 }}>
                 <View style={styles.row}>

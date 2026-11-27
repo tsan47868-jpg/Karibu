@@ -3,6 +3,8 @@ import { StyleSheet, Text, View, ScrollView, TouchableOpacity } from "react-nati
 import { getPlace, getRooms, getDoctors, getServices, emoji, formatKes, categoryLabel, categoryColor } from "@karibu/shared";
 import { loadSaved, saveSaved } from "../storage";
 import BottomNav from "../components/BottomNav";
+import Icon from "../components/Icon";
+import MapboxMap from "../components/MapboxMap";
 import { INK, INK2, MUTED, GLASS, GLASS_BORDER } from "../theme";
 
 export default function PlaceDetailScreen({ params, navigate, goBack }: any) {
@@ -22,7 +24,7 @@ export default function PlaceDetailScreen({ params, navigate, goBack }: any) {
     <View style={styles.root}>
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         <TouchableOpacity onPress={goBack}><Text style={styles.back}>← Back</Text></TouchableOpacity>
-        <View style={styles.hero}>{/* placeholder */}<Text style={{ fontSize: 48 }}>{emoji[place.category]}</Text></View>
+        <View style={styles.hero}><Icon name={place.category === "hotel" ? "building" : place.category === "clinic" ? "clinic" : "shield"} size={64} color="#fff" /></View>
         <View style={styles.rowBetween}>
           <Text style={styles.h1}>{place.name}</Text>
           <View style={[styles.tag, { backgroundColor: place.category === "hotel" ? "#fff3dc" : place.category === "clinic" ? "#dff6ea" : "#e3f0ff" }]}>
@@ -32,8 +34,12 @@ export default function PlaceDetailScreen({ params, navigate, goBack }: any) {
         <Text style={styles.small}>{place.address} · {place.distanceKm} km · ⭐ {place.rating} ({place.reviewCount})</Text>
         <Text style={styles.small}>{place.openNow ? "● Open now" : "Closed"} {place.verified ? "· Verified" : ""}</Text>
         <TouchableOpacity style={styles.btnGhost} onPress={toggleSave}>
-          <Text style={styles.btnGhostText}>{saved ? "🔖 Saved" : "🔖 Save place"}</Text>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+            <Icon name="heart" size={18} color={INK} />
+            <Text style={styles.btnGhostText}>{saved ? "Saved" : "Save place"}</Text>
+          </View>
         </TouchableOpacity>
+        <MapboxMap singleId={place.id} height={180} />
 
         {place.category === "hotel" && (
           <>
@@ -75,6 +81,10 @@ export default function PlaceDetailScreen({ params, navigate, goBack }: any) {
             ))}
           </>
         )}
+
+        <TouchableOpacity style={styles.btnGhost} onPress={() => navigate("review", { place: place.id })}>
+          <Text style={styles.btnGhostText}>Write a review</Text>
+        </TouchableOpacity>
       </ScrollView>
       <BottomNav navigate={navigate} active="" />
     </View>
@@ -98,4 +108,6 @@ const styles = StyleSheet.create({
   btnPrimaryText: { color: "#fff", fontWeight: "700", fontSize: 13 },
   btnGhost: { marginTop: 10, height: 44, borderRadius: 999, backgroundColor: GLASS, borderWidth: 1, borderColor: GLASS_BORDER, alignItems: "center", justifyContent: "center" },
   btnGhostText: { color: INK, fontWeight: "600" },
+  map: { position: "relative", height: 180, borderRadius: 26, backgroundColor: "#eaf8f0", borderWidth: 1, borderColor: GLASS_BORDER, marginVertical: 16, overflow: "hidden", alignItems: "center", justifyContent: "center" },
+  pin: { width: 30, height: 30, borderRadius: 15, backgroundColor: INK2, alignItems: "center", justifyContent: "center" },
 });
