@@ -22,6 +22,7 @@ export type MenuItem = {
   name: string;
   description: string;
   priceKes: number;
+  imageUrl: string;
 };
 
 export type BookingStatus = "pending" | "confirmed" | "cancelled" | "completed";

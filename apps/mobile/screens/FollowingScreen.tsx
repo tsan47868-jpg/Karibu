@@ -4,6 +4,7 @@ import { places, services, getPlace, categoryColor, formatKes } from "@karibu/sh
 import { loadFollowing, saveFollowing } from "../storage";
 import BottomNav from "../components/BottomNav";
 import Icon from "../components/Icon";
+import ProductImage from "../components/ProductImage";
 import { INK, MUTED, GLASS, GLASS_BORDER } from "../theme";
 
 export default function FollowingScreen({ navigate }: any) {
@@ -41,9 +42,7 @@ export default function FollowingScreen({ navigate }: any) {
             {followingServices.map((s: any) => (
               <View key={s.id} style={styles.card}>
                 <TouchableOpacity style={styles.rowLeft} onPress={() => navigate("place", { id: s.placeId })}>
-                  <View style={[styles.thumbInner, { backgroundColor: categoryColor("clinic") }]}>
-                    <Icon name="bell" size={20} color="#fff" />
-                  </View>
+                  <ProductImage uri={s.imageUrl} size={46} />
                   <View style={{ flex: 1 }}>
                     <Text style={styles.cardTitle}>{s.name}</Text>
                     <Text style={styles.small}>{formatKes(s.priceKes)} · {getPlace(s.placeId)?.name}</Text>

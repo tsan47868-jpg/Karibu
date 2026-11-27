@@ -8,6 +8,7 @@ import { formatKes } from "@karibu/shared";
 import BottomNav from "@/components/BottomNav";
 import Icon from "@/components/Icon";
 import MapboxMap from "@/components/MapboxMap";
+import ProductImage from "@/components/ProductImage";
 
 function PlaceDetailContent() {
   const params = useParams();
@@ -58,6 +59,7 @@ function PlaceDetailContent() {
               <div style={{ fontSize: 12, fontWeight: 700, color: "#0b7a52", textTransform: "uppercase", marginBottom: 8 }}>{group.section}</div>
               {group.items.map((m) => (
                 <div key={m.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, padding: "8px 0", borderBottom: "1px solid var(--glass-border)" }}>
+                  <ProductImage src={m.imageUrl} alt={m.name} size={44} />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontWeight: 700, fontSize: 14 }}>{m.name}</div>
                     <div className="small">{m.description}</div>
@@ -74,8 +76,9 @@ function PlaceDetailContent() {
             <h2 className="h2" style={{ marginTop: 20, marginBottom: 8 }}>Rooms</h2>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {rooms.map((r) => (
-                <div key={r.id} className="glass card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                  <div>
+                <div key={r.id} className="glass card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+                  <ProductImage src={r.imageUrl} alt={r.name} size={46} />
+                  <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontWeight: 700 }}>{r.name}</div>
                     <div className="small">{formatKes(r.priceKes)} / night</div>
                   </div>
@@ -101,6 +104,7 @@ function PlaceDetailContent() {
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {services.map((s) => (
                 <div key={s.id} className="glass card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+                  <ProductImage src={s.imageUrl} alt={s.name} size={46} />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontWeight: 700 }}>{s.name}</div>
                     <div className="small">{formatKes(s.priceKes)} · Service offer</div>

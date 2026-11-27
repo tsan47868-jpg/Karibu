@@ -5,6 +5,7 @@ import { loadSaved, saveSaved, loadFollowing, saveFollowing } from "../storage";
 import BottomNav from "../components/BottomNav";
 import Icon from "../components/Icon";
 import MapboxMap from "../components/MapboxMap";
+import ProductImage from "../components/ProductImage";
 import { INK, INK2, MUTED, GLASS, GLASS_BORDER } from "../theme";
 
 export default function PlaceDetailScreen({ params, navigate, goBack }: any) {
@@ -63,6 +64,7 @@ export default function PlaceDetailScreen({ params, navigate, goBack }: any) {
             <Text style={styles.menuSection}>{group.section}</Text>
             {group.items.map((m) => (
               <View key={m.id} style={styles.menuRow}>
+                <ProductImage uri={m.imageUrl} size={44} />
                 <View style={{ flex: 1 }}>
                   <Text style={styles.cardTitle}>{m.name}</Text>
                   <Text style={styles.small}>{m.description}</Text>
@@ -78,7 +80,8 @@ export default function PlaceDetailScreen({ params, navigate, goBack }: any) {
             <Text style={styles.h2}>Rooms</Text>
             {rooms.map((r: any) => (
               <View key={r.id} style={styles.card}>
-                <View>
+                <ProductImage uri={r.imageUrl} size={46} />
+                <View style={{ flex: 1 }}>
                   <Text style={styles.cardTitle}>{r.name}</Text>
                   <Text style={styles.small}>{formatKes(r.priceKes)} / night</Text>
                 </View>
@@ -102,6 +105,7 @@ export default function PlaceDetailScreen({ params, navigate, goBack }: any) {
             <Text style={styles.h2}>Services</Text>
             {services.map((s: any) => (
               <View key={s.id} style={styles.card}>
+                <ProductImage uri={s.imageUrl} size={46} />
                 <View style={{ flex: 1 }}>
                   <Text style={styles.cardTitle}>{s.name}</Text>
                   <Text style={styles.small}>{formatKes(s.priceKes)} · Service offer</Text>

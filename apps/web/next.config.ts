@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-**" }],
+  },
   transpilePackages: ["@karibu/shared"],
   cacheComponents: true,
   partialPrefetching: true,

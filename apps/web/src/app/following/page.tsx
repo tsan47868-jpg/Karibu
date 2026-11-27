@@ -4,6 +4,7 @@ import Link from "next/link";
 import { places, services, getPlace, formatKes, loadFollowing, saveFollowing } from "@/lib/data";
 import Icon from "@/components/Icon";
 import BottomNav from "@/components/BottomNav";
+import ProductImage from "@/components/ProductImage";
 
 export default function Following() {
   const [ids, setIds] = useState<string[]>(() => (typeof window !== "undefined" ? loadFollowing() : []));
@@ -38,7 +39,7 @@ export default function Following() {
             {followingServices.map((s) => (
               <div key={s.id} className="list-item" style={{ justifyContent: "space-between" }}>
                 <Link href={`/place/${s.placeId}`} style={{ display: "flex", alignItems: "center", gap: 12, flex: 1, textDecoration: "none", color: "inherit" }}>
-                  <div className="thumb thumb-clinic"><Icon name="bell" size={22} /></div>
+                  <ProductImage src={s.imageUrl} alt={s.name} size={46} />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontWeight: 700, fontSize: 14 }}>{s.name}</div>
                     <p className="small" style={{ marginTop: 2 }}>{formatKes(s.priceKes)} · {getPlace(s.placeId)?.name}</p>
