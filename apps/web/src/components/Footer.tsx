@@ -21,6 +21,7 @@ export default function Footer() {
             <li><Link href="/bookings" style={{ color: "inherit", textDecoration: "none" }}>My bookings</Link></li>
             <li><Link href="/saved" style={{ color: "inherit", textDecoration: "none" }}>Saved</Link></li>
             <li><Link href="/emergency" style={{ color: "inherit", textDecoration: "none" }}>Emergency</Link></li>
+            <li><a href="/karibu.apk" download style={{ color: "inherit", textDecoration: "none" }}>Download Android app</a></li>
           </ul>
         </div>
         <div>

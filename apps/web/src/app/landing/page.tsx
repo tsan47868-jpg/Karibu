@@ -43,11 +43,37 @@ export default function Landing() {
             <Link href="/emergency" style={{ height: 52, padding: "0 24px", borderRadius: 999, background: "rgba(255,255,255,0.55)", border: "1px solid rgba(255,255,255,0.8)", color: "#b42318", fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8 }}>
               <Icon name="emergency" size={18} /> Emergency
             </Link>
+            <a href="/karibu.apk" download style={{ height: 52, padding: "0 24px", borderRadius: 999, background: "#1a7f5a", color: "#fff", fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8, boxShadow: "0 14px 28px rgba(15,74,56,0.32)" }}>
+              <Icon name="phone" size={18} /> Download Android APK
+            </a>
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "center" }}>
           <div style={{ width: 320, height: 640, borderRadius: 40, background: "linear-gradient(150deg,#0b4a37,#3fd39b)", boxShadow: "0 30px 60px rgba(15,74,56,0.3)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 64 }}>
             <Icon name="building" size={96} />
+          </div>
+        </div>
+      </section>
+
+      <section style={{ maxWidth: 1120, margin: "0 auto", padding: "0 24px 40px" }}>
+        <div style={{ background: "rgba(255,255,255,0.46)", border: "1px solid rgba(255,255,255,0.8)", borderRadius: 24, padding: 24, boxShadow: "0 10px 30px rgba(15,74,56,0.08)", backdropFilter: "blur(18px)", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 20 }}>
+          <div>
+            <h2 style={{ fontFamily: "Space Grotesk, Inter, sans-serif", fontSize: 24, fontWeight: 700, letterSpacing: -0.5, marginBottom: 6 }}>Get the Karibu mobile app</h2>
+            <p style={{ color: "#3f5e53", fontSize: 14, maxWidth: 420 }}>Book care and stays on the go. Download the app for iOS and Android.</p>
+          </div>
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+            <a href="https://apps.apple.com/app/karibu/id0000000000" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store" style={{ height: 52, padding: "0 20px", borderRadius: 14, background: "#0b3b2e", color: "#fff", fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 10, boxShadow: "0 8px 18px rgba(11,59,46,0.25)" }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" /></svg>
+              Download on the App Store
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.karibu.app" target="_blank" rel="noopener noreferrer" aria-label="Download on Google Play" style={{ height: 52, padding: "0 20px", borderRadius: 14, background: "#0b3b2e", color: "#fff", fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 10, boxShadow: "0 8px 18px rgba(11,59,46,0.25)" }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.2a1 1 0 0 1 1.1-.2l12.7 7.3-3.1 3.1L3.6 2.2zM2.4 3.3v17.4L13.1 10 2.4 3.3zM3.6 21.8l10.7-9.6 3.1 3.1L4.7 22a1 1 0 0 1-1.1-.2zM17.9 12.5l2.9-1.7a1 1 0 0 0 0-1.7l-2.9-1.7-3.4 2.5 3.4 2.6z" /></svg>
+              Download on Google Play
+            </a>
+            <a href="/karibu.apk" download aria-label="Download APK file" style={{ height: 52, padding: "0 20px", borderRadius: 14, background: "rgba(255,255,255,0.7)", border: "1px solid rgba(255,255,255,0.9)", color: "#0f4a38", fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 10, boxShadow: "0 8px 18px rgba(15,74,56,0.12)" }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M5 21h14" /></svg>
+              Download APK
+            </a>
           </div>
         </div>
       </section>
