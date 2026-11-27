@@ -134,3 +134,23 @@ body {
 .dot.red { background: var(--danger); }
 
 .stars { color: var(--amber-bright); }
+
+@view-transition {
+  navigation: auto;
+}
+
+/* View transitions */
+::view-transition-old(root) {
+  animation: vt-fade-out 0.25s ease forwards;
+}
+::view-transition-new(root) {
+  animation: vt-fade-in 0.35s ease forwards;
+}
+@keyframes vt-fade-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes vt-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

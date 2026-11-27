@@ -1,0 +1,9 @@
+export const INK = "#0b3b2e";
+export const INK2 = "#0f4a38";
+export const MUTED = "#3f5e53";
+export const GLASS = "rgba(255,255,255,0.46)";
+export const GLASS_BORDER = "rgba(255,255,255,0.8)";
+export const GREEN = "#2fcb8c";
+export const AMBER = "#f5a524";
+export const BLUE = "#0a6ebd";
+export const DANGER = "#b42318";
