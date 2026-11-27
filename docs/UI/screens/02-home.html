@@ -40,27 +40,16 @@
       </span>
     </button>
 
-    <!-- hero -->
-    <div class="hero" style="height:170px;margin-bottom:16px">
-      <div aria-hidden="true" style="position:absolute;right:-30px;top:-40px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 70%)"></div>
-      <div style="position:relative;display:flex;flex-direction:column;gap:8px;max-width:190px">
-        <h1 class="display" style="font-size:26px;color:#fff">Find care.<br>Find rest.</h1>
-        <p style="font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.92)">Hotels and clinics open near you, booked in seconds.</p>
-        <a class="btn btn-sm" href="03-search.html" style="align-self:flex-start;margin-top:4px;background:#fff;color:#0B3B2E;box-shadow:0 8px 18px rgba(0,0,0,.12)">Book now</a>
-      </div>
-      <div aria-hidden="true" style="position:absolute;right:24px;top:18px;width:84px;height:84px;border-radius:26px;transform:rotate(8deg);display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.6);box-shadow:0 12px 28px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.7)">
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v15"/><path d="M3 21h18"/><path d="M12 9v6M9 12h6"/></svg>
-      </div>
-      <div aria-hidden="true" style="position:absolute;right:18px;bottom:28px;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;color:#0B3B2E;background:rgba(255,255,255,.66);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.85)">
-        <span style="width:8px;height:8px;border-radius:50%;background:#1FB36E"></span>
-        Open now
-      </div>
-      <div aria-hidden="true" style="position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:5px">
-        <span style="width:16px;height:5px;border-radius:3px;background:#fff"></span>
-        <span style="width:5px;height:5px;border-radius:3px;background:rgba(255,255,255,.55)"></span>
-        <span style="width:5px;height:5px;border-radius:3px;background:rgba(255,255,255,.55)"></span>
-      </div>
-    </div>
+    <!-- nearby banner -->
+    <a class="hero" href="03-search.html" aria-label="Browse care and stays near Kakuma"
+      style="position:relative;display:flex;align-items:center;height:148px;margin-bottom:16px;padding:18px 20px;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#0b4a37 0%,#17805e 75%,#238a68 100%)">
+      <span style="position:relative;z-index:1;display:flex;flex-direction:column;gap:7px;max-width:58%">
+        <span style="font-size:10px;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.82)">NEARBY · KAKUMA</span>
+        <strong class="display" style="font-size:23px;color:#fff">Care &amp; stays</strong>
+      </span>
+      <img src="assets/provider-icons.svg" alt="" aria-hidden="true"
+        style="position:absolute;right:0;bottom:0;width:58%;height:100%;object-fit:contain;object-position:right bottom;pointer-events:none">
+    </a>
 
     <!-- categories -->
     <div class="chip-row" data-chip-group style="justify-content:space-between;margin-bottom:16px;margin-right:0;padding-right:0" aria-label="Filter by category">
