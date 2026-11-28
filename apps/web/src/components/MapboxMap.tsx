@@ -2,6 +2,41 @@
 
 import { useEffect, useRef, useState } from "react";
 
+type MapboxErrorEvent = {
+  error?: { message?: string };
+  message?: string;
+};
+
+type MapboxMapInstance = {
+  on: (
+    event: "load" | "error",
+    callback: (event?: MapboxErrorEvent) => void,
+  ) => void;
+  remove: () => void;
+};
+
+type MapboxMarker = {
+  setLngLat: (coordinates: [number, number]) => MapboxMarker;
+  addTo: (map: MapboxMapInstance) => MapboxMarker;
+};
+
+type MapboxGLApi = {
+  accessToken: string;
+  Map: new (options: {
+    container: HTMLDivElement;
+    style: string;
+    center: [number, number];
+    zoom: number;
+  }) => MapboxMapInstance;
+  Marker: new (element: HTMLElement) => MapboxMarker;
+};
+
+declare global {
+  interface Window {
+    mapboxgl?: MapboxGLApi;
+  }
+}
+
 const COORDS: Record<string, [number, number]> = {
   "1": [34.85, 3.72],
   "2": [34.86, 3.71],
@@ -13,19 +48,28 @@ const COORDS: Record<string, [number, number]> = {
 
 type Props = {
   placeIds?: string[];
+  locationOverrides?: {
+    id: string;
+    latitude: number;
+    longitude: number;
+  }[];
   singleId?: string;
   height?: number;
 };
 
-export default function MapboxMap({ placeIds, singleId, height = 220 }: Props) {
+export default function MapboxMap({
+  placeIds,
+  locationOverrides = [],
+  singleId,
+  height = 220,
+}: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<any>(null);
+  const mapRef = useRef<MapboxMapInstance | null>(null);
   const [status, setStatus] = useState<string>("loading");
 
   useEffect(() => {
     const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
-    const style = process.env.NEXT_PUBLIC_MAPBOX_STYLE;
-    if (!token) { setStatus("no token"); return; }
+    if (!token) return;
     if (!containerRef.current) return;
 
     let cancelled = false;
@@ -40,11 +84,13 @@ export default function MapboxMap({ placeIds, singleId, height = 220 }: Props) {
     };
     const ensureScript = () =>
       new Promise<void>((resolve, reject) => {
-        if ((window as any).mapboxgl) return resolve();
+        if (window.mapboxgl) return resolve();
         const existing = document.querySelector('script[data-mapbox-js]') as HTMLScriptElement | null;
         if (existing) {
           existing.addEventListener("load", () => resolve());
-          existing.addEventListener("error", () => reject());
+          existing.addEventListener("error", () =>
+            reject(new Error("Mapbox failed to load.")),
+          );
           return;
         }
         ensureCss();
@@ -53,18 +99,29 @@ export default function MapboxMap({ placeIds, singleId, height = 220 }: Props) {
         script.async = true;
         script.setAttribute("data-mapbox-js", "1");
         script.onload = () => resolve();
-        script.onerror = () => reject();
+        script.onerror = () => reject(new Error("Mapbox failed to load."));
         document.head.appendChild(script);
       });
 
     ensureScript()
       .then(() => {
         if (cancelled || !containerRef.current) return;
-        const mapboxgl = (window as any).mapboxgl;
-        if (!mapboxgl) { setStatus("error: no mapboxgl"); return; }
+        const mapboxgl = window.mapboxgl;
+        if (!mapboxgl) {
+          setStatus("error: Mapbox could not be initialized.");
+          return;
+        }
         mapboxgl.accessToken = token;
         const ids = singleId ? [singleId] : placeIds ?? Object.keys(COORDS);
-        const coords = ids.map((id) => COORDS[id]).filter(Boolean) as [number, number][];
+        const overrideMap = new Map(
+          locationOverrides.map((location) => [
+            location.id,
+            [location.longitude, location.latitude] as [number, number],
+          ]),
+        );
+        const coords = ids
+          .map((id) => overrideMap.get(id) ?? COORDS[id])
+          .filter(Boolean) as [number, number][];
         const center: [number, number] = coords[0] ?? [34.85, 3.72];
 
         const map = new mapboxgl.Map({
@@ -79,15 +136,17 @@ export default function MapboxMap({ placeIds, singleId, height = 220 }: Props) {
           setStatus((prev) => (prev === "loading" ? "error: timed out loading map" : prev));
         }, 12000);
 
-        map.on("error", (e: any) => {
-          setStatus("error: " + (e?.error?.message || e?.message || JSON.stringify(e)));
+        map.on("error", (event) => {
+          setStatus(
+            `error: ${event?.error?.message ?? event?.message ?? "Map error"}`,
+          );
         });
 
         map.on("load", () => {
           clearTimeout(timer);
           setStatus("ready");
           ids.forEach((id) => {
-            const c = COORDS[id];
+            const c = overrideMap.get(id) ?? COORDS[id];
             if (!c) return;
             const el = document.createElement("div");
             el.style.width = "28px";
@@ -102,12 +161,16 @@ export default function MapboxMap({ placeIds, singleId, height = 220 }: Props) {
             el.style.fontWeight = "700";
             el.style.border = "2px solid #fff";
             el.style.boxShadow = "0 4px 10px rgba(0,0,0,0.3)";
-            el.innerText = id;
+            el.innerText = id.startsWith("provider-") ? "P" : id;
             new mapboxgl.Marker(el).setLngLat(c).addTo(map);
           });
         });
       })
-      .catch((e) => { setStatus("error: " + (e?.message || e)); });
+      .catch((error: unknown) => {
+        setStatus(
+          `error: ${error instanceof Error ? error.message : "Mapbox failed to load."}`,
+        );
+      });
 
     return () => {
       cancelled = true;
@@ -116,12 +179,13 @@ export default function MapboxMap({ placeIds, singleId, height = 220 }: Props) {
         mapRef.current = null;
       }
     };
-  }, [placeIds, singleId]);
+  }, [placeIds, locationOverrides, singleId]);
 
   const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
+  const visibleStatus = token ? status : "no token";
   const iframeSrc = `https://api.mapbox.com/styles/v1/tsan47868-jpg/cmwyjp0iv00wn01s66ihf6y1p.html?title=false&access_token=${token}&zoomwheel=true#12/3.72/34.85`;
 
-  if (status.startsWith("error")) {
+  if (visibleStatus.startsWith("error")) {
     return (
       <iframe
         src={iframeSrc}
@@ -134,9 +198,9 @@ export default function MapboxMap({ placeIds, singleId, height = 220 }: Props) {
   return (
     <div style={{ position: "relative", width: "100%", height, borderRadius: 26, overflow: "hidden", border: "1px solid var(--glass-border)" }}>
       <div ref={containerRef} style={{ width: "100%", height: "100%" }} />
-      {status !== "ready" && (
+      {visibleStatus !== "ready" && (
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,0.6)", color: "#0b3b2e", fontSize: 12, fontWeight: 600, textAlign: "center", padding: 8 }}>
-          {status}
+          {visibleStatus}
         </div>
       )}
     </div>
