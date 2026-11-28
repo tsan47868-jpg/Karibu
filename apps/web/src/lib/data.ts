@@ -28,9 +28,25 @@ export function loadFollowing(): string[] {
   if (typeof window === "undefined") return [];
   try { return JSON.parse(localStorage.getItem(FOLLOWING_KEY) || "[]") as string[]; } catch { return []; }
 }
+export function getFollowingSnapshot(): string {
+  return JSON.stringify(loadFollowing());
+}
+export function subscribeToFollowing(onStoreChange: () => void) {
+  if (typeof window === "undefined") return () => {};
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === FOLLOWING_KEY || event.key === null) onStoreChange();
+  };
+  window.addEventListener("storage", onStorage);
+  window.addEventListener("karibu:following-updated", onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener("karibu:following-updated", onStoreChange);
+  };
+}
 export function saveFollowing(ids: string[]) {
   if (typeof window === "undefined") return;
   localStorage.setItem(FOLLOWING_KEY, JSON.stringify(ids));
+  window.dispatchEvent(new Event("karibu:following-updated"));
 }
 export function loadStarted(): boolean {
   if (typeof window === "undefined") return false;

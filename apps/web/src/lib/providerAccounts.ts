@@ -15,15 +15,87 @@ export type ProviderDetails = {
   bedCapacity: string;
 };
 
+export type CatalogKind = "menu" | "product" | "service" | "offer";
+
+export type CatalogItem = {
+  id: string;
+  kind: CatalogKind;
+  name: string;
+  description: string;
+  section: string;
+  priceKes: number;
+  originalPriceKes: number | null;
+  imageDataUrl: string | null;
+  available: boolean;
+  expiresAt: string;
+  roomType?: string;
+  guestCapacity?: number | null;
+  amenities?: string[];
+};
+
+export type ProviderStaffMember = {
+  id: string;
+  name: string;
+  role: string;
+  phone: string;
+};
+
+export type ProviderDoctor = {
+  id: string;
+  name: string;
+  specialty: string;
+};
+
+export type ProviderCoordinates = {
+  latitude: number;
+  longitude: number;
+};
+
 export type ProviderProfile = {
   id: string;
   email: string;
   phone: string;
   providerType: ProviderType;
   details: ProviderDetails;
+  catalog: CatalogItem[];
+  staff: ProviderStaffMember[];
+  doctors: ProviderDoctor[];
+  coordinates: ProviderCoordinates | null;
   logoDataUrl: string | null;
   createdAt: string;
 };
+
+export const providerServicesByType: Record<ProviderType, string[]> = {
+  hotel: [
+    "Wi-Fi",
+    "Breakfast",
+    "Restaurant",
+    "Parking",
+    "Accessible rooms",
+    "Airport transfer",
+  ],
+  clinic: [
+    "General consultation",
+    "Maternity",
+    "Dental care",
+    "Laboratory",
+    "Pharmacy",
+    "Imaging",
+    "Vaccination",
+  ],
+  hospital: [
+    "24-hour emergency",
+    "Inpatient wards",
+    "Surgery",
+    "Maternity",
+    "Laboratory",
+    "Radiology",
+    "Pharmacy",
+    "Intensive care",
+  ],
+};
+
+export const providerRoomTypes = ["Single", "Double", "Twin", "Family"];
 
 type StoredProviderAccount = ProviderProfile & {
   passwordSalt: string;
@@ -36,6 +108,78 @@ const PASSWORD_ITERATIONS = 310_000;
 
 function isProviderType(value: unknown): value is ProviderType {
   return value === "hotel" || value === "clinic" || value === "hospital";
+}
+
+function isCatalogItem(value: unknown): value is CatalogItem {
+  if (typeof value !== "object" || value === null) return false;
+  const item = value as Record<string, unknown>;
+  return (
+    typeof item.id === "string" &&
+    (item.kind === "menu" ||
+      item.kind === "product" ||
+      item.kind === "service" ||
+      item.kind === "offer") &&
+    typeof item.name === "string" &&
+    typeof item.description === "string" &&
+    typeof item.section === "string" &&
+    typeof item.priceKes === "number" &&
+    Number.isFinite(item.priceKes) &&
+    item.priceKes >= 0 &&
+    (item.originalPriceKes === null ||
+      (typeof item.originalPriceKes === "number" &&
+        Number.isFinite(item.originalPriceKes) &&
+        item.originalPriceKes >= 0)) &&
+    (item.imageDataUrl === undefined ||
+      item.imageDataUrl === null ||
+      typeof item.imageDataUrl === "string") &&
+    typeof item.available === "boolean" &&
+    typeof item.expiresAt === "string" &&
+    (item.roomType === undefined || typeof item.roomType === "string") &&
+    (item.guestCapacity === undefined ||
+      item.guestCapacity === null ||
+      (typeof item.guestCapacity === "number" &&
+        Number.isInteger(item.guestCapacity) &&
+        item.guestCapacity > 0)) &&
+    (item.amenities === undefined ||
+      (Array.isArray(item.amenities) &&
+        item.amenities.every((amenity) => typeof amenity === "string")))
+  );
+}
+
+function isProviderStaffMember(value: unknown): value is ProviderStaffMember {
+  if (typeof value !== "object" || value === null) return false;
+  const staffMember = value as Record<string, unknown>;
+  return (
+    typeof staffMember.id === "string" &&
+    typeof staffMember.name === "string" &&
+    typeof staffMember.role === "string" &&
+    typeof staffMember.phone === "string"
+  );
+}
+
+function isProviderDoctor(value: unknown): value is ProviderDoctor {
+  if (typeof value !== "object" || value === null) return false;
+  const doctor = value as Record<string, unknown>;
+  return (
+    typeof doctor.id === "string" &&
+    typeof doctor.name === "string" &&
+    typeof doctor.specialty === "string"
+  );
+}
+
+function isProviderCoordinates(value: unknown): value is ProviderCoordinates {
+  if (typeof value !== "object" || value === null) return false;
+  const coordinates = value as Record<string, unknown>;
+  return (
+    typeof coordinates.latitude === "number" &&
+    Number.isFinite(coordinates.latitude) &&
+    coordinates.latitude >= -90 &&
+    coordinates.latitude <= 90 &&
+    typeof coordinates.longitude === "number" &&
+    Number.isFinite(coordinates.longitude) &&
+    coordinates.longitude >= -180 &&
+    coordinates.longitude <= 180
+  );
 }
 
 function isProviderDetails(value: unknown): value is ProviderDetails {
@@ -68,6 +212,17 @@ function isStoredProviderAccount(value: unknown): value is StoredProviderAccount
     typeof account.phone === "string" &&
     isProviderType(account.providerType) &&
     isProviderDetails(account.details) &&
+    (account.catalog === undefined ||
+      (Array.isArray(account.catalog) && account.catalog.every(isCatalogItem))) &&
+    (account.staff === undefined ||
+      (Array.isArray(account.staff) &&
+        account.staff.every(isProviderStaffMember))) &&
+    (account.doctors === undefined ||
+      (Array.isArray(account.doctors) &&
+        account.doctors.every(isProviderDoctor))) &&
+    (account.coordinates === undefined ||
+      account.coordinates === null ||
+      isProviderCoordinates(account.coordinates)) &&
     (typeof account.logoDataUrl === "string" ||
       account.logoDataUrl === null) &&
     typeof account.createdAt === "string" &&
@@ -86,7 +241,19 @@ function readAccounts(): StoredProviderAccount[] {
       "Provider account data on this browser is invalid. Clear the browser's site data and sign up again.",
     );
   }
-  return parsed;
+  return parsed.map((account) => ({
+    ...account,
+    catalog: (account.catalog ?? []).map((item) => ({
+      ...item,
+      imageDataUrl: item.imageDataUrl ?? null,
+      roomType: item.roomType ?? "",
+      guestCapacity: item.guestCapacity ?? null,
+      amenities: item.amenities ?? [],
+    })),
+    staff: account.staff ?? [],
+    doctors: account.doctors ?? [],
+    coordinates: account.coordinates ?? null,
+  }));
 }
 
 function getCrypto(): Crypto {
@@ -144,6 +311,10 @@ function asProfile(account: StoredProviderAccount): ProviderProfile {
     phone: account.phone,
     providerType: account.providerType,
     details: account.details,
+    catalog: account.catalog,
+    staff: account.staff,
+    doctors: account.doctors,
+    coordinates: account.coordinates,
     logoDataUrl: account.logoDataUrl,
     createdAt: account.createdAt,
   };
@@ -151,6 +322,7 @@ function asProfile(account: StoredProviderAccount): ProviderProfile {
 
 function writeAccounts(accounts: StoredProviderAccount[]) {
   window.localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+  window.dispatchEvent(new Event("karibu:providers-updated"));
 }
 
 function saveSession(providerId: string) {
@@ -182,6 +354,10 @@ export async function registerProvider(input: {
     phone: input.phone.trim(),
     providerType: input.providerType,
     details: input.details,
+    catalog: [],
+    staff: [],
+    doctors: [],
+    coordinates: null,
     logoDataUrl: null,
     createdAt: new Date().toISOString(),
     passwordSalt: toHex(salt),
@@ -226,7 +402,17 @@ export function getCurrentProvider(): ProviderProfile | null {
 
 export function updateProvider(
   providerId: string,
-  updates: Partial<Pick<ProviderProfile, "details" | "logoDataUrl">>,
+  updates: Partial<
+    Pick<
+      ProviderProfile,
+      | "details"
+      | "catalog"
+      | "staff"
+      | "doctors"
+      | "coordinates"
+      | "logoDataUrl"
+    >
+  >,
 ): ProviderProfile {
   const accounts = readAccounts();
   const accountIndex = accounts.findIndex((item) => item.id === providerId);
@@ -242,4 +428,27 @@ export function updateProvider(
 
 export function logoutProvider() {
   window.localStorage.removeItem(SESSION_KEY);
+}
+
+export function getPublicProviders(): ProviderProfile[] {
+  return readAccounts().map(asProfile);
+}
+
+export function getPublicProvider(
+  providerId: string,
+): ProviderProfile | null {
+  const account = readAccounts().find((item) => item.id === providerId);
+  return account ? asProfile(account) : null;
+}
+
+export function isCatalogItemExpired(
+  item: CatalogItem,
+  now = new Date(),
+): boolean {
+  const localDate = new Date(
+    now.getTime() - now.getTimezoneOffset() * 60_000,
+  )
+    .toISOString()
+    .slice(0, 10);
+  return Boolean(item.expiresAt && item.expiresAt < localDate);
 }
