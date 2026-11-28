@@ -15,13 +15,19 @@ type Props = {
   loading?: boolean;
   disabled?: boolean;
   onPress: () => void;
+  label?: string;
 };
 
-export default function GoogleButton({ loading = false, disabled = false, onPress }: Props) {
+export default function GoogleButton({
+  loading = false,
+  disabled = false,
+  onPress,
+  label = "Continue with Google",
+}: Props) {
   return (
     <TouchableOpacity
       accessibilityRole="button"
-      accessibilityLabel="Continue with Google"
+      accessibilityLabel={label}
       disabled={disabled || loading}
       onPress={onPress}
       style={styles.button}
@@ -48,7 +54,7 @@ export default function GoogleButton({ loading = false, disabled = false, onPres
               d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.36 1 3.45 3.73 2.18 7.05l3.66 2.84c.87-2.6 3.3-4.51 6.16-4.51z"
             />
           </Svg>
-          <Text style={styles.text}>Continue with Google</Text>
+          <Text style={styles.text}>{label}</Text>
         </>
       )}
     </TouchableOpacity>

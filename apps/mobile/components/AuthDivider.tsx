@@ -2,11 +2,11 @@ import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { MUTED } from "../theme";
 
-export default function AuthDivider() {
+export default function AuthDivider({ label = "or" }: { label?: string }) {
   return (
     <View style={styles.row}>
       <View style={styles.line} />
-      <Text style={styles.text}>or</Text>
+      <Text style={styles.text}>{label}</Text>
       <View style={styles.line} />
     </View>
   );

@@ -1,5 +1,6 @@
 import React from "react";
 import { ActivityIndicator, StyleSheet, Text, TouchableOpacity } from "react-native";
+import Icon from "./Icon";
 import { INK2 } from "../theme";
 
 type Props = {
@@ -9,6 +10,7 @@ type Props = {
   disabled?: boolean;
   onPress: () => void;
   secondary?: boolean;
+  icon?: string;
 };
 
 export default function AuthButton({
@@ -18,7 +20,10 @@ export default function AuthButton({
   disabled = false,
   onPress,
   secondary = false,
+  icon,
 }: Props) {
+  const color = secondary ? INK2 : "#fff";
+
   return (
     <TouchableOpacity
       accessibilityRole="button"
@@ -27,11 +32,19 @@ export default function AuthButton({
       style={[styles.button, secondary ? styles.secondary : styles.primary]}
     >
       {loading ? (
-        <ActivityIndicator color={secondary ? INK2 : "#fff"} />
+        <>
+          <ActivityIndicator color={color} />
+          <Text style={[styles.text, secondary ? styles.secondaryText : styles.primaryText]}>
+            {loadingLabel ?? label}
+          </Text>
+        </>
       ) : (
-        <Text style={[styles.text, secondary ? styles.secondaryText : styles.primaryText]}>
-          {label}
-        </Text>
+        <>
+          <Text style={[styles.text, secondary ? styles.secondaryText : styles.primaryText]}>
+            {label}
+          </Text>
+          {icon ? <Icon name={icon} size={17} color={color} /> : null}
+        </>
       )}
     </TouchableOpacity>
   );
@@ -40,9 +53,11 @@ export default function AuthButton({
 const styles = StyleSheet.create({
   button: {
     minHeight: 50,
-    borderRadius: 999,
+    flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
+    gap: 8,
+    borderRadius: 999,
     paddingHorizontal: 18,
   },
   primary: { backgroundColor: INK2 },
