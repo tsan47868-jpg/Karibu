@@ -5,6 +5,8 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import DesktopPageLayout from "@/components/DesktopPageLayout";
 import Icon from "@/components/Icon";
 import {
+  providerRoomTypes,
+  providerServicesByType,
   registerProvider,
   type ProviderDetails,
   type ProviderType,
@@ -36,36 +38,6 @@ const providerTypes: {
     icon: "hospital",
   },
 ];
-
-const servicesByType: Record<ProviderType, string[]> = {
-  hotel: [
-    "Wi-Fi",
-    "Breakfast",
-    "Restaurant",
-    "Parking",
-    "Accessible rooms",
-    "Airport transfer",
-  ],
-  clinic: [
-    "General consultation",
-    "Maternity",
-    "Dental care",
-    "Laboratory",
-    "Pharmacy",
-    "Imaging",
-    "Vaccination",
-  ],
-  hospital: [
-    "24-hour emergency",
-    "Inpatient wards",
-    "Surgery",
-    "Maternity",
-    "Laboratory",
-    "Radiology",
-    "Pharmacy",
-    "Intensive care",
-  ],
-};
 
 const emptyDetails: ProviderDetails = {
   facilityName: "",
@@ -427,7 +399,7 @@ export default function ProviderSignupPage() {
                         <fieldset className="provider-choice-group">
                           <legend>Room types available</legend>
                           <div className="provider-choice-grid">
-                            {["Single", "Double", "Twin", "Family"].map(
+                            {providerRoomTypes.map(
                               (roomType) => (
                                 <label
                                   key={roomType}
@@ -546,7 +518,7 @@ export default function ProviderSignupPage() {
                             : "Departments and hospital services"}
                       </legend>
                       <div className="provider-choice-grid">
-                        {servicesByType[providerType].map((service) => (
+                        {providerServicesByType[providerType].map((service) => (
                           <label
                             key={service}
                             className="provider-checkbox-option"
