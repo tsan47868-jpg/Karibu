@@ -15,7 +15,4 @@ config.resolver.nodeModulesPaths = [
   path.resolve(workspaceRoot, "node_modules"),
 ];
 
-// Allow importing from shared package (TS source)
-config.resolver.disableHierarchicalLookup = true;
-
 module.exports = config;

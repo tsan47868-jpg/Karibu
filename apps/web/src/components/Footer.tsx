@@ -18,6 +18,8 @@ export default function Footer() {
           <h4 style={{ fontSize: 13, fontWeight: 700, marginBottom: 10, color: "#0b3b2e" }}>Product</h4>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 6, fontSize: 13, color: "#3f5e53" }}>
             <li><Link href="/search" style={{ color: "inherit", textDecoration: "none" }}>Explore places</Link></li>
+            <li><Link href="/provider-signup" style={{ color: "inherit", textDecoration: "none" }}>List your business</Link></li>
+            <li><Link href="/provider-login" style={{ color: "inherit", textDecoration: "none" }}>Provider login</Link></li>
             <li><Link href="/bookings" style={{ color: "inherit", textDecoration: "none" }}>My bookings</Link></li>
             <li><Link href="/saved" style={{ color: "inherit", textDecoration: "none" }}>Saved</Link></li>
             <li><Link href="/emergency" style={{ color: "inherit", textDecoration: "none" }}>Emergency</Link></li>

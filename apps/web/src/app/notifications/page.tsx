@@ -2,6 +2,7 @@
 import Link from "next/link";
 import BottomNav from "@/components/BottomNav";
 import Icon from "@/components/Icon";
+import DesktopPageLayout from "@/components/DesktopPageLayout";
 
 const notes = [
   { title: "Booking confirmed", body: "Your appointment at Hope Clinic is confirmed.", time: "2h ago" },
@@ -11,11 +12,12 @@ const notes = [
 
 export default function Notifications() {
   return (
-    <div className="phone-frame">
-      <div style={{ position: "relative", zIndex: 1, padding: "56px 20px 120px" }}>
+    <DesktopPageLayout activeHref="">
+      <div className="phone-frame">
+        <div className="app-page-content" style={{ position: "relative", zIndex: 1, padding: "56px 20px 120px" }}>
         <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 12, textDecoration: "none", color: "var(--ink)", fontWeight: 600 }}><Icon name="back" size={18} />Back</Link>
         <h1 className="h1" style={{ marginBottom: 12 }}>Notifications</h1>
-        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        <div className="app-page-card-grid" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {notes.map((n, i) => (
             <div key={i} className="glass card">
               <div style={{ fontWeight: 700 }}>{n.title}</div>
@@ -24,8 +26,9 @@ export default function Notifications() {
             </div>
           ))}
         </div>
+        </div>
+        <BottomNav />
       </div>
-      <BottomNav />
-    </div>
+    </DesktopPageLayout>
   );
 }

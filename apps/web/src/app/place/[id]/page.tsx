@@ -8,6 +8,7 @@ import BottomNav from "@/components/BottomNav";
 import Icon from "@/components/Icon";
 import MapboxMap from "@/components/MapboxMap";
 import ProductImage from "@/components/ProductImage";
+import DesktopPageLayout from "@/components/DesktopPageLayout";
 
 function PlaceDetailContent() {
   const params = useParams();
@@ -35,7 +36,7 @@ function PlaceDetailContent() {
 
   return (
     <div className="phone-frame">
-      <div style={{ position: "relative", zIndex: 1, padding: "56px 20px 120px" }}>
+      <div className="app-page-content" style={{ position: "relative", zIndex: 1, padding: "56px 20px 120px" }}>
         <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 12, textDecoration: "none", color: "var(--ink)", fontWeight: 600 }}><Icon name="back" size={18} />Back</Link>
         <div style={{ height: 160, borderRadius: 26, background: "linear-gradient(135deg,#0b4a37,#3fd39b)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16, color: "#fff" }}><Icon name={place.category === "hotel" ? "building" : place.category === "clinic" ? "clinic" : "shield"} size={64} /></div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
@@ -133,8 +134,10 @@ function PlaceDetailContent() {
 }
 export default function PlaceDetail() {
   return (
-    <Suspense fallback={<div className="phone-frame"><div style={{ padding: 40 }}>Loading...</div></div>}>
-      <PlaceDetailContent />
-    </Suspense>
+    <DesktopPageLayout activeHref="/search">
+      <Suspense fallback={<div className="phone-frame"><div style={{ padding: 40 }}>Loading...</div></div>}>
+        <PlaceDetailContent />
+      </Suspense>
+    </DesktopPageLayout>
   );
 }

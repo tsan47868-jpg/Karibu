@@ -1,74 +1,267 @@
 "use client";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { places, formatCount, followerCount, loadFollowing, loadStarted, saveStarted } from "@/lib/data";
+import { categoryLabel, places, type Category } from "@karibu/shared";
+import {
+  loadSaved,
+  loadStarted,
+  saveSaved,
+  saveStarted,
+} from "@/lib/data";
 import GetStarted from "@/components/GetStarted";
 import BottomNav from "@/components/BottomNav";
+import DesktopSidebar from "@/components/DesktopSidebar";
 import Icon from "@/components/Icon";
+
+const categories: {
+  label: string;
+  value: Category | "All" | "Emergency";
+  icon: string;
+}[] = [
+  { label: "Popular", value: "All", icon: "star" },
+  { label: "Hotels", value: "hotel", icon: "hotel" },
+  { label: "Clinics", value: "clinic", icon: "clinic" },
+  { label: "Hospitals", value: "hospital", icon: "hospital" },
+  { label: "Emergency", value: "Emergency", icon: "phone" },
+];
 
 export default function Home() {
   const router = useRouter();
-  const [cat, setCat] = useState("All");
+  const [category, setCategory] = useState<Category | "All">("All");
   const [started, setStarted] = useState<boolean>(() => loadStarted());
-  const [followingIds] = useState<string[]>(() => (typeof window !== "undefined" ? loadFollowing() : []));
-  const filtered = cat === "All" ? places : places.filter((p) => p.category === cat.toLowerCase().replace(/s$/, ""));
-  const start = () => { saveStarted(); setStarted(true); };
-  if (!started) return <GetStarted onStart={start} />;
-  return (
-    <div className="phone-frame">
-      <div style={{ position: "relative", zIndex: 1, padding: "56px 20px 120px" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-          <div>
-            <p className="small" style={{ marginBottom: 2 }}>Good morning</p>
-            <h1 className="h1">Karibu</h1>
-          </div>
-          <Link href="/notifications" style={{ width: 44, height: 44, borderRadius: 16, background: "var(--glass)", border: "1px solid var(--glass-border)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "var(--shadow-sm)", backdropFilter: "blur(18px)", textDecoration: "none", color: "var(--ink-2)" }}>
-            <Icon name="bell" size={20} />
-          </Link>
-        </div>
+  const [savedIds, setSavedIds] = useState<string[]>(() =>
+    typeof window !== "undefined" ? loadSaved() : [],
+  );
 
-        <Link href="/search" className="glass" style={{ display: "flex", alignItems: "center", gap: 10, padding: "0 14px", height: 48, marginBottom: 16, textDecoration: "none" }}>
-          <span style={{ color: "var(--muted)" }}><Icon name="search" size={18} /></span>
-          <span style={{ flex: 1, fontSize: 14, color: "var(--muted)" }}>Search hotels, clinics, hospitals…</span>
+  const filteredPlaces =
+    category === "All"
+      ? places
+      : places.filter((place) => place.category === category);
+
+  const start = () => {
+    saveStarted();
+    setStarted(true);
+  };
+
+  const toggleSaved = (id: string) => {
+    const next = savedIds.includes(id)
+      ? savedIds.filter((savedId) => savedId !== id)
+      : [...savedIds, id];
+    setSavedIds(next);
+    saveSaved(next);
+  };
+
+  if (!started) return <GetStarted onStart={start} />;
+
+  return (
+    <div className="home-dashboard">
+      <DesktopSidebar activeHref="/" />
+
+      <main className="home-main">
+        <header className="home-topbar">
+          <div className="home-page-title">
+            <span className="home-eyebrow">NEARBY · KAKUMA</span>
+            <h1>Find care &amp; stays</h1>
+          </div>
+          <div className="home-top-actions">
+            <Link href="/search" className="home-header-search">
+              <Icon name="search" size={18} />
+              <span>Search providers</span>
+              <kbd>/</kbd>
+            </Link>
+            <Link
+              href="/notifications"
+              className="home-notifications"
+              aria-label="Notifications"
+            >
+              <Icon name="bell" size={19} />
+              <span />
+            </Link>
+          </div>
+        </header>
+
+        <Link
+          href="/search"
+          className="home-hero"
+          aria-label="Browse care and stays near Kakuma"
+        >
+          <div className="home-hero-copy">
+            <span className="home-hero-label">
+              <Icon name="verified" size={14} />
+              TRUSTED PLACES, CLOSE BY
+            </span>
+            <h2>Care &amp; stays, closer to home.</h2>
+            <p>Find a trusted hotel, clinic, or hospital around Kakuma.</p>
+            <span className="home-hero-cta">
+              Explore nearby <Icon name="chevron" size={16} />
+            </span>
+          </div>
+          <div className="home-hero-art" aria-hidden="true">
+            <span className="home-art-orbit home-art-orbit-one" />
+            <span className="home-art-orbit home-art-orbit-two" />
+            <span className="home-art-card home-hero-hotel">
+              <Icon name="hotel" size={27} />
+            </span>
+            <span className="home-art-card home-hero-clinic">
+              <Icon name="clinic" size={27} />
+            </span>
+            <span className="home-art-card home-hero-hospital">
+              <Icon name="hospital" size={24} />
+            </span>
+          </div>
         </Link>
 
-        <div style={{ display: "flex", gap: 8, overflowX: "auto", marginBottom: 20, paddingBottom: 4 }}>
-          {["All", "Hotels", "Clinics", "Hospitals", "Emergency"].map((c) => (
-            <button key={c} className={`chip ${cat === c ? "active" : ""}`} onClick={() => c === "Emergency" ? router.push("/emergency") : setCat(c)}>{c}</button>
-          ))}
-        </div>
+        <section className="home-categories" aria-label="Filter by category">
+          {categories.map((item) => {
+            const active = category === item.value;
+            const emergency = item.value === "Emergency";
+            return (
+              <button
+                key={item.value}
+                type="button"
+                className={`home-category ${active ? "active" : ""} ${emergency ? "emergency" : ""}`}
+                onClick={() =>
+                  item.value === "Emergency"
+                    ? router.push("/emergency")
+                    : setCategory(item.value)
+                }
+                aria-pressed={emergency ? undefined : active}
+              >
+                <span className="home-category-icon">
+                  <Icon name={item.icon} size={21} />
+                </span>
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </section>
 
-        <div className="hero" style={{ marginBottom: 20 }}>
-          <p style={{ fontSize: 12, fontWeight: 700, opacity: 0.9, marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.1em" }}>Nearby now</p>
-          <h2 className="display" style={{ fontSize: 24, color: "#fff", marginBottom: 6 }}>Find care & stays around Kakuma</h2>
-          <p style={{ fontSize: 13, opacity: 0.9 }}>Verified hotels, clinics and hospitals within 5 km.</p>
-        </div>
-
-        <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 10 }}>
-          <h2 className="h2">Nearby places</h2>
-          <Link href="/search" style={{ fontSize: 12.5, fontWeight: 600, color: "#0b5a41", textDecoration: "none" }}>See all</Link>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          {filtered.map((p) => (
-            <Link key={p.id} href={`/place/${p.id}`} className="list-item">
-              <div className={`thumb thumb-${p.category}`}><Icon name={p.category === "hotel" ? "building" : p.category === "clinic" ? "clinic" : "shield"} size={22} /></div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
-                  <span style={{ fontWeight: 700, fontSize: 14, color: "var(--ink)" }}>{p.name}</span>
-                  <span className={`tag tag-${p.category}`}>{p.category.charAt(0).toUpperCase() + p.category.slice(1)}</span>
-                </div>
-                <p className="small" style={{ marginTop: 2 }}>{p.address} · {p.distanceKm} km · {formatCount(followerCount(p, followingIds))} followers</p>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 6 }}>
-                  <span style={{ fontSize: 12, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}><Icon name="star" size={14} style={{ color: "#f5a524" }} />{p.rating} <span style={{ color: "var(--muted)", fontWeight: 500 }}>({p.reviewCount})</span></span>
-                  <span style={{ fontSize: 11.5, fontWeight: 600, color: p.openNow ? "#0b7a52" : "var(--muted)" }}>{p.openNow ? "● Open now" : "Closed"}</span>
-                </div>
+        <div className="home-results-layout">
+          <section className="home-results">
+            <div className="home-section-heading">
+              <div>
+                <span className="home-eyebrow">HANDPICKED FOR YOU</span>
+                <h2>
+                  {category === "All"
+                    ? "Open near you"
+                    : `${category === "hotel" ? "Hotels" : category === "clinic" ? "Clinics" : "Hospitals"} near you`}
+                </h2>
               </div>
+              <Link href="/search" className="home-view-all">
+                View all <Icon name="chevron" size={15} />
+              </Link>
+            </div>
+
+            <div className="home-provider-grid">
+              {filteredPlaces.map((place) => {
+                const isSaved = savedIds.includes(place.id);
+                return (
+                  <article
+                    key={place.id}
+                    className={`home-provider-card home-provider-${place.category}`}
+                  >
+                    <Link
+                      href={`/place/${place.id}`}
+                      className={`home-provider-art home-art-${place.category}`}
+                    >
+                      <Icon
+                        name={
+                          place.category === "hotel"
+                            ? "hotel"
+                            : place.category === "clinic"
+                              ? "clinic"
+                              : "hospital"
+                        }
+                        size={39}
+                      />
+                      <span className="home-provider-tag">
+                        {categoryLabel(place.category)}
+                      </span>
+                    </Link>
+                    <button
+                      type="button"
+                      className={`home-save-button ${isSaved ? "saved" : ""}`}
+                      onClick={() => toggleSaved(place.id)}
+                      aria-label={`${isSaved ? "Remove" : "Save"} ${place.name}`}
+                      aria-pressed={isSaved}
+                    >
+                      <Icon name="bookmark" size={16} />
+                    </button>
+                    <Link
+                      href={`/place/${place.id}`}
+                      className="home-provider-info"
+                    >
+                      <span className="home-provider-name">{place.name}</span>
+                      <span className="home-provider-location">
+                        {place.address} <i /> {place.distanceKm} km
+                      </span>
+                      <span className="home-provider-meta">
+                        <span className="home-rating">
+                          <Icon name="star" size={14} />
+                          {place.rating.toFixed(1)}
+                          <small>({place.reviewCount})</small>
+                        </span>
+                        <span
+                          className={`home-open-status ${place.openNow ? "" : "closed"}`}
+                        >
+                          <i />
+                          {place.openNow ? "Open now" : "Closed"}
+                        </span>
+                      </span>
+                      {place.verified && (
+                        <span className="home-verified">
+                          <Icon name="verified" size={13} />
+                          Verified
+                        </span>
+                      )}
+                    </Link>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+
+          <aside className="home-trust-column">
+            <section className="home-trust-card">
+              <span className="home-trust-icon">
+                <Icon name="verified" size={22} />
+              </span>
+              <span className="home-eyebrow">BOOK WITH CONFIDENCE</span>
+              <h2>Verified providers only</h2>
+              <p>
+                Every clinic and hospital is checked before it joins Karibu.
+              </p>
+              <Link href="/provider-signup">
+                List your business <Icon name="chevron" size={15} />
+              </Link>
+              <Link href="/about">
+                How we verify <Icon name="chevron" size={15} />
+              </Link>
+            </section>
+            <Link href="/emergency" className="home-emergency-card">
+              <span className="home-emergency-icon">
+                <Icon name="phone" size={20} />
+              </span>
+              <span>
+                <strong>Need urgent care?</strong>
+                <small>Find emergency help nearby</small>
+              </span>
+              <Icon name="chevron" size={16} />
             </Link>
-          ))}
+            <div className="home-community-card">
+              <span className="home-community-avatars" aria-hidden="true">
+                <i>K</i>
+                <i>+</i>
+                <i>3</i>
+              </span>
+              <strong>{places.length}</strong>
+              <span>verified places nearby</span>
+            </div>
+          </aside>
         </div>
-      </div>
+      </main>
       <BottomNav />
     </div>
   );

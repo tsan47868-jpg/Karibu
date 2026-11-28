@@ -9,9 +9,9 @@ const features = [
 
 export default function GetStarted({ onStart }: { onStart: () => void }) {
   return (
-    <div className="phone-frame">
-      <div style={{ position: "relative", zIndex: 1, padding: "56px 20px 36px" }}>
-        <div className="gs-rise" style={{ animationDelay: "0ms" }}>
+    <div className="phone-frame get-started-frame">
+      <div className="get-started-content" style={{ position: "relative", zIndex: 1, padding: "56px 20px 36px" }}>
+        <div className="gs-rise get-started-brand" style={{ animationDelay: "0ms" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 18 }}>
             <span style={{ width: 36, height: 36, borderRadius: 12, background: "var(--ink-2)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <Icon name="building" size={18} />
@@ -21,7 +21,7 @@ export default function GetStarted({ onStart }: { onStart: () => void }) {
           </div>
         </div>
 
-        <div className="gs-rise gs-hero" style={{ animationDelay: "70ms", height: 220, borderRadius: 28, background: "linear-gradient(150deg,#0b4a37,#3fd39b)", color: "#fff", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, marginBottom: 22 }}>
+        <div className="gs-rise gs-hero get-started-art" style={{ animationDelay: "70ms", height: 220, borderRadius: 28, background: "linear-gradient(150deg,#0b4a37,#3fd39b)", color: "#fff", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, marginBottom: 22 }}>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 6, borderRadius: 999, padding: "6px 12px", background: "rgba(255,255,255,0.18)", fontSize: 12, fontWeight: 700 }}>
             <Icon name="verified" size={15} /> Verified local providers
           </span>
@@ -29,12 +29,12 @@ export default function GetStarted({ onStart }: { onStart: () => void }) {
           <span style={{ fontSize: 14, fontWeight: 600, opacity: 0.92 }}>Care and stays, close to you.</span>
         </div>
 
-        <h1 className="h1 gs-rise" style={{ marginBottom: 6, animationDelay: "150ms" }}>Welcome to Karibu</h1>
-        <p className="small gs-rise" style={{ lineHeight: 1.5, marginBottom: 20, animationDelay: "210ms" }}>
+        <h1 className="h1 gs-rise get-started-title" style={{ marginBottom: 6, animationDelay: "150ms" }}>Welcome to Karibu</h1>
+        <p className="small gs-rise get-started-description" style={{ lineHeight: 1.5, marginBottom: 20, animationDelay: "210ms" }}>
           Discover nearby places, book what you need, and keep your favourites in one place.
         </p>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        <div className="get-started-features" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {features.map((f, i) => (
             <div key={f.title} className="gs-rise" style={{ animationDelay: `${280 + i * 80}ms` }}>
               <div className="gs-feature">
@@ -50,12 +50,12 @@ export default function GetStarted({ onStart }: { onStart: () => void }) {
           ))}
         </div>
 
-        <div className="gs-rise" style={{ marginTop: 22, animationDelay: "520ms" }}>
+        <div className="gs-rise get-started-actions" style={{ marginTop: 22, animationDelay: "520ms" }}>
           <button onClick={onStart} className="btn btn-primary gs-primary" style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
             Get Started <Icon name="chevron" size={19} />
           </button>
         </div>
-        <div className="gs-rise" style={{ animationDelay: "580ms" }}>
+        <div className="gs-rise get-started-skip" style={{ animationDelay: "580ms" }}>
           <button onClick={onStart} className="gs-skip" style={{ display: "block", margin: "0 auto", padding: "14px 10px", border: 0, background: "none", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
             Skip intro
           </button>

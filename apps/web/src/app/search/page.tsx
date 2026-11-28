@@ -1,8 +1,15 @@
 "use client";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { places, formatCount, followerCount, loadFollowing } from "@/lib/data";
+import {
+  categoryLabel,
+  places,
+  formatCount,
+  followerCount,
+  loadFollowing,
+} from "@/lib/data";
 import BottomNav from "@/components/BottomNav";
+import DesktopSidebar from "@/components/DesktopSidebar";
 import Icon from "@/components/Icon";
 import MapboxMap from "@/components/MapboxMap";
 
@@ -10,42 +17,179 @@ export default function Search() {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("All");
   const [followingIds] = useState<string[]>(() => (typeof window !== "undefined" ? loadFollowing() : []));
-  const filtered = places.filter((p) => {
-    const matchQ = !q || p.name.toLowerCase().includes(q.toLowerCase()) || p.address.toLowerCase().includes(q.toLowerCase());
-    const matchC = cat === "All" || p.category === cat.toLowerCase().replace(/s$/, "");
-    return matchQ && matchC;
-  });
+  const filtered = useMemo(
+    () =>
+      places.filter((place) => {
+        const query = q.trim().toLowerCase();
+        const matchesQuery =
+          !query ||
+          place.name.toLowerCase().includes(query) ||
+          place.address.toLowerCase().includes(query);
+        const matchesCategory =
+          cat === "All" ||
+          place.category === cat.toLowerCase().replace(/s$/, "");
+        return matchesQuery && matchesCategory;
+      }),
+    [cat, q],
+  );
+  const placeIds = useMemo(() => filtered.map((place) => place.id), [filtered]);
+
   return (
-    <div className="phone-frame">
-      <div style={{ position: "relative", zIndex: 1, padding: "56px 20px 120px" }}>
-        <h1 className="h1" style={{ marginBottom: 12 }}>Search</h1>
-        <div className="glass" style={{ display: "flex", alignItems: "center", gap: 10, padding: "0 14px", height: 48, marginBottom: 12 }}>
-          <span style={{ color: "var(--muted)" }}><Icon name="search" size={18} /></span>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search…" style={{ flex: 1, border: 0, background: "transparent", outline: "none", fontSize: 14 }} />
-        </div>
-        <div style={{ display: "flex", gap: 8, overflowX: "auto", marginBottom: 12, paddingBottom: 4 }}>
-          {["All", "Hotels", "Clinics", "Hospitals"].map((c) => (
-            <button key={c} className={`chip ${cat === c ? "active" : ""}`} onClick={() => setCat(c)}>{c}</button>
-          ))}
-        </div>
-        <div style={{ marginBottom: 16 }}>
-          <MapboxMap placeIds={filtered.map((p) => p.id)} />
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          {filtered.map((p) => (
-            <Link key={p.id} href={`/place/${p.id}`} className="list-item">
-              <div className={`thumb thumb-${p.category}`}><Icon name={p.category === "hotel" ? "building" : p.category === "clinic" ? "clinic" : "shield"} size={22} /></div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-                  <span style={{ fontWeight: 700, fontSize: 14 }}>{p.name}</span>
-                  <span className={`tag tag-${p.category}`}>{p.category}</span>
-                </div>
-                <p className="small" style={{ marginTop: 2 }}>{p.address} · {p.distanceKm} km · {formatCount(followerCount(p, followingIds))} followers</p>
+    <div className="search-dashboard">
+      <DesktopSidebar activeHref="/search" />
+      <main className="search-main">
+        <header className="home-topbar search-topbar">
+          <div className="home-page-title">
+            <span className="home-eyebrow">DISCOVER KAKUMA</span>
+            <h1>Search places</h1>
+          </div>
+          <Link
+            href="/notifications"
+            className="home-notifications"
+            aria-label="Notifications"
+          >
+            <Icon name="bell" size={19} />
+            <span />
+          </Link>
+        </header>
+
+        <section className="search-controls" aria-label="Search filters">
+          <label className="search-input">
+            <Icon name="search" size={19} />
+            <input
+              value={q}
+              onChange={(event) => setQ(event.target.value)}
+              placeholder="Search hotels, clinics, hospitals"
+              aria-label="Search by name or location"
+            />
+            {q && (
+              <button
+                type="button"
+                onClick={() => setQ("")}
+                aria-label="Clear search"
+              >
+                <Icon name="close" size={16} />
+              </button>
+            )}
+          </label>
+          <div className="search-filters" role="group" aria-label="Place type">
+            {["All", "Hotels", "Clinics", "Hospitals"].map((item) => (
+              <button
+                key={item}
+                type="button"
+                className={`chip ${cat === item ? "active" : ""}`}
+                onClick={() => setCat(item)}
+                aria-pressed={cat === item}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <div className="search-results-layout">
+          <section className="search-list-panel" aria-label="Search results">
+            <div className="home-section-heading search-section-heading">
+              <div>
+                <span className="home-eyebrow">NEARBY PROVIDERS</span>
+                <h2>{filtered.length} places</h2>
               </div>
-            </Link>
-          ))}
+              <span className="search-result-note" aria-live="polite">
+                {cat === "All" ? "All categories" : cat}
+              </span>
+            </div>
+
+            {filtered.length > 0 ? (
+              <div className="search-result-list">
+                {filtered.map((place) => (
+                  <Link
+                    key={place.id}
+                    href={`/place/${place.id}`}
+                    className="search-result-card"
+                  >
+                    <span className={`search-result-thumb thumb-${place.category}`}>
+                      <Icon
+                        name={
+                          place.category === "hotel"
+                            ? "building"
+                            : place.category === "clinic"
+                              ? "clinic"
+                              : "shield"
+                        }
+                        size={22}
+                      />
+                    </span>
+                    <span className="search-result-content">
+                      <span className="search-result-title">
+                        <strong>{place.name}</strong>
+                        <span className={`tag tag-${place.category}`}>
+                          {categoryLabel(place.category)}
+                        </span>
+                      </span>
+                      <span className="search-result-address">
+                        {place.address} · {place.distanceKm} km
+                      </span>
+                      <span className="search-result-meta">
+                        <span className="search-rating">
+                          <Icon name="star" size={14} />
+                          {place.rating.toFixed(1)}
+                          <small>({place.reviewCount})</small>
+                        </span>
+                        <span className="search-followers">
+                          {formatCount(followerCount(place, followingIds))} followers
+                        </span>
+                        <span
+                          className={`search-open-status ${place.openNow ? "" : "closed"}`}
+                        >
+                          <i />
+                          {place.openNow ? "Open now" : "Closed"}
+                        </span>
+                      </span>
+                    </span>
+                    <Icon
+                      name="chevron"
+                      size={17}
+                      className="search-result-chevron"
+                    />
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <div className="search-empty">
+                <span className="search-empty-icon">
+                  <Icon name="search" size={23} />
+                </span>
+                <strong>No places found</strong>
+                <span>Try another name or category.</span>
+                <button
+                  type="button"
+                  className="chip"
+                  onClick={() => {
+                    setQ("");
+                    setCat("All");
+                  }}
+                >
+                  Clear filters
+                </button>
+              </div>
+            )}
+          </section>
+
+          <aside className="search-map-panel">
+            <div className="search-map-heading">
+              <span className="home-eyebrow">MAP VIEW</span>
+              <strong>Providers near you</strong>
+            </div>
+            <div className="search-map-canvas">
+              <MapboxMap placeIds={placeIds} height={560} />
+            </div>
+            <div className="search-map-legend">
+              <span><i className="dot" /> Open now</span>
+              <span><i className="dot amber" /> Hotels &amp; care</span>
+            </div>
+          </aside>
         </div>
-      </div>
+      </main>
       <BottomNav />
     </div>
   );

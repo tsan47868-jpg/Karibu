@@ -5,6 +5,7 @@ import { useState } from "react";
 import { getPlace, getRooms, makeRef } from "@/lib/data";
 import { formatKes } from "@karibu/shared";
 import BottomNav from "@/components/BottomNav";
+import DesktopPageLayout from "@/components/DesktopPageLayout";
 
 function HotelBookingContent() {
   const sp = useSearchParams();
@@ -33,29 +34,31 @@ function HotelBookingContent() {
 
   return (
     <div className="phone-frame">
-      <div style={{ position: "relative", zIndex: 1, padding: "56px 20px 120px" }}>
+      <div className="app-page-content" style={{ position: "relative", zIndex: 1, padding: "56px 20px 120px" }}>
         <h1 className="h1" style={{ marginBottom: 4 }}>Book hotel</h1>
         <p className="small" style={{ marginBottom: 16 }}>{place.name} · {room.name}</p>
-        <div className="glass card" style={{ marginBottom: 12 }}>
-          <label className="small">Check-in</label>
-          <input type="date" value={checkIn} onChange={(e) => setCheckIn(e.target.value)} style={{ width: "100%", marginTop: 4, padding: 8, borderRadius: 10, border: "1px solid var(--glass-border)" }} />
-        </div>
-        <div className="glass card" style={{ marginBottom: 12 }}>
-          <label className="small">Check-out</label>
-          <input type="date" value={checkOut} onChange={(e) => setCheckOut(e.target.value)} style={{ width: "100%", marginTop: 4, padding: 8, borderRadius: 10, border: "1px solid var(--glass-border)" }} />
-        </div>
-        <div className="glass card" style={{ marginBottom: 12, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <span style={{ fontWeight: 600 }}>Guests</span>
-          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-            <button onClick={() => setGuests(Math.max(1, guests - 1))} className="btn btn-ghost" style={{ height: 32, width: 32, padding: 0 }}>−</button>
-            <span style={{ fontWeight: 700 }}>{guests}</span>
-            <button onClick={() => setGuests(guests + 1)} className="btn btn-ghost" style={{ height: 32, width: 32, padding: 0 }}>+</button>
+        <div className="app-form-grid">
+          <div className="glass card">
+            <label className="small">Check-in</label>
+            <input type="date" value={checkIn} onChange={(e) => setCheckIn(e.target.value)} style={{ width: "100%", marginTop: 4, padding: 8, borderRadius: 10, border: "1px solid var(--glass-border)" }} />
           </div>
-        </div>
-        <div className="glass card" style={{ marginBottom: 16 }}>
-          <div style={{ display: "flex", justifyContent: "space-between" }}><span>Nights</span><span style={{ fontWeight: 700 }}>{nights}</span></div>
-          <div style={{ display: "flex", justifyContent: "space-between" }}><span>Total</span><span style={{ fontWeight: 700 }}>{formatKes(total)}</span></div>
-          <div style={{ display: "flex", justifyContent: "space-between" }}><span>Deposit (30%)</span><span style={{ fontWeight: 700 }}>{formatKes(deposit)}</span></div>
+          <div className="glass card">
+            <label className="small">Check-out</label>
+            <input type="date" value={checkOut} onChange={(e) => setCheckOut(e.target.value)} style={{ width: "100%", marginTop: 4, padding: 8, borderRadius: 10, border: "1px solid var(--glass-border)" }} />
+          </div>
+          <div className="glass card app-guest-control" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <span style={{ fontWeight: 600 }}>Guests</span>
+            <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+              <button onClick={() => setGuests(Math.max(1, guests - 1))} className="btn btn-ghost" style={{ height: 32, width: 32, padding: 0 }}>−</button>
+              <span style={{ fontWeight: 700 }}>{guests}</span>
+              <button onClick={() => setGuests(guests + 1)} className="btn btn-ghost" style={{ height: 32, width: 32, padding: 0 }}>+</button>
+            </div>
+          </div>
+          <div className="glass card app-booking-fee">
+            <div style={{ display: "flex", justifyContent: "space-between" }}><span>Nights</span><span style={{ fontWeight: 700 }}>{nights}</span></div>
+            <div style={{ display: "flex", justifyContent: "space-between" }}><span>Total</span><span style={{ fontWeight: 700 }}>{formatKes(total)}</span></div>
+            <div style={{ display: "flex", justifyContent: "space-between" }}><span>Deposit (30%)</span><span style={{ fontWeight: 700 }}>{formatKes(deposit)}</span></div>
+          </div>
         </div>
         <button onClick={book} className="btn btn-primary" style={{ width: "100%" }}>Confirm & pay deposit</button>
       </div>
@@ -65,8 +68,10 @@ function HotelBookingContent() {
 }
 export default function HotelBooking() {
   return (
-    <Suspense fallback={<div className="phone-frame"><div style={{ padding: 40 }}>Loading...</div></div>}>
-      <HotelBookingContent />
-    </Suspense>
+    <DesktopPageLayout activeHref="/search">
+      <Suspense fallback={<div className="phone-frame"><div style={{ padding: 40 }}>Loading...</div></div>}>
+        <HotelBookingContent />
+      </Suspense>
+    </DesktopPageLayout>
   );
 }

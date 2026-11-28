@@ -4,6 +4,7 @@ import { loadBookings, saveBookings } from "@/lib/data";
 import type { Booking } from "@karibu/shared";
 import { formatKes } from "@karibu/shared";
 import BottomNav from "@/components/BottomNav";
+import DesktopPageLayout from "@/components/DesktopPageLayout";
 
 export default function Bookings() {
   const [items, setItems] = useState<Booking[]>(() => (typeof window !== "undefined" ? loadBookings() : []));
@@ -18,8 +19,9 @@ export default function Bookings() {
     return b.status === "cancelled";
   });
   return (
-    <div className="phone-frame">
-      <div style={{ position: "relative", zIndex: 1, padding: "56px 20px 120px" }}>
+    <DesktopPageLayout activeHref="/bookings">
+      <div className="phone-frame">
+        <div className="app-page-content" style={{ position: "relative", zIndex: 1, padding: "56px 20px 120px" }}>
         <h1 className="h1" style={{ marginBottom: 12 }}>My bookings</h1>
         <div style={{ display: "flex", gap: 8, marginBottom: 12 }}>
           {["upcoming", "completed", "cancelled"].map((t) => (
@@ -27,7 +29,7 @@ export default function Bookings() {
           ))}
         </div>
         {filtered.length === 0 ? <p className="small">No bookings here.</p> : (
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <div className="app-page-card-grid" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {filtered.map((b) => (
               <div key={b.id} className="glass card">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -43,8 +45,9 @@ export default function Bookings() {
             ))}
           </div>
         )}
+        </div>
+        <BottomNav />
       </div>
-      <BottomNav />
-    </div>
+    </DesktopPageLayout>
   );
 }

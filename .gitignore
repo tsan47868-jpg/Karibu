@@ -19,3 +19,7 @@ dist/
 .DS_Store
 Thumbs.db
 _export_test/
+
+# local tooling caches
+.vscode/
+**/.firebase/

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { getPlace, getDoctors, getServices, makeRef } from "@/lib/data";
 import { formatKes } from "@karibu/shared";
 import BottomNav from "@/components/BottomNav";
+import DesktopPageLayout from "@/components/DesktopPageLayout";
 
 function ClinicBookingContent() {
   const sp = useSearchParams();
@@ -33,40 +34,42 @@ function ClinicBookingContent() {
 
   return (
     <div className="phone-frame">
-      <div style={{ position: "relative", zIndex: 1, padding: "56px 20px 120px" }}>
+      <div className="app-page-content" style={{ position: "relative", zIndex: 1, padding: "56px 20px 120px" }}>
         <h1 className="h1" style={{ marginBottom: 4 }}>Book appointment</h1>
         <p className="small" style={{ marginBottom: 16 }}>{place.name} · {service.name}</p>
-        <div className="glass card" style={{ marginBottom: 12 }}>
-          <label className="small">Doctor</label>
-          <select value={doctor} onChange={(e) => setDoctor(e.target.value)} style={{ width: "100%", marginTop: 4, padding: 8, borderRadius: 10, border: "1px solid var(--glass-border)" }}>
-            {doctors.map((d) => <option key={d.id} value={d.id}>{d.name} — {d.specialty}</option>)}
-          </select>
-        </div>
-        <div className="glass card" style={{ marginBottom: 12 }}>
-          <label className="small">Date</label>
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} style={{ width: "100%", marginTop: 4, padding: 8, borderRadius: 10, border: "1px solid var(--glass-border)" }} />
-        </div>
-        <div className="glass card" style={{ marginBottom: 12 }}>
-          <label className="small">Time</label>
-          <input type="time" value={time} onChange={(e) => setTime(e.target.value)} style={{ width: "100%", marginTop: 4, padding: 8, borderRadius: 10, border: "1px solid var(--glass-border)" }} />
-        </div>
-        <div className="glass card" style={{ marginBottom: 12 }}>
-          <label className="small">Patient name</label>
-          <input value={name} onChange={(e) => setName(e.target.value)} style={{ width: "100%", marginTop: 4, padding: 8, borderRadius: 10, border: "1px solid var(--glass-border)" }} />
-        </div>
-        <div className="glass card" style={{ marginBottom: 12 }}>
-          <label className="small">Phone</label>
-          <input value={phone} onChange={(e) => setPhone(e.target.value)} style={{ width: "100%", marginTop: 4, padding: 8, borderRadius: 10, border: "1px solid var(--glass-border)" }} />
-        </div>
-        <div className="glass card" style={{ marginBottom: 12 }}>
-          <label className="small">Payment</label>
-          <div style={{ display: "flex", gap: 8, marginTop: 6 }}>
-            {["mpesa", "facility"].map((p) => (
-              <button key={p} className={`chip ${pay === p ? "active" : ""}`} onClick={() => setPay(p)}>{p === "mpesa" ? "M-Pesa" : "Pay at facility"}</button>
-            ))}
+        <div className="app-form-grid">
+          <div className="glass card">
+            <label className="small">Doctor</label>
+            <select value={doctor} onChange={(e) => setDoctor(e.target.value)} style={{ width: "100%", marginTop: 4, padding: 8, borderRadius: 10, border: "1px solid var(--glass-border)" }}>
+              {doctors.map((d) => <option key={d.id} value={d.id}>{d.name} — {d.specialty}</option>)}
+            </select>
+          </div>
+          <div className="glass card">
+            <label className="small">Date</label>
+            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} style={{ width: "100%", marginTop: 4, padding: 8, borderRadius: 10, border: "1px solid var(--glass-border)" }} />
+          </div>
+          <div className="glass card">
+            <label className="small">Time</label>
+            <input type="time" value={time} onChange={(e) => setTime(e.target.value)} style={{ width: "100%", marginTop: 4, padding: 8, borderRadius: 10, border: "1px solid var(--glass-border)" }} />
+          </div>
+          <div className="glass card">
+            <label className="small">Patient name</label>
+            <input value={name} onChange={(e) => setName(e.target.value)} style={{ width: "100%", marginTop: 4, padding: 8, borderRadius: 10, border: "1px solid var(--glass-border)" }} />
+          </div>
+          <div className="glass card">
+            <label className="small">Phone</label>
+            <input value={phone} onChange={(e) => setPhone(e.target.value)} style={{ width: "100%", marginTop: 4, padding: 8, borderRadius: 10, border: "1px solid var(--glass-border)" }} />
+          </div>
+          <div className="glass card">
+            <label className="small">Payment</label>
+            <div style={{ display: "flex", gap: 8, marginTop: 6 }}>
+              {["mpesa", "facility"].map((p) => (
+                <button key={p} className={`chip ${pay === p ? "active" : ""}`} onClick={() => setPay(p)}>{p === "mpesa" ? "M-Pesa" : "Pay at facility"}</button>
+              ))}
+            </div>
           </div>
         </div>
-        <div className="glass card" style={{ marginBottom: 16, display: "flex", justifyContent: "space-between" }}>
+        <div className="glass card app-booking-fee" style={{ marginBottom: 16, display: "flex", justifyContent: "space-between" }}>
           <span>Fee</span><span style={{ fontWeight: 700 }}>{formatKes(service.priceKes)}</span>
         </div>
         <button onClick={book} disabled={!name || !phone} className="btn btn-primary" style={{ width: "100%" }}>Confirm appointment</button>
@@ -77,8 +80,10 @@ function ClinicBookingContent() {
 }
 export default function ClinicBooking() {
   return (
-    <Suspense fallback={<div className="phone-frame"><div style={{ padding: 40 }}>Loading...</div></div>}>
-      <ClinicBookingContent />
-    </Suspense>
+    <DesktopPageLayout activeHref="/search">
+      <Suspense fallback={<div className="phone-frame"><div style={{ padding: 40 }}>Loading...</div></div>}>
+        <ClinicBookingContent />
+      </Suspense>
+    </DesktopPageLayout>
   );
 }

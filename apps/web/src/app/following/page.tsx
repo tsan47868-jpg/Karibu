@@ -5,6 +5,7 @@ import { places, services, getPlace, formatKes, formatCount, followerCount, load
 import Icon from "@/components/Icon";
 import BottomNav from "@/components/BottomNav";
 import ProductImage from "@/components/ProductImage";
+import DesktopPageLayout from "@/components/DesktopPageLayout";
 
 export default function Following() {
   const [ids, setIds] = useState<string[]>(() => (typeof window !== "undefined" ? loadFollowing() : []));
@@ -15,8 +16,9 @@ export default function Following() {
     setIds(next); saveFollowing(next);
   };
   return (
-    <div className="phone-frame">
-      <div style={{ position: "relative", zIndex: 1, padding: "56px 20px 120px" }}>
+    <DesktopPageLayout activeHref="/following">
+      <div className="phone-frame">
+        <div className="app-page-content" style={{ position: "relative", zIndex: 1, padding: "56px 20px 120px" }}>
         <h1 className="h1" style={{ marginBottom: 12 }}>Following</h1>
         {followingPlaces.length === 0 && followingServices.length === 0 ? (
           <p className="small">You are not following anything yet. Tap Follow on a hotel, clinic, hospital or service offer to see it here.</p>
@@ -50,8 +52,9 @@ export default function Following() {
             ))}
           </div>
         )}
+        </div>
+        <BottomNav />
       </div>
-      <BottomNav />
-    </div>
+    </DesktopPageLayout>
   );
 }

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { formatKes } from "@karibu/shared";
 import BottomNav from "@/components/BottomNav";
+import DesktopPageLayout from "@/components/DesktopPageLayout";
 
 type Pending = { booking: { id: string; reference: string }; deposit: number };
 
@@ -29,8 +30,9 @@ export default function Payment() {
   }, [status, pending]);
 
   return (
-    <div className="phone-frame">
-      <div style={{ position: "relative", zIndex: 1, padding: "56px 20px 120px", textAlign: "center" }}>
+    <DesktopPageLayout activeHref="/bookings">
+      <div className="phone-frame">
+        <div className="app-page-content app-payment-content" style={{ position: "relative", zIndex: 1, padding: "56px 20px 120px", textAlign: "center" }}>
         <h1 className="h1" style={{ marginBottom: 12 }}>Payment</h1>
         {status === "pending" && (
           <>
@@ -47,8 +49,9 @@ export default function Payment() {
             <Link href="/bookings" className="btn btn-primary" style={{ marginTop: 16, width: "100%" }}>View my bookings</Link>
           </>
         )}
+        </div>
+        <BottomNav />
       </div>
-      <BottomNav />
-    </div>
+    </DesktopPageLayout>
   );
 }
