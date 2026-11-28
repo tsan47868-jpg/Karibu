@@ -6,20 +6,75 @@ import {
   places,
   formatCount,
   followerCount,
-  loadFollowing,
+  type Place,
 } from "@/lib/data";
+import {
+  getPublicProviders,
+  type ProviderProfile,
+} from "@/lib/providerAccounts";
+import useLocalStorageRevision from "@/lib/useLocalStorageRevision";
 import BottomNav from "@/components/BottomNav";
 import DesktopSidebar from "@/components/DesktopSidebar";
 import Icon from "@/components/Icon";
 import MapboxMap from "@/components/MapboxMap";
+import useFollowing from "@/lib/useFollowing";
 
 export default function Search() {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("All");
-  const [followingIds] = useState<string[]>(() => (typeof window !== "undefined" ? loadFollowing() : []));
+  const providerRevision = useLocalStorageRevision("karibu:providers-updated");
+  const followingIds = useFollowing();
+  const { providerProfiles, providerError } = useMemo(() => {
+    if (providerRevision < 0 || typeof window === "undefined") {
+      return { providerProfiles: [] as ProviderProfile[], providerError: "" };
+    }
+    try {
+      return { providerProfiles: getPublicProviders(), providerError: "" };
+    } catch (error) {
+      return {
+        providerProfiles: [] as ProviderProfile[],
+        providerError:
+          error instanceof Error
+            ? error.message
+            : "Could not load local provider listings.",
+      };
+    }
+  }, [providerRevision]);
+  const providerPlaces = useMemo<Place[]>(
+    () =>
+      providerProfiles.map((profile) => ({
+        id: `provider-${profile.id}`,
+        name: profile.details.facilityName,
+        category: profile.providerType,
+        address: [profile.details.address, profile.details.town]
+          .filter(Boolean)
+          .join(", "),
+        distanceKm: 0,
+        rating: 0,
+        reviewCount: 0,
+        openNow: true,
+        verified: false,
+        followers: 0,
+      })),
+    [providerProfiles],
+  );
+  const allPlaces = useMemo(
+    () => [...places, ...providerPlaces],
+    [providerPlaces],
+  );
+  const providerByPlaceId = useMemo(
+    () =>
+      new Map(
+        providerProfiles.map((profile) => [
+          `provider-${profile.id}`,
+          profile,
+        ]),
+      ),
+    [providerProfiles],
+  );
   const filtered = useMemo(
     () =>
-      places.filter((place) => {
+      allPlaces.filter((place) => {
         const query = q.trim().toLowerCase();
         const matchesQuery =
           !query ||
@@ -30,9 +85,22 @@ export default function Search() {
           place.category === cat.toLowerCase().replace(/s$/, "");
         return matchesQuery && matchesCategory;
       }),
-    [cat, q],
+    [allPlaces, cat, q],
   );
   const placeIds = useMemo(() => filtered.map((place) => place.id), [filtered]);
+  const locationOverrides = useMemo(
+    () =>
+      providerProfiles.flatMap((profile) =>
+        profile.coordinates
+          ? [{
+              id: `provider-${profile.id}`,
+              latitude: profile.coordinates.latitude,
+              longitude: profile.coordinates.longitude,
+            }]
+          : [],
+      ),
+    [providerProfiles],
+  );
 
   return (
     <div className="search-dashboard">
@@ -54,6 +122,9 @@ export default function Search() {
         </header>
 
         <section className="search-controls" aria-label="Search filters">
+          {providerError && (
+            <p className="provider-form-error" role="alert">{providerError}</p>
+          )}
           <label className="search-input">
             <Icon name="search" size={19} />
             <input
@@ -101,23 +172,34 @@ export default function Search() {
 
             {filtered.length > 0 ? (
               <div className="search-result-list">
-                {filtered.map((place) => (
+                {filtered.map((place) => {
+                  const provider = providerByPlaceId.get(place.id);
+                  return (
                   <Link
                     key={place.id}
-                    href={`/place/${place.id}`}
+                    href={
+                      provider
+                        ? `/provider-place?id=${encodeURIComponent(provider.id)}`
+                        : `/place/${place.id}`
+                    }
                     className="search-result-card"
                   >
                     <span className={`search-result-thumb thumb-${place.category}`}>
-                      <Icon
-                        name={
-                          place.category === "hotel"
-                            ? "building"
-                            : place.category === "clinic"
-                              ? "clinic"
-                              : "shield"
-                        }
-                        size={22}
-                      />
+                      {provider?.logoDataUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={provider.logoDataUrl} alt="" />
+                      ) : (
+                        <Icon
+                          name={
+                            place.category === "hotel"
+                              ? "building"
+                              : place.category === "clinic"
+                                ? "clinic"
+                                : "shield"
+                          }
+                          size={22}
+                        />
+                      )}
                     </span>
                     <span className="search-result-content">
                       <span className="search-result-title">
@@ -127,23 +209,37 @@ export default function Search() {
                         </span>
                       </span>
                       <span className="search-result-address">
-                        {place.address} · {place.distanceKm} km
+                        {place.address}
+                        {!provider && ` · ${place.distanceKm} km`}
                       </span>
                       <span className="search-result-meta">
-                        <span className="search-rating">
-                          <Icon name="star" size={14} />
-                          {place.rating.toFixed(1)}
-                          <small>({place.reviewCount})</small>
-                        </span>
-                        <span className="search-followers">
-                          {formatCount(followerCount(place, followingIds))} followers
-                        </span>
-                        <span
-                          className={`search-open-status ${place.openNow ? "" : "closed"}`}
-                        >
-                          <i />
-                          {place.openNow ? "Open now" : "Closed"}
-                        </span>
+                        {provider ? (
+                          <>
+                            <span className="search-followers">
+                              {formatCount(followerCount(place, followingIds))} followers
+                            </span>
+                            <span className="search-open-status">
+                              <i /> Provider listing
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <span className="search-rating">
+                              <Icon name="star" size={14} />
+                              {place.rating.toFixed(1)}
+                              <small>({place.reviewCount})</small>
+                            </span>
+                            <span className="search-followers">
+                              {formatCount(followerCount(place, followingIds))} followers
+                            </span>
+                            <span
+                              className={`search-open-status ${place.openNow ? "" : "closed"}`}
+                            >
+                              <i />
+                              {place.openNow ? "Open now" : "Closed"}
+                            </span>
+                          </>
+                        )}
                       </span>
                     </span>
                     <Icon
@@ -152,7 +248,8 @@ export default function Search() {
                       className="search-result-chevron"
                     />
                   </Link>
-                ))}
+                  );
+                })}
               </div>
             ) : (
               <div className="search-empty">
@@ -181,7 +278,11 @@ export default function Search() {
               <strong>Providers near you</strong>
             </div>
             <div className="search-map-canvas">
-              <MapboxMap placeIds={placeIds} height={560} />
+              <MapboxMap
+                placeIds={placeIds}
+                locationOverrides={locationOverrides}
+                height={560}
+              />
             </div>
             <div className="search-map-legend">
               <span><i className="dot" /> Open now</span>
