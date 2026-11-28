@@ -1,0 +1,50 @@
+# Declarative InsForge project configuration for Karibu.
+# Email verification is disabled until SMTP is configured; the signup page
+# still supports 6-digit verification when this is re-enabled.
+
+[auth]
+# Web OAuth callbacks return to the customer login/signup pages; mobile uses
+# the app's custom scheme. Production is currently hosted on Firebase, while
+# the karibu.app hosts are kept ready for the custom-domain cutover.
+allowed_redirect_urls = [
+  "http://localhost:3000/login",
+  "http://localhost:3000/signup",
+  "https://karibu-74a69.web.app/login",
+  "https://karibu-74a69.web.app/signup",
+  "https://karibu-74a69.firebaseapp.com/login",
+  "https://karibu-74a69.firebaseapp.com/signup",
+  "https://karibu.app/login",
+  "https://karibu.app/signup",
+  "https://www.karibu.app/login",
+  "https://www.karibu.app/signup",
+  "karibu://**",
+]
+require_email_verification = false
+verify_email_method = "code"
+reset_password_method = "code"
+disable_signup = false
+
+[auth.password]
+min_length = 6
+require_number = false
+require_lowercase = false
+require_uppercase = false
+require_special_char = false
+
+[auth.smtp]
+enabled = false
+host = ""
+port = 465
+username = ""
+sender_email = ""
+sender_name = ""
+min_interval_seconds = 60
+
+[storage]
+max_file_size_mb = 50
+
+[realtime]
+retention_days = 0
+
+[schedules]
+retention_days = 7

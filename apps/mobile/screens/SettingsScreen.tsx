@@ -1,12 +1,28 @@
 import { useState } from "react";
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity, Switch } from "react-native";
 import BottomNav from "../components/BottomNav";
-import { INK, INK2, MUTED, GLASS, GLASS_BORDER } from "../theme";
+import { authErrorMessage, signOutCustomer } from "../auth";
+import { INK, INK2, MUTED, GLASS, GLASS_BORDER, DANGER } from "../theme";
 
 export default function SettingsScreen({ navigate, goBack }: any) {
   const [push, setPush] = useState(true);
   const [email, setEmail] = useState(false);
   const [sms, setSms] = useState(true);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const logout = async () => {
+    setError("");
+    setBusy(true);
+    try {
+      await signOutCustomer();
+    } catch (logoutError) {
+      setError(authErrorMessage(logoutError, "Signed out locally, but the server could not be reached."));
+    } finally {
+      setBusy(false);
+      navigate("login");
+    }
+  };
 
   return (
     <View style={styles.root}>
@@ -52,8 +68,10 @@ export default function SettingsScreen({ navigate, goBack }: any) {
           <Text style={styles.small}>Built for Kakuma</Text>
         </View>
 
-        <TouchableOpacity style={styles.btnDanger} onPress={() => navigate("home")}>
-          <Text style={styles.btnDangerText}>Log out</Text>
+        {error ? <Text style={styles.errorText}>{error}</Text> : null}
+
+        <TouchableOpacity style={styles.btnDanger} onPress={logout} disabled={busy}>
+          <Text style={styles.btnDangerText}>{busy ? "Logging out..." : "Log out"}</Text>
         </TouchableOpacity>
       </ScrollView>
       <BottomNav navigate={navigate} active="" />
@@ -75,6 +93,7 @@ const styles = StyleSheet.create({
   btnPrimaryText: { color: "#fff", fontWeight: "700", fontSize: 14 },
   btnGhost: { height: 40, borderRadius: 999, backgroundColor: GLASS, borderWidth: 1, borderColor: GLASS_BORDER, alignItems: "center", justifyContent: "center", marginTop: 8 },
   btnGhostText: { color: INK, fontWeight: "600", fontSize: 13 },
-  btnDanger: { height: 44, borderRadius: 999, backgroundColor: "#b42318", alignItems: "center", justifyContent: "center", marginTop: 8 },
+  btnDanger: { height: 44, borderRadius: 999, backgroundColor: DANGER, alignItems: "center", justifyContent: "center", marginTop: 8 },
   btnDangerText: { color: "#fff", fontWeight: "700", fontSize: 14 },
+  errorText: { color: DANGER, fontSize: 12, marginTop: 8, textAlign: "center" },
 });

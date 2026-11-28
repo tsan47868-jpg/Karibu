@@ -6,6 +6,7 @@ import { getPlace, getDoctors, getServices, makeRef } from "@/lib/data";
 import { formatKes } from "@karibu/shared";
 import BottomNav from "@/components/BottomNav";
 import DesktopPageLayout from "@/components/DesktopPageLayout";
+import CustomerAuthGate from "@/components/CustomerAuthGate";
 
 function ClinicBookingContent() {
   const sp = useSearchParams();
@@ -82,7 +83,9 @@ export default function ClinicBooking() {
   return (
     <DesktopPageLayout activeHref="/search">
       <Suspense fallback={<div className="phone-frame"><div style={{ padding: 40 }}>Loading...</div></div>}>
-        <ClinicBookingContent />
+        <CustomerAuthGate>
+          <ClinicBookingContent />
+        </CustomerAuthGate>
       </Suspense>
     </DesktopPageLayout>
   );

@@ -6,6 +6,7 @@ import { getPlace, getRooms, makeRef } from "@/lib/data";
 import { formatKes } from "@karibu/shared";
 import BottomNav from "@/components/BottomNav";
 import DesktopPageLayout from "@/components/DesktopPageLayout";
+import CustomerAuthGate from "@/components/CustomerAuthGate";
 
 function HotelBookingContent() {
   const sp = useSearchParams();
@@ -70,7 +71,9 @@ export default function HotelBooking() {
   return (
     <DesktopPageLayout activeHref="/search">
       <Suspense fallback={<div className="phone-frame"><div style={{ padding: 40 }}>Loading...</div></div>}>
-        <HotelBookingContent />
+        <CustomerAuthGate>
+          <HotelBookingContent />
+        </CustomerAuthGate>
       </Suspense>
     </DesktopPageLayout>
   );

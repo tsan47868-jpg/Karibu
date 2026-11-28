@@ -8,5 +8,6 @@
       "@karibu/shared": ["../../packages/shared/src/index.ts"],
       "@karibu/shared/*": ["../../packages/shared/src/*"]
     }
-  }
+  },
+  "exclude": ["dist", "node_modules"]
 }

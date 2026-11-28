@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import Icon from "./Icon";
 
 const features = [
@@ -55,7 +56,14 @@ export default function GetStarted({ onStart }: { onStart: () => void }) {
             Get Started <Icon name="chevron" size={19} />
           </button>
         </div>
-        <div className="gs-rise get-started-skip" style={{ animationDelay: "580ms" }}>
+        <div className="gs-rise get-started-auth" style={{ animationDelay: "580ms" }}>
+          <span>Already have an account?</span>
+          <Link href="/login">Log in</Link>
+          <span aria-hidden="true">·</span>
+          <Link href="/signup">Sign up</Link>
+        </div>
+
+        <div className="gs-rise get-started-skip" style={{ animationDelay: "620ms" }}>
           <button onClick={onStart} className="gs-skip" style={{ display: "block", margin: "0 auto", padding: "14px 10px", border: 0, background: "none", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
             Skip intro
           </button>

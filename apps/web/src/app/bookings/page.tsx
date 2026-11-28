@@ -5,13 +5,14 @@ import type { Booking } from "@karibu/shared";
 import { formatKes } from "@karibu/shared";
 import BottomNav from "@/components/BottomNav";
 import DesktopPageLayout from "@/components/DesktopPageLayout";
+import CustomerAuthGate from "@/components/CustomerAuthGate";
 import {
   loadProviderRequests,
   type ProviderRequest,
 } from "@/lib/providerRequests";
 import useLocalStorageRevision from "@/lib/useLocalStorageRevision";
 
-export default function Bookings() {
+function BookingsContent() {
   const [items, setItems] = useState<Booking[]>(() => (typeof window !== "undefined" ? loadBookings() : []));
   const [tab, setTab] = useState("upcoming");
   const requestRevision = useLocalStorageRevision("karibu:provider-requests-updated");
@@ -111,5 +112,13 @@ export default function Bookings() {
         <BottomNav />
       </div>
     </DesktopPageLayout>
+  );
+}
+
+export default function Bookings() {
+  return (
+    <CustomerAuthGate>
+      <BookingsContent />
+    </CustomerAuthGate>
   );
 }

@@ -4,10 +4,11 @@ import Link from "next/link";
 import { formatKes } from "@karibu/shared";
 import BottomNav from "@/components/BottomNav";
 import DesktopPageLayout from "@/components/DesktopPageLayout";
+import CustomerAuthGate from "@/components/CustomerAuthGate";
 
 type Pending = { booking: { id: string; reference: string }; deposit: number };
 
-export default function Payment() {
+function PaymentContent() {
   const [status, setStatus] = useState<"pending" | "verified" | "failed">("pending");
   const [pending] = useState<Pending | null>(() => {
     try { return JSON.parse(localStorage.getItem("karibu_pending_payment") || "null"); } catch { return null; }
@@ -53,5 +54,13 @@ export default function Payment() {
         <BottomNav />
       </div>
     </DesktopPageLayout>
+  );
+}
+
+export default function Payment() {
+  return (
+    <CustomerAuthGate>
+      <PaymentContent />
+    </CustomerAuthGate>
   );
 }

@@ -6,6 +6,7 @@ import Link from "next/link";
 import BottomNav from "@/components/BottomNav";
 import DesktopPageLayout from "@/components/DesktopPageLayout";
 import Icon from "@/components/Icon";
+import CustomerAuthGate from "@/components/CustomerAuthGate";
 import {
   getPublicProvider,
   isCatalogItemExpired,
@@ -344,7 +345,9 @@ export default function ProviderBookingPage() {
   return (
     <DesktopPageLayout activeHref="/search">
       <Suspense fallback={<div className="phone-frame"><p className="provider-dashboard-loading">Loading request form…</p></div>}>
-        <ProviderBookingContent />
+        <CustomerAuthGate>
+          <ProviderBookingContent />
+        </CustomerAuthGate>
       </Suspense>
     </DesktopPageLayout>
   );

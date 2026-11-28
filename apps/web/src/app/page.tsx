@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { categoryLabel, places, type Category } from "@karibu/shared";
@@ -14,6 +14,8 @@ import GetStarted from "@/components/GetStarted";
 import BottomNav from "@/components/BottomNav";
 import DesktopSidebar from "@/components/DesktopSidebar";
 import Icon from "@/components/Icon";
+import { authErrorMessage, signOutCustomer } from "@/lib/customerAuth";
+import { useCurrentCustomer } from "@/lib/useCurrentCustomer";
 
 const categories: {
   label: string;
@@ -34,6 +36,33 @@ export default function Home() {
   const [savedIds, setSavedIds] = useState<string[]>(() =>
     typeof window !== "undefined" ? loadSaved() : [],
   );
+  const [authError, setAuthError] = useState("");
+  const [isSigningOut, setIsSigningOut] = useState(false);
+  const { user, isLoading: isAuthLoading, setUser } = useCurrentCustomer();
+
+  useEffect(() => {
+    if (!isAuthLoading && !user) router.replace("/login");
+  }, [isAuthLoading, user, router]);
+
+  const accountName = user
+    ? user.profile?.name?.trim() || user.email.split("@")[0]
+    : "";
+
+  const logout = async () => {
+    setAuthError("");
+    setIsSigningOut(true);
+    try {
+      await signOutCustomer();
+      setUser(null);
+      router.replace("/login");
+    } catch (logoutError) {
+      setAuthError(
+        authErrorMessage(logoutError, "Could not log out. Please try again."),
+      );
+    } finally {
+      setIsSigningOut(false);
+    }
+  };
 
   const filteredPlaces =
     category === "All"
@@ -53,6 +82,17 @@ export default function Home() {
     saveSaved(next);
   };
 
+  if (isAuthLoading || !user) {
+    return (
+      <div className="auth-gate" role="status" aria-live="polite">
+        <span className="auth-gate-mark">
+          <Icon name="shield" size={26} />
+        </span>
+        <p>Checking your Karibu account...</p>
+      </div>
+    );
+  }
+
   if (!started) return <GetStarted onStart={start} />;
 
   return (
@@ -71,6 +111,42 @@ export default function Home() {
               <span>Search providers</span>
               <kbd>/</kbd>
             </Link>
+            {user ? (
+              <div className="home-account-actions">
+                <Link
+                  href="/profile"
+                  className="home-account-chip"
+                  title={user.email}
+                >
+                  <span aria-hidden="true">
+                    {accountName.slice(0, 1).toUpperCase()}
+                  </span>
+                  <small>{accountName}</small>
+                </Link>
+                <button
+                  type="button"
+                  className="home-auth-link"
+                  onClick={logout}
+                  disabled={isSigningOut}
+                >
+                  {isSigningOut ? "Logging out..." : "Log out"}
+                </button>
+              </div>
+            ) : (
+              <div className="home-account-actions">
+                <Link href="/login" className="home-auth-link">
+                  Log in
+                </Link>
+                <Link href="/signup" className="home-auth-link primary">
+                  Sign up
+                </Link>
+              </div>
+            )}
+            {authError && (
+              <span className="home-auth-error" role="alert">
+                {authError}
+              </span>
+            )}
             <Link
               href="/notifications"
               className="home-notifications"

@@ -3,6 +3,7 @@ import { Suspense, useMemo, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import BottomNav from "@/components/BottomNav";
+import CustomerAuthGate from "@/components/CustomerAuthGate";
 import Icon from "@/components/Icon";
 import DesktopPageLayout from "@/components/DesktopPageLayout";
 import { getPublicProvider } from "@/lib/providerAccounts";
@@ -173,7 +174,9 @@ export default function Review() {
   return (
     <DesktopPageLayout activeHref="">
       <Suspense fallback={<div className="phone-frame"><div style={{ padding: 40 }}>Loading...</div></div>}>
-        <ReviewContent />
+        <CustomerAuthGate>
+          <ReviewContent />
+        </CustomerAuthGate>
       </Suspense>
     </DesktopPageLayout>
   );
