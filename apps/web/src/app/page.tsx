@@ -14,8 +14,7 @@ import GetStarted from "@/components/GetStarted";
 import BottomNav from "@/components/BottomNav";
 import DesktopSidebar from "@/components/DesktopSidebar";
 import Icon from "@/components/Icon";
-import { authErrorMessage, signOutCustomer } from "@/lib/customerAuth";
-import { useCurrentCustomer } from "@/lib/useCurrentCustomer";
+import { useClerk, useUser } from "@clerk/nextjs";
 
 const categories: {
   label: string;
@@ -38,26 +37,26 @@ export default function Home() {
   );
   const [authError, setAuthError] = useState("");
   const [isSigningOut, setIsSigningOut] = useState(false);
-  const { user, isLoading: isAuthLoading, setUser } = useCurrentCustomer();
+  const { isLoaded: isAuthLoading, isSignedIn, user } = useUser();
+  const clerk = useClerk();
 
   useEffect(() => {
-    if (!isAuthLoading && !user) router.replace("/login");
-  }, [isAuthLoading, user, router]);
+    if (isAuthLoading && !isSignedIn) router.replace("/sign-in");
+  }, [isAuthLoading, isSignedIn, router]);
 
   const accountName = user
-    ? user.profile?.name?.trim() || user.email.split("@")[0]
+    ? user.fullName?.trim() || user.firstName?.trim() || user.primaryEmailAddress?.emailAddress?.split("@")[0] || "Karibu user"
     : "";
 
   const logout = async () => {
     setAuthError("");
     setIsSigningOut(true);
     try {
-      await signOutCustomer();
-      setUser(null);
-      router.replace("/login");
+      await clerk.signOut();
+      router.replace("/sign-in");
     } catch (logoutError) {
       setAuthError(
-        authErrorMessage(logoutError, "Could not log out. Please try again."),
+        logoutError instanceof Error ? logoutError.message : "Could not log out. Please try again.",
       );
     } finally {
       setIsSigningOut(false);
@@ -82,7 +81,7 @@ export default function Home() {
     saveSaved(next);
   };
 
-  if (isAuthLoading || !user) {
+  if (!isAuthLoading || !user) {
     return (
       <div className="auth-gate" role="status" aria-live="polite">
         <span className="auth-gate-mark">
@@ -116,7 +115,7 @@ export default function Home() {
                 <Link
                   href="/profile"
                   className="home-account-chip"
-                  title={user.email}
+                  title={user.primaryEmailAddress?.emailAddress || undefined}
                 >
                   <span aria-hidden="true">
                     {accountName.slice(0, 1).toUpperCase()}
@@ -134,10 +133,10 @@ export default function Home() {
               </div>
             ) : (
               <div className="home-account-actions">
-                <Link href="/login" className="home-auth-link">
+                <Link href="/sign-in" className="home-auth-link">
                   Log in
                 </Link>
-                <Link href="/signup" className="home-auth-link primary">
+                <Link href="/sign-up" className="home-auth-link primary">
                   Sign up
                 </Link>
               </div>

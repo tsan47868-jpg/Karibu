@@ -2,8 +2,8 @@
 
 import { useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@clerk/nextjs";
 import Icon from "@/components/Icon";
-import { useCurrentCustomer } from "@/lib/useCurrentCustomer";
 
 export default function CustomerAuthGate({
   children,
@@ -11,15 +11,15 @@ export default function CustomerAuthGate({
   children: ReactNode;
 }) {
   const router = useRouter();
-  const { user, isLoading } = useCurrentCustomer();
+  const { isLoaded, isSignedIn } = useAuth();
 
   useEffect(() => {
-    if (isLoading || user) return;
+    if (!isLoaded || isSignedIn) return;
     const next = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-    router.replace(`/login?next=${encodeURIComponent(next)}`);
-  }, [isLoading, router, user]);
+    router.replace(`/sign-in?redirect_url=${encodeURIComponent(next)}`);
+  }, [isLoaded, isSignedIn, router]);
 
-  if (isLoading || !user) {
+  if (!isLoaded || !isSignedIn) {
     return (
       <div className="auth-gate" role="status" aria-live="polite">
         <span className="auth-gate-mark">

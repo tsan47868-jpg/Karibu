@@ -58,9 +58,9 @@ export default function GetStarted({ onStart }: { onStart: () => void }) {
         </div>
         <div className="gs-rise get-started-auth" style={{ animationDelay: "580ms" }}>
           <span>Already have an account?</span>
-          <Link href="/login">Log in</Link>
+          <Link href="/sign-in">Log in</Link>
           <span aria-hidden="true">·</span>
-          <Link href="/signup">Sign up</Link>
+          <Link href="/sign-up">Sign up</Link>
         </div>
 
         <div className="gs-rise get-started-skip" style={{ animationDelay: "620ms" }}>
