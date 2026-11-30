@@ -14,7 +14,7 @@ import GetStarted from "@/components/GetStarted";
 import BottomNav from "@/components/BottomNav";
 import DesktopSidebar from "@/components/DesktopSidebar";
 import Icon from "@/components/Icon";
-import { useClerk, useUser } from "@clerk/nextjs";
+import { useClerk, useUser } from "@clerk/react";
 
 const categories: {
   label: string;
@@ -41,7 +41,7 @@ export default function Home() {
   const clerk = useClerk();
 
   useEffect(() => {
-    if (isAuthLoading && !isSignedIn) router.replace("/sign-in");
+    if (!isAuthLoading && !isSignedIn) router.replace("/sign-in");
   }, [isAuthLoading, isSignedIn, router]);
 
   const accountName = user
@@ -81,7 +81,7 @@ export default function Home() {
     saveSaved(next);
   };
 
-  if (!isAuthLoading || !user) {
+  if (!isAuthLoading || !isSignedIn || !user) {
     return (
       <div className="auth-gate" role="status" aria-live="polite">
         <span className="auth-gate-mark">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useAuth, useUser } from "@clerk/nextjs";
+import { useUser } from "@clerk/react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import Icon from "@/components/Icon";
@@ -8,6 +8,8 @@ import Icon from "@/components/Icon";
 const PUBLIC_PATHS = [
   "/sign-in",
   "/sign-up",
+  "/login",
+  "/signup",
   "/provider-login",
   "/provider-signup",
   "/provider-place",
@@ -31,8 +33,7 @@ export default function ClerkAuthGate({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const router = useRouter();
-  const { isLoaded, isSignedIn } = useAuth();
-  const { user } = useUser();
+  const { isLoaded, isSignedIn, user } = useUser();
 
   useEffect(() => {
     if (!isLoaded || isPublicPath(pathname)) return;
@@ -46,8 +47,21 @@ export default function ClerkAuthGate({ children }: { children: ReactNode }) {
     if (pathname !== "/profile") {
       const metadata = user?.unsafeMetadata as Record<string, unknown> | undefined;
       const missingName = !user?.firstName && !user?.lastName && !user?.fullName;
-      const missingPhone = typeof metadata?.phone !== "string" || !metadata.phone.trim();
-      if (missingName || missingPhone) router.replace("/profile");
+      const hasProfilePhone =
+        typeof metadata?.phone === "string" && metadata.phone.trim().length > 0;
+      const hasClerkPhone = user?.phoneNumbers?.some((entry) =>
+        Boolean(entry.phoneNumber?.trim()),
+      );
+      if (missingName || (!hasProfilePhone && !hasClerkPhone)) {
+        try {
+          if (!sessionStorage.getItem("karibu:profile-prompted")) {
+            sessionStorage.setItem("karibu:profile-prompted", "1");
+            router.replace("/profile");
+          }
+        } catch {
+          // Storage can be unavailable in private browsing; skip the one-time prompt.
+        }
+      }
     }
   }, [isLoaded, isSignedIn, pathname, router, searchParams, user]);
 

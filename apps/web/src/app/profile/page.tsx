@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
-import { useUser } from "@clerk/nextjs";
+import { useUser } from "@clerk/react";
 import BottomNav from "@/components/BottomNav";
 import DesktopPageLayout from "@/components/DesktopPageLayout";
 import Icon from "@/components/Icon";

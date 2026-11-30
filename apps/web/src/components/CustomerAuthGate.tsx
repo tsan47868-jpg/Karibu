@@ -2,7 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { useAuth } from "@clerk/nextjs";
+import { useAuth } from "@clerk/react";
 import Icon from "@/components/Icon";
 
 export default function CustomerAuthGate({

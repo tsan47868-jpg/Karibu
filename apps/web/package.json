@@ -9,7 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@clerk/nextjs": "^7.10.10",
+    "@clerk/react": "^6.19.7",
     "@insforge/sdk": "^1.5.2",
     "@karibu/shared": "*",
     "next": "16.4.6",
